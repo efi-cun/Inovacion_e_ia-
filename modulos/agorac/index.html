@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<!-- saved from url=(0370)https://cdw6br3sj3s7zvb6.canvacode.com/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..EUN5dymrAQUrWaAM.k5cmebWY2G1OGptKIOSCyj0vnNIO8Wn4eN87aipUOjd1FPHUKi4J_pFU_O-P-lNOCZz6rMExbWHIK8SAHy1P4ktkpQ12bBzy-FDEKwEs6Jcv653Bc26_GRV14wiv4-DQBAGOEA1zvJ8oQ5h6N-LxcveBEGktLzHvPB6ubzstIAJLbAJLyO26I_XL00Xg0as.ek40476ncp2HyAkRloULPQ/index.html?pin_id=f3285162d8b401f92eaa123b3719ec89 -->
+<html lang="es" style="height: 768px; --vh: 7.68px; overflow: visible; scrollbar-width: none; font-size: clamp(12px, 10.2241px + 0.4228vw, 16px);"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+    <meta name="author" content="Yeison Oyola Triviño">
+    <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+    <title>Instructivo Interactivo Agora C-Digital</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --------------------------------------------------
+         * DESIGN SYSTEM & DESIGN VARIABLES
+         * -------------------------------------------------- */
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-glass: rgba(15, 23, 42, 0.45);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glass-active: rgba(45, 212, 191, 0.5);
+            
+            /* Neon Tech Colors */
+            --color-teal: #2dd4bf;
+            --color-teal-glow: rgba(45, 212, 191, 0.3);
+            --color-teal-dim: #0d9488;
+            --color-teal-dark: #115e59;
+            
+            /* Category Colors */
+            --cat-inscripcion: #38bdf8; /* Blue */
+            --cat-plataforma: #818cf8; /* Indigo */
+            --cat-estudio: #f43f5e; /* Rose */
+            --cat-evaluacion: #fbbf24; /* Amber */
+            --cat-continuidad: #34d399; /* Emerald */
+
+            /* Neutral Colors */
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            /* Fonts */
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-neon: 0 0 20px var(--color-teal-glow);
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 5% 5%, rgba(45, 212, 191, 0.08) 0%, transparent 35%),
+                radial-gradient(circle at 95% 85%, rgba(129, 140, 248, 0.06) 0%, transparent 40%),
+                linear-gradient(to bottom, var(--bg-primary), #05070f);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-teal);
+        }
+
+        /* Header Style */
+        header {
+            background: rgba(10, 14, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 0.8rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-tag {
+            background: var(--color-teal-dark);
+            border: 1px solid var(--color-teal);
+            color: var(--color-teal);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 8px rgba(45, 212, 191, 0.2);
+        }
+
+        header h1 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        header h1 span {
+            color: var(--color-teal);
+            text-shadow: 0 0 10px var(--color-teal-glow);
+        }
+
+        /* View Mode Selector Tabs */
+        .view-modes {
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            padding: 0.25rem;
+            border-radius: 30px;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-title);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-smooth);
+        }
+
+        .mode-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .mode-btn.active {
+            background: var(--color-teal);
+            color: var(--bg-primary);
+            box-shadow: 0 4px 12px var(--color-teal-glow);
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            padding: 0.4rem 0.8rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-badge.streak-badge {
+            border-color: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .stat-badge.streak-badge svg {
+            fill: currentColor;
+            filter: drop-shadow(0 0 3px rgba(248, 113, 113, 0.4));
+        }
+
+        .stat-badge.achievements-badge {
+            cursor: pointer;
+        }
+
+        .stat-badge.achievements-badge:hover {
+            border-color: var(--color-teal);
+            color: var(--color-teal);
+            background: rgba(45, 212, 191, 0.05);
+        }
+
+        .progress-circle-container {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 3.5;
+        }
+
+        .progress-circle-bar {
+            fill: none;
+            stroke: var(--color-teal);
+            stroke-width: 3.5;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.4s ease;
+            filter: drop-shadow(0 0 4px var(--color-teal-glow));
+        }
+
+        .progress-circle-text {
+            position: absolute;
+            font-family: var(--font-title);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--color-teal);
+        }
+
+        /* --------------------------------------------------
+         * LAYOUT: WALKTHROUGH MODE
+         * -------------------------------------------------- */
+        .app-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 2rem 2rem;
+            gap: 1.5rem;
+        }
+
+        .main-guide-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: stretch;
+            flex: 1;
+        }
+
+        /* Left Side: Screenshot Viewer */
+        .viewer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 1rem;
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            min-height: 420px;
+            transition: border-color 0.3s ease;
+        }
+
+        .viewer-card:hover {
+            border-color: var(--border-glass-active);
+        }
+
+        .viewer-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #070a12;
+        }
+
+        .viewer-img {
+            max-width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: zoom-in;
+        }
+
+        .viewer-img:hover {
+            transform: scale(1.02);
+            filter: drop-shadow(0 0 15px rgba(45, 212, 191, 0.15));
+        }
+
+        .viewer-actions {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .action-circle-btn {
+            background: rgba(10, 14, 26, 0.7);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .action-circle-btn:hover {
+            background: var(--color-teal);
+            color: var(--bg-primary);
+            border-color: var(--color-teal);
+            box-shadow: 0 0 10px var(--color-teal-glow);
+            transform: scale(1.1);
+        }
+
+        .category-glow-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+            transition: var(--transition-smooth);
+        }
+
+        /* Right Side: Step Details & Instructions */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-teal);
+            box-shadow: 0 0 12px var(--color-teal);
+            transition: var(--transition-smooth);
+        }
+
+        .step-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .step-index-display {
+            font-family: var(--font-title);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-teal);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .info-card h2 {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #ffffff;
+            margin-bottom: 1.2rem;
+        }
+
+        .step-desc-text {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+        }
+
+        .step-desc-text strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .step-desc-text a {
+            color: var(--color-teal);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--color-teal);
+            padding-bottom: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .step-desc-text a:hover {
+            color: #ffffff;
+            border-bottom-style: solid;
+        }
+
+        /* Action Ficha Card */
+        .takeaway-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1.8rem;
+            transition: var(--transition-smooth);
+        }
+
+        .takeaway-card h3 {
+            font-family: var(--font-title);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .takeaway-card h3 svg {
+            color: var(--color-teal);
+        }
+
+        .takeaway-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .takeaway-item {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .takeaway-item::before {
+            content: '✓';
+            color: var(--color-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Quote box inside last step */
+        .quote-box {
+            background: rgba(45, 212, 191, 0.04);
+            border-left: 3px solid var(--color-teal);
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.2rem;
+            margin-top: 1rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Step Navigation Bar */
+        .step-navigation {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-button {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 0.65rem 1.4rem;
+            border-radius: 12px;
+            font-family: var(--font-title);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-button:hover:not(:disabled) {
+            border-color: var(--color-teal);
+            color: var(--color-teal);
+            background: rgba(45, 212, 191, 0.05);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+            border-color: var(--border-glass);
+        }
+
+        .nav-center-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* Autoplay button with circular timer */
+        .autoplay-btn-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .autoplay-icon-btn {
+            background: rgba(10, 14, 26, 0.8);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+
+        .autoplay-icon-btn:hover {
+            color: var(--color-teal);
+            border-color: var(--color-teal);
+            background: rgba(45, 212, 191, 0.08);
+        }
+
+        .autoplay-icon-btn.active {
+            background: var(--color-teal-dark);
+            color: var(--color-teal);
+            border-color: var(--color-teal);
+            box-shadow: 0 0 12px var(--color-teal-glow);
+        }
+
+        .autoplay-timer-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 44px;
+            height: 44px;
+            transform: rotate(-90deg);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .autoplay-timer-ring.active {
+            opacity: 1;
+        }
+
+        .autoplay-timer-circle {
+            fill: none;
+            stroke: var(--color-teal);
+            stroke-width: 2.5;
+            stroke-dasharray: 125.6; /* 2 * PI * 20 */
+            stroke-dashoffset: 125.6;
+        }
+
+        .read-status-btn {
+            background: var(--color-teal-dark);
+            border: 1px solid var(--color-teal);
+            color: var(--color-teal);
+            padding: 0.65rem 1.3rem;
+            border-radius: 12px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .read-status-btn:hover {
+            background: var(--color-teal);
+            color: var(--bg-primary);
+            box-shadow: 0 0 12px var(--color-teal);
+        }
+
+        .read-status-btn.completed {
+            background: rgba(45, 212, 191, 0.05);
+            border-color: var(--border-glass-active);
+            color: var(--text-secondary);
+        }
+
+        .read-status-btn.completed:hover {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: #ef4444;
+            color: #ef4444;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+        }
+
+        /* --------------------------------------------------
+         * IN-CONTEXT INTERACTIVE QUIZ
+         * -------------------------------------------------- */
+        .incontext-quiz-container {
+            background: rgba(251, 191, 36, 0.03);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .incontext-quiz-container.approved-theme {
+            background: rgba(52, 211, 153, 0.03);
+            border-color: rgba(52, 211, 153, 0.2);
+        }
+
+        .quiz-title {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--cat-evaluacion);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-question {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .quiz-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .quiz-option-button {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .quiz-option-button:hover:not(.disabled) {
+            border-color: var(--color-teal);
+            background: rgba(45, 212, 191, 0.03);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .quiz-option-button.correct {
+            border-color: #34d399;
+            background: rgba(52, 211, 153, 0.1);
+            color: #34d399;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.15);
+        }
+
+        .quiz-option-button.incorrect {
+            border-color: #f87171;
+            background: rgba(248, 113, 113, 0.08);
+            color: #f87171;
+        }
+
+        .quiz-feedback-box {
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            line-height: 1.4;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback-box.correct {
+            display: block;
+            background: rgba(52, 211, 153, 0.04);
+            border-left: 3px solid #34d399;
+            color: #34d399;
+        }
+
+        .quiz-feedback-box.incorrect {
+            display: block;
+            background: rgba(248, 113, 113, 0.04);
+            border-left: 3px solid #f87171;
+            color: #f87171;
+        }
+
+        .quiz-footer-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 0.6rem;
+        }
+
+        /* --------------------------------------------------
+         * TREN TIMELINE (HORIZONTAL TRACK AT BOTTOM)
+         * -------------------------------------------------- */
+        .train-timeline-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            position: relative;
+        }
+
+        .train-timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .train-timeline-header h3 {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .train-timeline-header h3 span {
+            color: var(--color-teal);
+        }
+
+        .train-track-wrapper {
+            position: relative;
+            padding: 1.5rem 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        /* The actual steel rail line */
+        .train-track-line {
+            height: 6px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 3px;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .train-track-progress {
+            height: 100%;
+            background: var(--color-teal);
+            box-shadow: 0 0 10px var(--color-teal);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Sleeping ties/wood under tracks */
+        .train-track-ties {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 14px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .track-tie {
+            width: 3px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 1px;
+        }
+
+        /* Stations nodes */
+        .stations-list {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .station-node {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #0f172a;
+            border: 2px solid var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .station-node:hover {
+            transform: scale(1.3);
+            border-color: #ffffff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .station-node.completed {
+            background: var(--color-teal);
+            border-color: var(--color-teal);
+            box-shadow: 0 0 6px var(--color-teal-glow);
+        }
+
+        .station-node.active {
+            background: #0f172a;
+            border-color: var(--color-teal);
+            box-shadow: 0 0 8px var(--color-teal);
+            transform: scale(1.2);
+        }
+
+        /* Hover station info tooltip */
+        .station-tooltip {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 0.5rem 0.8rem;
+            white-space: nowrap;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ffffff;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            z-index: 20;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .station-tooltip-img {
+            width: 80px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .station-node:hover .station-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Sliding Train Cab Engine */
+        .train-engine {
+            position: absolute;
+            top: -24px;
+            left: 0%;
+            transform: translateX(-50%);
+            font-size: 1.4rem;
+            z-index: 10;
+            pointer-events: none;
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 6px var(--color-teal-glow));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .train-engine-icon {
+            background: var(--color-teal);
+            color: var(--bg-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px var(--color-teal);
+        }
+
+        .train-engine-smoke {
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            margin-bottom: 2px;
+            opacity: 0;
+            animation: smokeRise 1.5s infinite;
+        }
+
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-8px) scale(1.5); opacity: 0.3; }
+            100% { transform: translateY(-16px) scale(2); opacity: 0; }
+        }
+
+        /* --------------------------------------------------
+         * LAYOUT: GALLERY GRID MODE
+         * -------------------------------------------------- */
+        .gallery-container {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-glass-active);
+            box-shadow: 0 12px 30px rgba(45, 212, 191, 0.15);
+        }
+
+        .gallery-card-img-wrapper {
+            position: relative;
+            height: 160px;
+            background: #090c15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .gallery-card-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-card:hover .gallery-card-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-card-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .gallery-card-info {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .gallery-card-id {
+            font-family: var(--font-title);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-teal);
+        }
+
+        .gallery-card-title {
+            font-family: var(--font-title);
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .gallery-card-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .gallery-card-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 0.6rem;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-card-status {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .gallery-card-status.read {
+            color: var(--color-teal);
+        }
+
+        .gallery-card-status.unread {
+            color: var(--text-muted);
+        }
+
+        /* --------------------------------------------------
+         * SLIDING BLOC DE NOTAS (RIGHT SIDE DRAWER)
+         * -------------------------------------------------- */
+        .notes-drawer {
+            position: fixed;
+            top: 0;
+            right: -360px;
+            width: 350px;
+            height: 100vh;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(25px);
+            border-left: 1px solid var(--border-glass);
+            z-index: 200;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+        }
+
+        .notes-drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.8rem;
+        }
+
+        .drawer-header h3 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .drawer-header h3 span {
+            color: var(--color-teal);
+        }
+
+        .close-drawer-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .close-drawer-btn:hover {
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .notes-textarea {
+            width: 100%;
+            flex: 1;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            padding: 1rem;
+            resize: none;
+            outline: none;
+            transition: var(--transition-smooth);
+            line-height: 1.6;
+        }
+
+        .notes-textarea:focus {
+            border-color: var(--color-teal);
+            box-shadow: 0 0 10px var(--color-teal-glow);
+        }
+
+        .notes-status-footer {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .notes-save-status {
+            color: var(--color-teal);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .notes-save-status.show {
+            opacity: 1;
+        }
+
+        /* Floating action buttons at screen corner */
+        .floating-action-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            z-index: 90;
+        }
+
+        .floating-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(13, 148, 136, 0.85);
+            color: #ffffff;
+            border: 1px solid var(--color-teal);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1) translateY(-3px);
+            background: var(--color-teal);
+            box-shadow: 0 0 15px var(--color-teal);
+            color: var(--bg-primary);
+        }
+
+        /* --------------------------------------------------
+         * ACHIEVEMENTS MODAL SYSTEM
+         * -------------------------------------------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 7, 15, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-btn:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .badges-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .badge-item-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .badge-item-card.locked {
+            opacity: 0.4;
+        }
+
+        .badge-item-card.unlocked {
+            background: rgba(45, 212, 191, 0.04);
+            border-color: rgba(45, 212, 191, 0.2);
+        }
+
+        .badge-visual-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #0f172a;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .badge-item-card.unlocked .badge-visual-circle {
+            background: var(--color-teal-dark);
+            border-color: var(--color-teal);
+            color: #ffffff;
+            box-shadow: 0 0 10px var(--color-teal-glow);
+        }
+
+        .badge-text-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .badge-item-name {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .badge-item-card.unlocked .badge-item-name {
+            color: var(--color-teal);
+        }
+
+        .badge-item-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        .badge-status-tag {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            margin-top: 0.15rem;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        .badge-status-tag.locked {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        .badge-status-tag.unlocked {
+            background: var(--color-teal);
+            color: var(--bg-primary);
+        }
+
+        /* --------------------------------------------------
+         * IMAGE LIGHTBOX SYSTEM
+         * -------------------------------------------------- */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 7, 15, 0.96);
+            backdrop-filter: blur(15px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-image {
+            max-width: 92%;
+            max-height: 88%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transform: scale(0.95);
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox-overlay.active .lightbox-image {
+            transform: scale(1);
+        }
+
+        .lightbox-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: var(--color-teal-dark);
+            border: 1px solid var(--color-teal);
+            color: var(--color-teal);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            z-index: 1200;
+        }
+
+        .lightbox-close-btn:hover {
+            background: var(--color-teal);
+            color: var(--bg-primary);
+            box-shadow: 0 0 12px var(--color-teal);
+            transform: scale(1.1);
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            pointer-events: none;
+            display: none;
+        }
+
+        /* Achievement Toast Notification */
+        .toast-notification {
+            position: fixed;
+            top: 2rem;
+            right: -400px;
+            background: var(--bg-secondary);
+            border: 1.5px solid var(--color-teal);
+            box-shadow: 0 10px 30px rgba(45, 212, 191, 0.25);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1005;
+            transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 320px;
+        }
+
+        .toast-notification.active {
+            right: 2rem;
+        }
+
+        .toast-icon {
+            font-size: 2rem;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .toast-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .toast-title {
+            font-family: var(--font-title);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .toast-name {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-4px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .main-guide-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .viewer-card {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            .header-stats {
+                justify-content: space-between;
+            }
+            .view-modes {
+                justify-content: center;
+            }
+            .app-content {
+                padding: 1rem;
+            }
+            .floating-action-container {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            .train-timeline-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+<style>body { min-height: calc(100 * min(var(--vh, 1vh), 1vh)) !important; }<br>.notes-drawer { height: calc(100 * min(var(--vh, 1vh), 1vh)) !important; }</style></head>
+<body data-html-import-id="html-import-0" data-template-id="__page-root" style="min-height: 768px; background-image: linear-gradient(rgb(10, 14, 26), rgb(10, 14, 26)) !important; background-clip: border-box !important; background-size: 100vw 100vh !important;">
+
+    <!-- Canvas for Confetti effects -->
+    <canvas id="confetti-canvas" data-html-import-id="html-import-1"></canvas>
+
+    <!-- Header bar -->
+    <header data-html-import-id="html-import-2" data-template-id="header-0" class="canva-header" style="background-image: linear-gradient(rgba(10, 14, 26, 0.8), rgba(10, 14, 26, 0.8)) !important; background-clip: border-box !important;">
+        <div class="header-left" data-html-import-id="html-import-3">
+            <span class="logo-tag canva-text" data-html-import-id="html-import-4" data-template-id="span-1" data-canva-font-size="0.625rem" style="background-image: linear-gradient(rgb(17, 94, 89), rgb(17, 94, 89)) !important; background-clip: border-box !important; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.625rem !important;">V2.0</span>
+            <h1 data-html-import-id="html-import-5" data-template-id="h1-2" class="canva-text" data-canva-font-size="1.3125rem" style="color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 700 !important; font-style: normal !important; font-size: 1.3125rem !important;"><span data-html-import-id="html-import-6" data-template-id="span-3" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important;">//</span><canva-inline-text data-template-id="canva-inline-text-4" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 700 !important; font-style: normal !important; font-size: 1.3125rem !important;" data-canva-font-size="1.3125rem">AGORA C-DIGITAL</canva-inline-text></h1>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="view-modes canva-container" data-html-import-id="html-import-7" data-template-id="div-5" style="background-image: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)) !important; background-clip: border-box !important;">
+            <button class="mode-btn active canva-button" id="btn-mode-guide" onclick="switchViewMode(&#39;guide&#39;)" data-html-import-id="html-import-8" data-template-id="button-6" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgb(45, 212, 191), rgb(45, 212, 191)) !important; background-clip: border-box !important; color: rgb(10, 14, 26) !important; --canva-color: #0a0e1aff; caret-color: rgb(10, 14, 26) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" data-html-import-id="html-import-9"><polyline points="9 18 15 12 9 6" data-html-import-id="html-import-10"></polyline></svg><canva-inline-text data-template-id="canva-inline-text-7" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(10, 14, 26) !important; --canva-color: #0a0e1aff; caret-color: rgb(10, 14, 26) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;" data-canva-font-size="0.875rem">Paso a Paso</canva-inline-text></button>
+            <button class="mode-btn canva-button" id="btn-mode-gallery" onclick="switchViewMode(&#39;gallery&#39;)" data-html-import-id="html-import-11" data-template-id="button-8" data-canva-font-size="0.875rem" style="color: rgb(148, 163, 184) !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" data-html-import-id="html-import-12"><rect x="3" y="3" width="7" height="9" data-html-import-id="html-import-13"></rect><rect x="14" y="3" width="7" height="5" data-html-import-id="html-import-14"></rect><rect x="14" y="12" width="7" height="9" data-html-import-id="html-import-15"></rect><rect x="3" y="16" width="7" height="5" data-html-import-id="html-import-16"></rect></svg><canva-inline-text data-template-id="canva-inline-text-9" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(148, 163, 184) !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;" data-canva-font-size="0.875rem">Galería Grid</canva-inline-text></button>
+        </div>
+
+        <div class="header-stats" data-html-import-id="html-import-17">
+            <!-- Streak counter -->
+            <div class="stat-badge streak-badge canva-container" title="¡Entra a diario para sumar racha!" data-html-import-id="html-import-18" data-template-id="div-10" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)) !important; background-clip: border-box !important; color: rgb(248, 113, 113) !important; --canva-color: #f87171ff; caret-color: rgb(248, 113, 113) !important; font-weight: 500 !important; font-style: normal !important; font-size: 0.875rem !important;">
+                <svg viewBox="0 0 24 24" width="16" height="16" data-html-import-id="html-import-19">
+                    <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" data-html-import-id="html-import-20"></path>
+                    <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" data-html-import-id="html-import-21"></path>
+                </svg>
+                <span data-html-import-id="html-import-22" data-template-id="span-11" class="canva-text" style="color: rgb(248, 113, 113) !important; --canva-color: #f87171ff; caret-color: rgb(248, 113, 113) !important;"><canva-inline-text data-template-id="canva-inline-text-12" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 113, 113) !important; --canva-color: #f87171ff; caret-color: rgb(248, 113, 113) !important;">Racha: </canva-inline-text><strong id="val-streak" data-html-import-id="html-import-23" data-template-id="strong-13" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 113, 113) !important; --canva-color: #f87171ff; caret-color: rgb(248, 113, 113) !important;">1</strong></span>
+            </div>
+            
+            <!-- Achievements trigger badge -->
+            <div class="stat-badge achievements-badge canva-container" onclick="openAchievementsModal()" title="Ver tus logros unlocked" data-html-import-id="html-import-24" data-template-id="div-14" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)) !important; background-clip: border-box !important; font-weight: 500 !important; font-style: normal !important; font-size: 0.875rem !important;"><canva-inline-text data-template-id="canva-inline-text-15" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 500 !important; font-style: normal !important; font-size: 0.875rem !important;" data-canva-font-size="0.875rem"><canva-span style="color: initial">🏆</canva-span> Insignias:</canva-inline-text><strong id="val-badges-count" style="margin-left: 0.15rem; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important;" data-html-import-id="html-import-25" data-template-id="strong-16" class="canva-text">0/5</strong>
+            </div>
+
+            <!-- Progress circular widget -->
+            <div class="progress-circle-container" title="Progreso del instructivo" data-html-import-id="html-import-26">
+                <svg viewBox="0 0 44 44" width="38" height="38" data-html-import-id="html-import-27">
+                    <circle class="progress-circle-bg" cx="22" cy="22" r="20" data-html-import-id="html-import-28"></circle>
+                    <circle class="progress-circle-bar" id="val-progress-ring" cx="22" cy="22" r="20" stroke-dasharray="125.6" stroke-dashoffset="125.6" data-html-import-id="html-import-29" style="stroke-dashoffset: 125.6;"></circle>
+                </svg>
+                <div class="progress-circle-text canva-container" id="val-progress-percent" data-html-import-id="html-import-30" data-template-id="div-17" data-canva-font-size="0.6875rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.6875rem !important;">0%</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-content" data-html-import-id="html-import-31">
+
+        <!-- 1. WALKTHROUGH MODE (DEFAULT) -->
+        <div class="main-guide-grid" id="container-guide-mode" data-html-import-id="html-import-32">
+            
+            <!-- Left Side screenshot viewer -->
+            <section class="viewer-card canva-section" data-html-import-id="html-import-33" data-template-id="section-18" style="background-image: linear-gradient(rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.7)) !important; background-clip: border-box !important;">
+                <!-- Glowing Category indicator badge -->
+                <span class="category-glow-badge canva-text" id="active-badge-category" data-html-import-id="html-import-34" data-template-id="span-19" style="background-color: var(--cat-inscripcion); box-shadow: 0 4px 15px var(--cat-inscripcion)66; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.625rem !important;" data-canva-font-size="0.625rem">INSCRIPCIÓN</span>
+                
+                <div class="viewer-image-wrapper canva-container" data-html-import-id="html-import-35" data-template-id="div-20" style="background-image: linear-gradient(rgb(7, 10, 18), rgb(7, 10, 18)) !important; background-clip: border-box !important;">
+                    <img class="viewer-img canva-image" id="active-step-img" onclick="openLightbox()" data-html-import-id="html-import-36" data-template-id="img-21" style="opacity: 1;" alt="Captura de pantalla" src="../../assets/agorac/1.png">
+                    <video src="" controls class="viewer-img" id="active-step-video" style="display: none; width: 100%; max-height: 480px; border-radius: 8px; border: none; aspect-ratio: 16/9;"></video>
+                    <iframe src="" frameborder="0" class="viewer-img" id="active-step-youtube" style="display: none; width: 100%; height: 480px; border-radius: 8px; border: none; aspect-ratio: 16/9;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <!-- Zoom action button -->
+                <div class="viewer-actions" data-html-import-id="html-import-37">
+                    <button class="action-circle-btn canva-button" onclick="openLightbox()" title="Zoom Imagen" data-html-import-id="html-import-38" data-template-id="button-22" style="background-image: linear-gradient(rgba(10, 14, 26, 0.7), rgba(10, 14, 26, 0.7)) !important; background-clip: border-box !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-html-import-id="html-import-39"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" data-html-import-id="html-import-40"></path></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side details and instructions -->
+            <section class="info-card canva-section" id="guide-info-card" data-html-import-id="html-import-41" data-template-id="section-23" style="--color-teal: var(--cat-inscripcion); background-image: linear-gradient(rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.7)) !important; background-clip: border-box !important;">
+                <div class="step-meta" data-html-import-id="html-import-42">
+                    <span class="step-index-display canva-text" id="active-step-number" data-html-import-id="html-import-43" data-template-id="span-24" data-canva-font-size="0.875rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.875rem !important;">PASO 01 / 24</span>
+                </div>
+                
+                <h2 id="active-step-title" data-html-import-id="html-import-44" data-template-id="h2-25" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 700 !important; font-style: normal !important; font-size: 1.625rem !important;" data-canva-font-size="1.625rem">Acceso e Ingreso a la Plataforma</h2>
+                
+                <!-- Step description text -->
+                <div class="step-desc-text canva-container" id="active-step-desc" data-html-import-id="html-import-45" data-template-id="div-26" data-canva-font-size="1rem" style="color: rgb(148, 163, 184) !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important; font-size: 1rem !important;">Ingresa a la página oficial de <strong>Agora</strong> (<a href="https://agorac.co/login" target="_blank" rel="noopener noreferrer">https://agorac.co/login</a>) y selecciona el botón <strong>Continuar con Google</strong>. Si aún no tienes tu cuenta de correo institucional, tendrás que iniciar sesión con tus credenciales asignadas en Agora.</div>
+
+                <!-- In-Context Interactive Quiz (Hidden by default, shown on quiz steps) -->
+                <div class="incontext-quiz-container canva-container" id="incontext-quiz-box" style="display: none; background-image: linear-gradient(rgba(251, 191, 36, 0.03), rgba(251, 191, 36, 0.03)) !important; background-clip: border-box !important;" data-html-import-id="html-import-46" data-template-id="div-27">
+                    <div class="quiz-title canva-container" data-html-import-id="html-import-47" data-template-id="div-28" data-canva-font-size="0.9375rem" style="color: rgb(251, 191, 36) !important; --canva-color: #fbbf24ff; caret-color: rgb(251, 191, 36) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.9375rem !important;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" data-html-import-id="html-import-48"><polygon points="12 2 2 22 22 22" data-html-import-id="html-import-49"></polygon></svg><canva-inline-text data-template-id="canva-inline-text-29" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(251, 191, 36) !important; --canva-color: #fbbf24ff; caret-color: rgb(251, 191, 36) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.9375rem !important;" data-canva-font-size="0.9375rem">
+                        Simulador Evaluativo Agora
+                    </canva-inline-text></div>
+                    <div class="quiz-question canva-container" id="incontext-question-text" data-html-import-id="html-import-50" data-template-id="div-30" data-canva-font-size="0.9375rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.9375rem !important;">Pregunta del quiz...</div>
+                    <div class="quiz-options-list" id="incontext-options-list" data-html-import-id="html-import-51">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <div class="quiz-feedback-box canva-container" id="incontext-quiz-feedback" data-html-import-id="html-import-52" data-template-id="div-31" data-canva-font-size="0.8125rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-size: 0.8125rem !important;">Retroalimentación...</div>
+                    <div class="quiz-footer-status canva-container" data-html-import-id="html-import-53" data-template-id="div-32" data-canva-font-size="0.75rem" style="color: rgb(100, 116, 139) !important; --canva-color: #64748bff; caret-color: rgb(100, 116, 139) !important; font-size: 0.75rem !important;">
+                        <span id="incontext-question-index" data-html-import-id="html-import-54" data-template-id="span-33" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(100, 116, 139) !important; --canva-color: #64748bff; caret-color: rgb(100, 116, 139) !important;">Pregunta 1 de 5</span>
+                        <span id="incontext-score-text" data-html-import-id="html-import-55" data-template-id="span-34" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(100, 116, 139) !important; --canva-color: #64748bff; caret-color: rgb(100, 116, 139) !important;">Aciertos: 0/5</span>
+                    </div>
+                </div>
+
+                <!-- Ficha del paso / Key Takeaways -->
+                <div class="takeaway-card canva-container" id="takeaway-box" data-html-import-id="html-import-56" data-template-id="div-35" style="display: block; background-image: linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)) !important; background-clip: border-box !important;">
+                    <h3 data-html-import-id="html-import-57" data-template-id="h3-36" class="canva-text" data-canva-font-size="0.875rem" style="color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 400 !important; font-style: normal !important; font-size: 0.875rem !important;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" data-html-import-id="html-import-58" data-template-id="svg-37"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" data-html-import-id="html-import-59"></path></svg><canva-inline-text data-template-id="canva-inline-text-38" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 400 !important; font-style: normal !important; font-size: 0.875rem !important;" data-canva-font-size="0.875rem">FICHA CLAVE DE ACCIÓN</canva-inline-text></h3>
+                    <ul class="takeaway-list" id="active-step-takeaways" data-html-import-id="html-import-60"><li class="takeaway-item">URL oficial de ingreso: https://agorac.co/login</li><li class="takeaway-item">Ingresar mediante el botón 'Continuar con Google'</li><li class="takeaway-item">Uso obligatorio del correo institucional si ya está asignado</li></ul>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="step-navigation" data-html-import-id="html-import-61">
+                    <button class="nav-button canva-button" id="btn-nav-prev" onclick="changeStep(-1)" disabled="" data-html-import-id="html-import-62" data-template-id="button-39" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)) !important; background-clip: border-box !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" data-html-import-id="html-import-63"><line x1="19" y1="12" x2="5" y2="12" data-html-import-id="html-import-64"></line><polyline points="12 19 5 12 12 5" data-html-import-id="html-import-65"></polyline></svg><canva-inline-text data-template-id="canva-inline-text-40" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;" data-canva-font-size="0.875rem">Anterior</canva-inline-text></button>
+                    
+                    <div class="nav-center-actions" data-html-import-id="html-import-66">
+                        <!-- Autoplay play/pause circle button -->
+                        <div class="autoplay-btn-container" data-html-import-id="html-import-67">
+                            <button class="autoplay-icon-btn canva-button" id="btn-autoplay" onclick="toggleAutoplay()" title="Presentación Automática" data-html-import-id="html-import-68" data-template-id="button-41" style="background-image: linear-gradient(rgba(10, 14, 26, 0.8), rgba(10, 14, 26, 0.8)) !important; background-clip: border-box !important; color: rgb(148, 163, 184) !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important;">
+                                <svg id="svg-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-html-import-id="html-import-69"><path d="M8 5v14l11-7z" data-html-import-id="html-import-70"></path></svg>
+                            </button>
+                            <svg class="autoplay-timer-ring" id="autoplay-ring" viewBox="0 0 44 44" data-html-import-id="html-import-71">
+                                <circle class="autoplay-timer-circle" id="autoplay-timer-fill" cx="22" cy="22" r="20" data-html-import-id="html-import-72"></circle>
+                            </svg>
+                        </div>
+                        
+                        <!-- Read Completed Check Button -->
+                        <button class="read-status-btn" id="btn-mark-completed" onclick="toggleCompletedActiveStep()" data-html-import-id="html-import-73" data-template-id="button-42" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgb(17, 94, 89), rgb(17, 94, 89)) !important; background-clip: border-box !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.875rem !important;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" data-html-import-id="html-import-74"><polyline points="20 6 9 17 4 12" data-html-import-id="html-import-75"></polyline></svg>
+                            <span data-html-import-id="html-import-76" data-template-id="span-43" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important;">MARCAR COMO LEÍDO</span>
+                        </button>
+                    </div>
+
+                    <button class="nav-button canva-button" id="btn-nav-next" onclick="changeStep(1)" data-html-import-id="html-import-77" data-template-id="button-44" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)) !important; background-clip: border-box !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;"><canva-inline-text data-template-id="canva-inline-text-45" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 600 !important; font-style: normal !important; font-size: 0.875rem !important;" data-canva-font-size="0.875rem">Siguiente</canva-inline-text><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" data-html-import-id="html-import-78"><line x1="5" y1="12" x2="19" y2="12" data-html-import-id="html-import-79"></line><polyline points="12 5 19 12 12 19" data-html-import-id="html-import-80"></polyline></svg>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2. GALLERY GRID MODE (HIDDEN BY DEFAULT) -->
+        <div class="gallery-container" id="container-gallery-mode" data-html-import-id="html-import-81">
+            <!-- Grid cards injected dynamically by JS -->
+        </div>
+
+        <!-- Train Track Timeline Panel -->
+        <section class="train-timeline-container canva-section" id="timeline-train-section" data-html-import-id="html-import-82" data-template-id="section-46" style="background-image: linear-gradient(rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.7)) !important; background-clip: border-box !important;">
+            <div class="train-timeline-header" data-html-import-id="html-import-83">
+                <h3 data-html-import-id="html-import-84" data-template-id="h3-47" class="canva-text" data-canva-font-size="0.9375rem" style="color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 400 !important; font-style: normal !important; font-size: 0.9375rem !important;"><canva-inline-text data-template-id="canva-inline-text-48" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 400 !important; font-style: normal !important; font-size: 0.9375rem !important;" data-canva-font-size="0.9375rem"><canva-span style="color: initial">🛤</canva-span>️ LÍNEA DE ESTACIONES DEL</canva-inline-text><span data-html-import-id="html-import-85" data-template-id="span-49" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important;">TREN AGORA</span></h3>
+                <span id="train-station-indicator" style="font-size: 0.8125rem !important; color: rgb(148, 163, 184) !important; font-weight: 500 !important; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important; font-style: normal !important;" data-html-import-id="html-import-86" data-template-id="span-50" class="canva-text" data-canva-font-size="0.8125rem">Vagón actual: Estación 1 - Registro</span>
+            </div>
+            
+            <div class="train-track-wrapper" data-html-import-id="html-import-87">
+                <!-- Track Line -->
+                <div class="train-track-line" data-html-import-id="html-import-88">
+                    <div class="train-track-progress canva-container" id="track-prog-fill" data-html-import-id="html-import-89" data-template-id="div-51" style="width: 0%; background-image: linear-gradient(rgb(45, 212, 191), rgb(45, 212, 191)) !important; background-clip: border-box !important;"></div>
+                </div>
+                
+                <!-- Sleepers/Wood blocks -->
+                <div class="train-track-ties" id="track-ties-container" data-html-import-id="html-import-90"><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div><div class="track-tie"></div></div>
+                
+                <!-- Node points -->
+                <div class="stations-list" id="timeline-stations-list" data-html-import-id="html-import-91"><div class="station-node active" id="station-node-0">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/1.png" class="station-tooltip-img">
+                        <span>Paso 1: Acceso e Ingreso a l...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-1">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/2.png" class="station-tooltip-img">
+                        <span>Paso 2: Exploración del Dash...</span>
+                </div><div class="station-node" id="station-node-2">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/3.png" class="station-tooltip-img">
+                        <span>Paso 3: Selección del Filtro...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-3">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/4.png" class="station-tooltip-img">
+                        <span>Paso 4: Acceso a la Categorí...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-4">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/5.png" class="station-tooltip-img">
+                        <span>Paso 5: Búsqueda del Diploma...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-5">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/6.png" class="station-tooltip-img">
+                        <span>Paso 6: Línea Disciplinar de...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-6">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/7.png" class="station-tooltip-img">
+                        <span>Paso 7: Despliegue Lateral e...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-7">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/8.png" class="station-tooltip-img">
+                        <span>Paso 8: Matrícula Definitiva...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-8">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/10.png" class="station-tooltip-img">
+                        <span>Paso 9: El Entorno de Formac...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-9">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/19.png" class="station-tooltip-img">
+                        <span>Paso 10: Estudio Exhaustivo y...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-10">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/20.png" class="station-tooltip-img">
+                        <span>Paso 11: Herramienta: Guías T...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-11">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/21.png" class="station-tooltip-img">
+                        <span>Paso 12: Herramienta: Mapa Co...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-12">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/23.png" class="station-tooltip-img">
+                        <span>Paso 13: Herramienta: Mapas M...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-13">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/24.png" class="station-tooltip-img">
+                        <span>Paso 14: Herramienta: Bloc de...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-14">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/26.png" class="station-tooltip-img">
+                        <span>Paso 15: Herramienta: Clips d...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-15">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/11.png" class="station-tooltip-img">
+                        <span>Paso 16: El Módulo Evaluativo...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-16">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/29.png" class="station-tooltip-img">
+                        <span>Paso 17: Resultados y Retroal...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-17">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/28.png" class="station-tooltip-img">
+                        <span>Paso 18: Mensaje de Logro Obt...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-18">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/27.png" class="station-tooltip-img">
+                        <span>Paso 19: Tus Insignias y Logr...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-19">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/30.png" class="station-tooltip-img">
+                        <span>Paso 20: Barra de Progreso al...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-20">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/31.png" class="station-tooltip-img">
+                        <span>Paso 21: Retorno a la Línea D...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-21">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/32.png" class="station-tooltip-img">
+                        <span>Paso 22: Inscripción Semanal ...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-22">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/32.png" class="station-tooltip-img">
+                        <span>Paso 23: ¡Hábitos de Estudio ...</span>
+                    </div>
+                </div><div class="station-node" id="station-node-23">
+                    <div class="station-tooltip">
+                        <img src="../../assets/agorac/29.png" class="station-tooltip-img">
+                        <span>Paso 24: Simulador de Quiz In...</span>
+                    </div>
+                </div></div>
+                
+                <!-- Sliding train cab -->
+                <div class="train-engine" id="timeline-train-engine" style="left: 0%;" data-html-import-id="html-import-92">
+                    <div class="train-engine-smoke canva-container" data-html-import-id="html-import-93" data-template-id="div-52" style="background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)) !important; background-clip: border-box !important;"></div>
+                    <div class="train-engine-icon canva-container" data-html-import-id="html-import-94" data-template-id="div-53" style="background-image: linear-gradient(rgb(45, 212, 191), rgb(45, 212, 191)) !important; background-clip: border-box !important; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(10, 14, 26) !important; --canva-color: #0a0e1aff; caret-color: rgb(10, 14, 26) !important;"><canva-span style="color: initial">🚂</canva-span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating action elements (Notes drawer trigger) -->
+    <div class="floating-action-container" data-html-import-id="html-import-95">
+        <button class="floating-btn canva-button" onclick="toggleNotesDrawer()" title="Mis Apuntes" data-html-import-id="html-import-96" data-template-id="button-54" style="background-image: linear-gradient(rgba(13, 148, 136, 0.85), rgba(13, 148, 136, 0.85)) !important; background-clip: border-box !important; color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-html-import-id="html-import-97"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" data-html-import-id="html-import-98"></path></svg>
+        </button>
+    </div>
+
+    <!-- Notes Sidebar Drawer -->
+    <div class="notes-drawer canva-container" id="drawer-notes" data-html-import-id="html-import-99" data-template-id="div-55" style="background-image: linear-gradient(rgba(10, 14, 26, 0.95), rgba(10, 14, 26, 0.95)) !important; background-clip: border-box !important;">
+        <div class="drawer-header" data-html-import-id="html-import-100">
+            <h3 data-html-import-id="html-import-101" data-template-id="h3-56" class="canva-text" data-canva-font-size="1.125rem" style="color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 700 !important; font-style: normal !important; font-size: 1.125rem !important;"><canva-inline-text data-template-id="canva-inline-text-57" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 700 !important; font-style: normal !important; font-size: 1.125rem !important;" data-canva-font-size="1.125rem"><canva-span style="color: initial">📝</canva-span> Mis</canva-inline-text><span data-html-import-id="html-import-102" data-template-id="span-58" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important;">Apuntes</span></h3>
+            <button class="close-drawer-btn canva-button" onclick="toggleNotesDrawer()" data-html-import-id="html-import-103" data-template-id="button-59" data-canva-font-size="1.1875rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(148, 163, 184) !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important; font-size: 1.1875rem !important;">×</button>
+        </div>
+        <textarea class="notes-textarea canva-input" id="textarea-apuntes" placeholder="Escribe tus notas e ideas para el diplomado aquí. Tus apuntes se guardarán automáticamente en tu navegador..." oninput="saveApuntes()" data-html-import-id="html-import-104" data-template-id="textarea-60" data-canva-font-size="0.875rem" style="background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)) !important; background-clip: border-box !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-weight: 400 !important; font-style: normal !important; font-size: 0.875rem !important;"></textarea>
+        <div class="notes-status-footer canva-container" data-html-import-id="html-import-105" data-template-id="div-61" data-canva-font-size="0.75rem" style="color: rgb(100, 116, 139) !important; --canva-color: #64748bff; caret-color: rgb(100, 116, 139) !important; font-size: 0.75rem !important;">
+            <span class="notes-save-status canva-text" id="label-save-indicator" data-html-import-id="html-import-106" data-template-id="span-62" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important;">✓ Guardado</span>
+            <span id="char-notes-counter" data-html-import-id="html-import-107" data-template-id="span-63" class="canva-text" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(100, 116, 139) !important; --canva-color: #64748bff; caret-color: rgb(100, 116, 139) !important;">0 caracteres</span>
+        </div>
+    </div>
+
+    <!-- Achievements Modal Dialog -->
+    <div class="modal-overlay canva-container" id="overlay-badges" onclick="closeAchievementsModal()" data-html-import-id="html-import-108" data-template-id="div-64" style="background-image: linear-gradient(rgba(5, 7, 15, 0.85), rgba(5, 7, 15, 0.85)) !important; background-clip: border-box !important;">
+        <div class="modal-box canva-container" onclick="event.stopPropagation()" data-html-import-id="html-import-109" data-template-id="div-65" style="background-image: linear-gradient(rgb(17, 24, 39), rgb(17, 24, 39)) !important; background-clip: border-box !important;">
+            <button class="modal-close-btn canva-button" onclick="closeAchievementsModal()" data-html-import-id="html-import-110" data-template-id="button-66" style="background-image: linear-gradient(rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)) !important; background-clip: border-box !important; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(148, 163, 184) !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important;">×</button>
+            <h2 style="font-family: var(--font-title); font-size: 1.375rem !important; color: rgb(255, 255, 255) !important; text-align: center; margin-bottom: 0.5rem; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 400 !important; font-style: normal !important;" data-html-import-id="html-import-111" data-template-id="h2-67" class="canva-text" data-canva-font-size="1.375rem"><canva-span style="color: initial">🏆</canva-span> Tus Logros Académicos</h2>
+            <p style="font-size: 0.875rem !important; color: rgb(148, 163, 184) !important; text-align: center; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; --canva-color: #94a3b8ff; caret-color: rgb(148, 163, 184) !important;" data-html-import-id="html-import-112" data-template-id="p-68" class="canva-text" data-canva-font-size="0.875rem">Recompensas obtenidas por recorrer e interactuar con la guía de Agora.</p>
+            
+            <div class="badges-list" id="modal-badges-list" data-html-import-id="html-import-113">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Lightbox overlay -->
+    <div class="lightbox-overlay canva-container" id="overlay-lightbox" onclick="closeLightbox()" data-html-import-id="html-import-114" data-template-id="div-69" style="background-image: linear-gradient(rgba(5, 7, 15, 0.96), rgba(5, 7, 15, 0.96)) !important; background-clip: border-box !important;">
+        <button class="lightbox-close-btn canva-button" onclick="closeLightbox()" data-html-import-id="html-import-115" data-template-id="button-70" style="background-image: linear-gradient(rgb(17, 94, 89), rgb(17, 94, 89)) !important; background-clip: border-box !important; white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important;">×</button>
+        <img class="lightbox-image canva-image" id="lightbox-img" onclick="event.stopPropagation()" data-html-import-id="html-import-116" data-template-id="img-71" alt="Full screen preview" src="../../assets/agorac/1.png">
+    </div>
+
+    <!-- Toast Badge Notification -->
+    <div class="toast-notification canva-container" id="toast-badge" data-html-import-id="html-import-117" data-template-id="div-72" style="background-image: linear-gradient(rgb(17, 24, 39), rgb(17, 24, 39)) !important; background-clip: border-box !important;">
+        <div class="toast-icon canva-container" data-html-import-id="html-import-118" data-template-id="div-73" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(248, 250, 252) !important; --canva-color: #f8fafcff; caret-color: rgb(248, 250, 252) !important; font-size: 2rem !important;" data-canva-font-size="2rem"><canva-span style="color: initial">🎖</canva-span>️</div>
+        <div class="toast-content" data-html-import-id="html-import-119">
+            <div class="toast-title canva-container" data-html-import-id="html-import-120" data-template-id="div-74" data-canva-font-size="0.75rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(45, 212, 191) !important; --canva-color: #2dd4bfff; caret-color: rgb(45, 212, 191) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.75rem !important;">¡Insignia Desbloqueada!</div>
+            <div class="toast-name canva-container" id="toast-badge-name" data-html-import-id="html-import-121" data-template-id="div-75" data-canva-font-size="0.9375rem" style="white-space: pre-wrap !important; overflow-wrap: normal !important; line-height: normal !important; color: rgb(255, 255, 255) !important; --canva-color: #ffffffff; caret-color: rgb(255, 255, 255) !important; font-weight: 700 !important; font-style: normal !important; font-size: 0.9375rem !important;">Ruta Iniciada</div>
+        </div>
+    </div>
+
+    <!-- --------------------------------------------------
+     * JAVASCRIPT APPLICATION LOGIC
+     * -------------------------------------------------- -->
+    <script data-html-import-id="html-import-122">
+        // Video Helpers
+        function isYouTube(url) {
+            return url && (url.includes('youtube.com') || url.includes('youtu.be'));
+        }
+
+        function getYouTubeId(url) {
+            if (!url) return null;
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function getYouTubeEmbedUrl(url) {
+            const id = getYouTubeId(url);
+            return id ? `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&rel=0` : url;
+        }
+
+        function isGoogleDrive(url) {
+            return url && url.includes('drive.google.com');
+        }
+
+        function getGoogleDriveEmbedUrl(url) {
+            if (!url) return '';
+            const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+                return `https://drive.google.com/file/d/${match[1]}/preview?autoplay=1`;
+            }
+            return url;
+        }
+
+        function isLocalVideo(url) {
+            return url && (url.endsWith('.mp4') || url.endsWith('.webm') || url.endsWith('.ogg'));
+        }
+
+        /* --------------------------------------------------
+         * 1. 23 STEPS DATA BASE (EXACT TXT CORRESPONDENCE)
+         * -------------------------------------------------- */
+        const stepsData = [
+            {
+                id: 1,
+                img: "../../assets/agorac/1.png",
+                category: "Inscripción",
+                title: "Acceso e Ingreso a la Plataforma",
+                desc: "Ingresa a la página oficial de <strong>Agora</strong> (<a href='https://agorac.co/login' target='_blank' rel='noopener noreferrer'>https://agorac.co/login</a>) y selecciona el botón <strong>Continuar con Google</strong>. Si aún no tienes tu cuenta de correo institucional, tendrás que iniciar sesión con tus credenciales asignadas en Agora.",
+                summary: [
+                    "URL oficial de ingreso: https://agorac.co/login",
+                    "Ingresar mediante el botón 'Continuar con Google'",
+                    "Uso obligatorio del correo institucional si ya está asignado"
+                ]
+            },
+            {
+                id: 2,
+                img: "../../assets/agorac/2.png",
+                category: "Inscripción",
+                title: "Exploración del Dashboard de Perfil",
+                desc: "Una vez iniciada la sesión, podrás ver el <strong>dashboard de tu perfil</strong>. Este te indica los días de racha que llevas activos, tus módulos de formación en curso y un pequeño módulo para 'Crear mis cursos'. Para comenzar el diplomado de inmediato, debes dirigirte a la opción <strong>Explorar</strong> en la barra de menú superior.",
+                summary: [
+                    "Revisión de días de racha y avance conceptual",
+                    "Ubicación del módulo 'Crear mis cursos'",
+                    "Acceso general al catálogo haciendo clic en 'Explorar'"
+                ]
+            },
+            {
+                id: 3,
+                img: "../../assets/agorac/3.png",
+                video: "https://drive.google.com/file/d/1pIBH5PCiexovqnzyiZ6MLivQBmQAY2zq/view?usp=sharing",
+                category: "Inscripción",
+                title: "Selección del Filtro de Diplomados",
+                desc: "Dentro de la pantalla de exploración de categorías de Agora, ubica y haz clic sobre el botón que tiene la etiqueta <strong>Diplomados</strong> para centrar la búsqueda en los programas de formación.",
+                summary: [
+                    "Navegación al catálogo de aprendizaje",
+                    "Filtro directo a través del botón 'Diplomados'",
+                    "Separación visual de otros cursos cortos"
+                ]
+            },
+            {
+                id: 4,
+                img: "../../assets/agorac/4.png",
+                category: "Inscripción",
+                title: "Acceso a la Categoría Pública",
+                desc: "En el listado de diplomados, haz clic en la sección <strong>Abiertos para todos</strong> de la categoría pública. Esto garantiza que puedas matricularte de manera inmediata y gratuita.",
+                summary: [
+                    "Ubicación de la sección de acceso público",
+                    "Acceso libre sin restricción de códigos",
+                    "Hacer clic en 'Abiertos para todos'"
+                ]
+            },
+            {
+                id: 5,
+                img: "../../assets/agorac/5.png",
+                category: "Inscripción",
+                title: "Búsqueda del Diplomado de Inteligencia Artificial",
+                desc: "Busca en el catálogo el programa titulado <strong>'Arquitectura Agentica y Transformación Operativa con Inteligencia Artificial'</strong>. Cuando lo encuentres, haz clic en el botón <strong>Ver mapa</strong> para abrir la estructura temática.",
+                summary: [
+                    "Localización del diplomado de Arquitectura Agéntica de IA",
+                    "Confirmación del título oficial del programa",
+                    "Entrar a la ruta temática con el botón 'Ver mapa'"
+                ]
+            },
+            {
+                id: 6,
+                img: "../../assets/agorac/6.png",
+                category: "Inscripción",
+                title: "Línea Disciplinar del Tren del Aprendizaje",
+                desc: "A continuación podrás ver la <strong>Línea Disciplinar</strong> de la trayectoria de estudio del diplomado, la cual irá creciendo semana a semana. Para iniciar tus clases, dale clic sobre el **icono del tren** en la estación de la sesión correspondiente.",
+                summary: [
+                    "Estudio visual en formato ferroviario de estaciones",
+                    "Malla de aprendizaje progresivo semanal",
+                    "Hacer clic en el tren/vagón de la estación activa"
+                ]
+            },
+            {
+                id: 7,
+                img: "../../assets/agorac/7.png",
+                category: "Inscripción",
+                title: "Despliegue Lateral e Inscripción",
+                desc: "Al pulsar sobre el tren de la sesión, se desplegará una pestaña informativa en la parte derecha de tu pantalla. Para confirmar que deseas estudiar este módulo, haz clic en el botón verde <strong>Inscribirme</strong>.",
+                summary: [
+                    "Despliegue automático de la pestaña de información",
+                    "Resumen de objetivos y temas de la sesión",
+                    "Registro del módulo mediante el botón verde 'Inscribirme'"
+                ]
+            },
+            {
+                id: 8,
+                img: "../../assets/agorac/8.png",
+                category: "Inscripción",
+                title: "Matrícula Definitiva en el Aula Virtual",
+                desc: "Se abrirá el dashboard propio de la sesión. Para ingresar de forma definitiva al entorno de formación, debes hacer clic sobre el botón azul de la derecha titulado <strong>Inscribirse ahora</strong>.",
+                summary: [
+                    "Acceso al dashboard de control de la sesión",
+                    "Ubicación del botón azul de validación",
+                    "Ingreso mediante 'Inscribirse ahora'"
+                ]
+            },
+            {
+                id: 9,
+                img: "../../assets/agorac/10.png",
+                category: "Plataforma",
+                title: "El Entorno de Formación del Estudiante",
+                desc: "Se desplegará el aula de estudio inteligente, la cual se organiza de forma interactiva en 3 módulos funcionales:<br>• <strong>Sesión 1 (Izquierda):</strong> Muestra la barra de progreso conceptual y las próximas lecciones bloqueadas con candados.<br>• <strong>Módulo 2 (Centro):</strong> Chat de IA para interactuar y plantear tus preguntas, con botones grises que proveen sugerencias directas.<br>• <strong>Módulo 3 (Derecha):</strong> Menú de herramientas del alumno.",
+                summary: [
+                    "Barra lateral izquierda: avance y candados de lecciones",
+                    "Chat central: tutor de Inteligencia Artificial activo",
+                    "Lateral derecho: herramientas adicionales para estudiantes"
+                ]
+            },
+            {
+                id: 10,
+                img: "../../assets/agorac/19.png",
+                category: "Plataforma",
+                title: "Estudio Exhaustivo y Generación de Resúmenes",
+                desc: "Es fundamental realizar un estudio exhaustivo de cada uno de los subtemas conversando con el tutor de IA. Te sugerimos generar resúmenes periódicos apoyándote en las herramientas complementarias situadas en el panel lateral derecho.",
+                summary: [
+                    "Leer y analizar a fondo las respuestas del chat",
+                    "Estructurar resúmenes individuales para estudio",
+                    "Aprovechar la caja de herramientas de la derecha"
+                ]
+            },
+            {
+                id: 11,
+                img: "../../assets/agorac/20.png",
+                category: "Estudio",
+                title: "Herramienta: Guías Teóricas Descargables",
+                desc: "En la pestaña de <strong>Guías</strong>, podrás visualizar y descargar los archivos PDF que contienen la documentación base de lectura del módulo. Esta opción es perfecta para el estudio sin conexión.",
+                summary: [
+                    "Acceso a la pestaña 'Guías' de herramientas",
+                    "Soporte teórico del módulo en formato PDF",
+                    "Opción de lectura en línea y descarga de documentos"
+                ]
+            },
+            {
+                id: 12,
+                img: "../../assets/agorac/21.png",
+                category: "Estudio",
+                title: "Herramienta: Mapa Conceptual de Temas",
+                desc: "Al hacer clic en la pestaña <strong>Mapa</strong>, el sistema te proporcionará una ayuda visual de qué temas específicos debes estudiar y cómo se conectan los conceptos a lo largo del módulo.",
+                summary: [
+                    "Acceso a la pestaña 'Mapa' de herramientas",
+                    "Estructura jerárquica de temas a estudiar",
+                    "Guía de orientación y consulta conceptual"
+                ]
+            },
+            {
+                id: 13,
+                img: "../../assets/agorac/23.png",
+                category: "Estudio",
+                title: "Herramienta: Mapas Mentales Conceptuales",
+                desc: "En la pestaña de **Mapas Mentales**, la plataforma te ayuda a visualizar y generar diagramas semánticos interactivos que relacionan los conceptos principales de la lección para fijar mejor el conocimiento.",
+                summary: [
+                    "Visualización dinámica de relaciones semánticas",
+                    "Ideal para sintetizar información teórica compleja",
+                    "Herramienta didáctica de asimilación rápida"
+                ]
+            },
+            {
+                id: 14,
+                img: "../../assets/agorac/24.png",
+                category: "Estudio",
+                title: "Herramienta: Bloc de Notas Personal",
+                desc: "En la pestaña de <strong>Notas</strong>, podrás registrar y guardar todas tus anotaciones, ideas clave, recordatorios importantes y resúmenes personales. (¡Usa el bloc flotante interactivo que diseñamos en este instructivo!).",
+                summary: [
+                    "Acceso a la pestaña 'Notas' de herramientas",
+                    "Anotaciones directas en el aula virtual",
+                    "Persistencia de apuntes en LocalStorage"
+                ]
+            },
+            {
+                id: 15,
+                img: "../../assets/agorac/26.png",
+                category: "Estudio",
+                title: "Herramienta: Clips de Audio",
+                desc: "En la pestaña de <strong>Audio</strong>, podrás reproducir explicaciones sonoras de corta duración con resúmenes de los temas del módulo. Estos clips te ayudarán a memorizar y repasar de forma ágil mediante el canal auditivo.",
+                summary: [
+                    "Acceso a la pestaña 'Audio' de herramientas",
+                    "Cápsulas explicativas de audio breves",
+                    "Optimización de repaso móvil y sin pantallas"
+                ]
+            },
+            {
+                id: 16,
+                img: "../../assets/agorac/11.png",
+                category: "Evaluación",
+                title: "El Módulo Evaluativo: El Quiz de Agora",
+                desc: "¡El Quiz es la sección más importante de la sesión! Es la herramienta que evaluará tus conocimientos adquiridos y permitirá desbloquear el siguiente módulo. Consta de un cuestionario de 5 preguntas que debes responder de forma correcta.",
+                summary: [
+                    "Evaluación obligatoria para habilitar el progreso",
+                    "Simulador de 5 preguntas de selección múltiple",
+                    "Requisito indispensable para avanzar en la ruta"
+                ]
+            },
+            {
+                id: 17,
+                img: "../../assets/agorac/29.png",
+                category: "Evaluación",
+                title: "Resultados y Retroalimentación del Quiz",
+                desc: "Al marcar tus respuestas y completar el examen, la plataforma te dará la retroalimentación al instante. (Te animamos a interactuar con nuestro simulador interactivo de quiz ubicado en esta misma pantalla).",
+                summary: [
+                    "Verificación inmediata de las respuestas correctas",
+                    "Análisis detallado de errores conceptuales",
+                    "Aprobación al contestar al menos 4 correctas"
+                ]
+            },
+            {
+                id: 18,
+                img: "../../assets/agorac/28.png",
+                category: "Evaluación",
+                title: "Mensaje de Logro Obtenido",
+                desc: "Una vez que apruebes el quiz del módulo con éxito, el sistema te mostrará un mensaje flotante de logro. Este logro valida los conocimientos teóricos adquiridos y certifica tu progreso.",
+                summary: [
+                    "Aviso de logro flotante tras aprobar el examen",
+                    "Desbloqueo de tu nivel académico en la malla",
+                    "Gamificación y premio a tu dedicación"
+                ]
+            },
+            {
+                id: 19,
+                img: "../../assets/agorac/27.png",
+                category: "Evaluación",
+                title: "Tus Insignias y Logros Académicos",
+                desc: "En tu perfil de sesión o en el panel de logros, podrás consultar la colección de insignias y medallas obtenidas por tu constancia, tus rachas de ingreso y tus calificaciones de quiz.",
+                summary: [
+                    "Consulta del medallero académico personal",
+                    "Registro histórico de logros del diplomado",
+                    "Premio al esfuerzo y el autoestudio"
+                ]
+            },
+            {
+                id: 20,
+                img: "../../assets/agorac/30.png",
+                category: "Continuidad",
+                title: "Barra de Progreso al 100%",
+                desc: "Tras completar todas las lecciones del chat y aprobar el quiz del módulo, asegúrate de verificar que tu **barra de progreso general** en la izquierda del entorno marque el <strong>100%</strong> de avance.",
+                summary: [
+                    "Validación visual de la culminación de actividades",
+                    "Barra lateral izquierda en estado completado",
+                    "Habilitación formal para pasar al siguiente vagón"
+                ]
+            },
+            {
+                id: 21,
+                img: "../../assets/agorac/31.png",
+                category: "Continuidad",
+                title: "Retorno a la Línea Disciplinar y Sesión 2",
+                desc: "Con tu progreso al 100%, regresa al mapa de la línea de aprendizaje general (el mapa del tren) y haz clic en la <strong>Segunda Sesión (segundo vagón)</strong> para volver a realizar todos los pasos anteriores.",
+                summary: [
+                    "Regreso al mapa conceptual del tren principal",
+                    "Clic sobre la estación 'Sesión 2' recién liberada",
+                    "Reinicio ordenado del ciclo de autoaprendizaje"
+                ]
+            },
+            {
+                id: 22,
+                img: "../../assets/agorac/32.png",
+                category: "Continuidad",
+                title: "Inscripción Semanal de Sesiones",
+                desc: "Ten muy presente que cada semana se habilitará una nueva sesión en el tren del aprendizaje. Recuerda ingresar a matricular de forma consecutiva cada vagón para no perder el ritmo formativo.",
+                summary: [
+                    "Publicación periódica de nuevos módulos de estudio",
+                    "Inscripción obligatoria vagón por vagón",
+                    "Consistencia para asegurar la graduación final"
+                ]
+            },
+            {
+                id: 23,
+                img: "../../assets/agorac/22.png",
+                category: "Continuidad",
+                title: "¡Hábitos de Estudio y Racha Diaria!",
+                desc: "Recuerda ingresar a diario para que suba tu racha de estudio y puedas obtener nuevos conocimientos. Mantener la constancia y el hábito diario potenciará tu aprendizaje y desarrollo profesional.<br><br><div class='quote-box'><em>«La inteligencia artificial no reemplazará a los humanos, pero los humanos que usan inteligencia artificial reemplazarán a los que no la usan.»</em></div>",
+                summary: [
+                    "Ingreso diario para acumular racha y subir tu nivel",
+                    "Potenciar el autoaprendizaje y disciplina constantes",
+                    "Frase de conocimiento motivacional inspiradora"
+                ]
+            },
+            {
+                id: 24,
+                img: "../../assets/agorac/25.png",
+                category: "Evaluación",
+                title: "Simulador de Quiz Interactiva",
+                desc: "Pon a prueba tus conocimientos sobre el funcionamiento de Agora C-Digital respondiendo al siguiente cuestionario interactivo de 5 preguntas. Para aprobar, debes obtener al menos 4 de 5 respuestas correctas.",
+                summary: [
+                    "Evalúa tu aprendizaje de todo el instructivo",
+                    "Simulador integrado con retroalimentación en tiempo real",
+                    "Desbloquea el logro 'Quiz Master' al contestar correctamente"
+                ]
+            }
+        ];
+
+        /* --------------------------------------------------
+         * 2. INTERACTIVE QUIZ QUESTIONS DATABASE
+         * -------------------------------------------------- */
+        const quizQuestions = [
+            {
+                question: "¿Cuál es la URL de acceso directo para ingresar a la plataforma de Agora?",
+                options: [
+                    "agorac.com/dashboard",
+                    "cdigital.cun.edu.co",
+                    "agorac.co/login",
+                    "agora.cdigital.edu"
+                ],
+                correct: 2,
+                feedback: "¡Excelente! La URL correcta de inicio de sesión en Agora es https://agorac.co/login"
+            },
+            {
+                question: "¿Qué botón debes pulsar en la sesión del diplomado para formalizar tu inscripción definitiva?",
+                options: [
+                    "Botón verde 'Inscribirme'",
+                    "Botón azul 'Inscribirse ahora'",
+                    "Botón gris 'Explorar'",
+                    "Botón cian 'Ver mapa'"
+                ],
+                correct: 1,
+                feedback: "¡Correcto! Una vez dentro de la sesión, el botón azul 'Inscribirse ahora' en la derecha completa tu matrícula."
+            },
+            {
+                question: "¿En qué panel del aula virtual se encuentran las herramientas de estudio (Guías, Mapa, Notas, Audio)?",
+                options: [
+                    "En el panel lateral derecho (Módulo 3)",
+                    "En el panel lateral izquierdo (Módulo 1)",
+                    "En el centro, integradas en el chat (Módulo 2)",
+                    "En la barra de menú superior de Agora"
+                ],
+                correct: 0,
+                feedback: "¡Muy bien! Las herramientas de estudio están agrupadas en el panel lateral derecho."
+            },
+            {
+                question: "¿Cuál es la función principal de las cápsulas de audio en el panel de herramientas?",
+                options: [
+                    "Escuchar música relajante para estudiar",
+                    "Grabar notas de voz para enviar al profesor",
+                    "Escuchar audio-resúmenes cortos para memorizar y repasar rápido",
+                    "Tener tutorías grupales con otros estudiantes"
+                ],
+                correct: 2,
+                feedback: "¡Exacto! Los audios cortos sirven como cápsulas condensadas de conocimiento para repasar rápido."
+            },
+            {
+                question: "¿Qué requisito es indispensable para desbloquear el siguiente módulo en la ruta del tren?",
+                options: [
+                    "Escribir al menos 100 palabras en el bloc de notas",
+                    "Descargar las guías teóricas al menos 3 veces",
+                    "Aprobar el Quiz evaluativo respondiendo correctamente las preguntas",
+                    "Mantener encendido el autoplay del instructivo"
+                ],
+                correct: 2,
+                feedback: "¡Perfecto! Completar y aprobar el quiz es el requisito del sistema para desbloquear el siguiente módulo en el tren de aprendizaje."
+            }
+        ];
+
+        /* --------------------------------------------------
+         * 3. GAMIFIED BADGES DATABASE
+         * -------------------------------------------------- */
+        const badgesData = [
+            {
+                id: "primer_paso",
+                name: "🚀 Ruta Iniciada",
+                desc: "Entraste a la guía interactiva del diplomado.",
+                condition: "Haber visualizado el Paso 1."
+            },
+            {
+                id: "matricula_ok",
+                name: "🎫 Inscrito en Agora",
+                desc: "Aprendiste cómo inscribirte en el aula virtual.",
+                condition: "Haber visualizado el Paso 8."
+            },
+            {
+                id: "entorno_estudiante",
+                name: "💻 Aula de IA",
+                desc: "Descubriste la estructura del aula inteligente.",
+                condition: "Haber visualizado el Paso 9."
+            },
+            {
+                id: "quiz_master",
+                name: "⚡ Quiz Master",
+                desc: "Aprobaste el simulador de quiz contestando correctamente.",
+                condition: "Aprobar el examen con 4/5 aciertos."
+            },
+            {
+                id: "manual_completado",
+                name: "🏆 Experto Agora",
+                desc: "Leíste los 24 pasos del instructivo interactivo.",
+                condition: "Marcar el 100% de los pasos como leídos."
+            }
+        ];
+
+        /* --------------------------------------------------
+         * 4. STATE SYSTEM & LOCAL STORAGE
+         * -------------------------------------------------- */
+        let state = {
+            currentIdx: 0,
+            viewMode: "guide", // guide or gallery
+            completedSteps: [],
+            unlockedBadges: [],
+            streakDays: 1,
+            autoplay: {
+                active: false,
+                timer: null,
+                duration: 8000, // 8 seconds per slide
+                tick: 0
+            },
+            quiz: {
+                currentQuestionIdx: 0,
+                selectedOption: null,
+                correctCount: 0,
+                completed: false
+            }
+        };
+
+        // DOM Elements
+        const activeStepImg = document.getElementById("active-step-img");
+        const activeStepVideo = document.getElementById("active-step-video");
+        const activeStepYoutube = document.getElementById("active-step-youtube");
+        const activeBadgeCategory = document.getElementById("active-badge-category");
+        const activeStepNumber = document.getElementById("active-step-number");
+        const activeStepTitle = document.getElementById("active-step-title");
+        const activeStepDesc = document.getElementById("active-step-desc");
+        const activeStepTakeaways = document.getElementById("active-step-takeaways");
+        
+        const btnNavPrev = document.getElementById("btn-nav-prev");
+        const btnNavNext = document.getElementById("btn-nav-next");
+        const btnMarkCompleted = document.getElementById("btn-mark-completed");
+        
+        const btnAutoplay = document.getElementById("btn-autoplay");
+        const svgPlayIcon = document.getElementById("svg-play-icon");
+        const autoplayRing = document.getElementById("autoplay-ring");
+        const autoplayTimerFill = document.getElementById("autoplay-timer-fill");
+        
+        const valStreak = document.getElementById("val-streak");
+        const valBadgesCount = document.getElementById("val-badges-count");
+        const valProgressPercent = document.getElementById("val-progress-percent");
+        const valProgressRing = document.getElementById("val-progress-ring");
+        
+        const timelineTrainEngine = document.getElementById("timeline-train-engine");
+        const trackProgFill = document.getElementById("track-prog-fill");
+        const trainStationIndicator = document.getElementById("train-station-indicator");
+
+        /* --------------------------------------------------
+         * 5. INITIALIZATION
+         * -------------------------------------------------- */
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            buildTrainTrack();
+            renderStep(state.currentIdx);
+            
+            // Textarea load
+            const savedNotes = localStorage.getItem("agora_notes");
+            const textareaApuntes = document.getElementById("textarea-apuntes");
+            if (savedNotes) {
+                textareaApuntes.value = savedNotes;
+                document.getElementById("char-notes-counter").textContent = `${savedNotes.length} caracteres`;
+            }
+
+            // Keyboard navigation
+            document.addEventListener("keydown", (e) => {
+                if (document.activeElement === textareaApuntes) return; // Ignore inside textarea
+                if (e.key === "ArrowRight") {
+                    changeStep(1);
+                } else if (e.key === "ArrowLeft") {
+                    changeStep(-1);
+                }
+            });
+        });
+
+        /* --------------------------------------------------
+         * 6. TIMELINE & TRAIN GRAPHIC GENERATOR
+         * -------------------------------------------------- */
+        function buildTrainTrack() {
+            const listStations = document.getElementById("timeline-stations-list");
+            const trackTiesContainer = document.getElementById("track-ties-container");
+            listStations.innerHTML = "";
+            trackTiesContainer.innerHTML = "";
+
+            const total = stepsData.length;
+            
+            // Build ties (durmientes de madera del tren)
+            const tiesCount = 45;
+            for (let i = 0; i < tiesCount; i++) {
+                const tie = document.createElement("div");
+                tie.className = "track-tie";
+                trackTiesContainer.appendChild(tie);
+            }
+
+            // Build station nodes
+            stepsData.forEach((step, idx) => {
+                const node = document.createElement("div");
+                node.className = "station-node";
+                node.id = `station-node-${idx}`;
+                node.onclick = () => jumpToStep(idx);
+                
+                const isCompleted = state.completedSteps.includes(step.id);
+                if (isCompleted) node.classList.add("completed");
+                if (idx === state.currentIdx) node.classList.add("active");
+
+                // Tooltip structure
+                node.innerHTML = `
+                    <div class="station-tooltip">
+                        <img src="${step.img}" class="station-tooltip-img">
+                        <span>Paso ${step.id}: ${step.title.substring(0, 20)}...</span>
+                    </div>
+                `;
+
+                listStations.appendChild(node);
+            });
+        }
+
+        /* --------------------------------------------------
+         * 7. STATE LOADER
+         * -------------------------------------------------- */
+        function loadState() {
+            const savedCompleted = localStorage.getItem("agora_completed");
+            if (savedCompleted) {
+                state.completedSteps = JSON.parse(savedCompleted);
+            }
+            
+            const savedBadges = localStorage.getItem("agora_badges");
+            if (savedBadges) {
+                state.unlockedBadges = JSON.parse(savedBadges);
+            }
+
+            // Simulating Streak
+            const savedStreak = localStorage.getItem("agora_streak");
+            const lastVisit = localStorage.getItem("agora_last_visit_date");
+            let streak = savedStreak ? parseInt(savedStreak) : 1;
+            const todayStr = new Date().toDateString();
+
+            if (lastVisit && lastVisit !== todayStr) {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                if (lastVisit === yesterday.toDateString()) {
+                    streak += 1;
+                } else {
+                    streak = 1; // broken streak
+                }
+            }
+            
+            state.streakDays = streak;
+            valStreak.textContent = streak;
+            localStorage.setItem("agora_last_visit_date", todayStr);
+            localStorage.setItem("agora_streak", streak.toString());
+
+            valBadgesCount.textContent = `${state.unlockedBadges.length}/5`;
+            updateProgressMetrics();
+        }
+
+        function updateProgressMetrics() {
+            const total = stepsData.length;
+            const completed = state.completedSteps.length;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            // Circle ring progress update
+            valProgressPercent.textContent = `${percent}%`;
+            const strokeDashOffset = 125.6 - (125.6 * percent) / 100;
+            valProgressRing.style.strokeDashoffset = strokeDashOffset;
+
+            // Train track progress fill
+            const trainPercent = total > 1 ? (state.currentIdx / (total - 1)) * 100 : 0;
+            trackProgFill.style.width = `${trainPercent}%`;
+            
+            // Check manual complete badge
+            if (completed === total) {
+                unlockBadge("manual_completado");
+            }
+        }
+
+        /* --------------------------------------------------
+         * 8. STEP RENDERER
+         * -------------------------------------------------- */
+        function renderStep(idx) {
+            if (idx < 0 || idx >= stepsData.length) return;
+            state.currentIdx = idx;
+            const step = stepsData[idx];
+
+            // 1. Transition Image or Video
+            activeStepImg.style.opacity = 0;
+            if (activeStepVideo) activeStepVideo.style.opacity = 0;
+            if (activeStepYoutube) activeStepYoutube.style.opacity = 0;
+            
+            setTimeout(() => {
+                const videoUrl = step.video || (isLocalVideo(step.img) || isYouTube(step.img) || isGoogleDrive(step.img) ? step.img : null);
+                
+                if (videoUrl) {
+                    activeStepImg.style.display = 'none';
+                    
+                    if (isYouTube(videoUrl) || isGoogleDrive(videoUrl)) {
+                        if (activeStepVideo) {
+                            activeStepVideo.style.display = 'none';
+                            activeStepVideo.pause();
+                        }
+                        if (activeStepYoutube) {
+                            let embedUrl = videoUrl;
+                            if (isYouTube(videoUrl)) {
+                                embedUrl = getYouTubeEmbedUrl(videoUrl);
+                            } else if (isGoogleDrive(videoUrl)) {
+                                embedUrl = getGoogleDriveEmbedUrl(videoUrl);
+                            }
+                            
+                            if (activeStepYoutube.src !== embedUrl) {
+                                activeStepYoutube.src = embedUrl;
+                            }
+                            activeStepYoutube.style.display = 'block';
+                            activeStepYoutube.style.opacity = 1;
+                        }
+                    } else if (isLocalVideo(videoUrl)) {
+                        if (activeStepYoutube) {
+                            activeStepYoutube.style.display = 'none';
+                            activeStepYoutube.src = '';
+                        }
+                        if (activeStepVideo) {
+                            if (activeStepVideo.src !== videoUrl) {
+                                activeStepVideo.src = videoUrl;
+                            }
+                            activeStepVideo.style.display = 'block';
+                            activeStepVideo.style.opacity = 1;
+                            activeStepVideo.play().catch(err => console.log('Autoplay blocked:', err));
+                        }
+                    }
+                } else {
+                    if (activeStepVideo) {
+                        activeStepVideo.style.display = 'none';
+                        activeStepVideo.pause();
+                    }
+                    if (activeStepYoutube) {
+                        activeStepYoutube.style.display = 'none';
+                        activeStepYoutube.src = '';
+                    }
+                    activeStepImg.src = step.img;
+                    activeStepImg.style.display = 'block';
+                    activeStepImg.style.opacity = 1;
+                }
+            }, 120);
+
+            // Zoom button visibility depending on video presence
+            const zoomBtn = document.querySelector(".viewer-actions");
+            if (zoomBtn) {
+                const videoUrl = step.video || (isLocalVideo(step.img) || isYouTube(step.img) || isGoogleDrive(step.img) ? step.img : null);
+                zoomBtn.style.display = videoUrl ? "none" : "block";
+            }
+
+            // 2. Set Category Badge Color Theme dynamically
+            activeBadgeCategory.textContent = step.category;
+            let themeColor = "var(--cat-inscripcion)";
+            if (step.category === "Plataforma") themeColor = "var(--cat-plataforma)";
+            else if (step.category === "Estudio") themeColor = "var(--cat-estudio)";
+            else if (step.category === "Evaluación") themeColor = "var(--cat-evaluacion)";
+            else if (step.category === "Continuidad") themeColor = "var(--cat-continuidad)";
+            
+            activeBadgeCategory.style.backgroundColor = themeColor;
+            activeBadgeCategory.style.boxShadow = `0 4px 15px ${themeColor}66`;
+
+            // Adjust border gradient line color
+            const infoCard = document.getElementById("guide-info-card");
+            infoCard.style.setProperty("--color-teal", themeColor);
+
+            // 3. Render Titles & Descriptions
+            const padNum = String(step.id).padStart(2, '0');
+            activeStepNumber.textContent = `Paso ${padNum} / ${stepsData.length}`;
+            activeStepTitle.textContent = step.title;
+            activeStepDesc.innerHTML = step.desc;
+
+            // 4. Render takeaways card
+            activeStepTakeaways.innerHTML = "";
+            step.summary.forEach(point => {
+                const li = document.createElement("li");
+                li.className = "takeaway-item";
+                li.innerHTML = point;
+                activeStepTakeaways.appendChild(li);
+            });
+
+            // 5. In-Context Quiz Controller (Step 24 is the quiz step)
+            const quizBox = document.getElementById("incontext-quiz-box");
+            const takeawayBox = document.getElementById("takeaway-box");
+            
+            // Show quiz simulator directly inside the panel for the final quiz step
+            if (step.id === 24) {
+                quizBox.style.display = "block";
+                takeawayBox.style.display = "none";
+                renderQuizSim();
+            } else {
+                quizBox.style.display = "none";
+                takeawayBox.style.display = "block";
+            }
+
+            // 6. Navigation Buttons States
+            btnNavPrev.disabled = idx === 0;
+            btnNavNext.disabled = idx === stepsData.length - 1;
+
+            // 7. Completed Check state
+            const isCompleted = state.completedSteps.includes(step.id);
+            if (isCompleted) {
+                btnMarkCompleted.className = "read-status-btn completed";
+                btnMarkCompleted.querySelector("span").textContent = "Leído ✓";
+            } else {
+                btnMarkCompleted.className = "read-status-btn";
+                btnMarkCompleted.querySelector("span").textContent = "Marcar como Leído";
+            }
+
+            // 8. Move Train Engine Smoothly on Track
+            const total = stepsData.length;
+            const trackOffset = total > 1 ? (idx / (total - 1)) * 100 : 0;
+            timelineTrainEngine.style.left = `${trackOffset}%`;
+            trainStationIndicator.textContent = `Vagón actual: Paso ${step.id} - ${step.title}`;
+
+            // Adjust active node css class
+            document.querySelectorAll(".station-node").forEach(node => {
+                node.classList.remove("active");
+            });
+            const activeNode = document.getElementById(`station-node-${idx}`);
+            if (activeNode) activeNode.classList.add("active");
+
+            // 9. Check navigational milestones badges
+            checkNavigationMilestones(step.id);
+            updateProgressMetrics();
+        }
+
+        function changeStep(direction) {
+            let next = state.currentIdx + direction;
+            if (next >= 0 && next < stepsData.length) {
+                renderStep(next);
+                if (state.autoplay.active) {
+                    resetAutoplayTimer();
+                }
+            }
+        }
+
+        function jumpToStep(idx) {
+            renderStep(idx);
+            if (state.autoplay.active) {
+                resetAutoplayTimer();
+            }
+            if (state.viewMode === "gallery") {
+                switchViewMode("guide");
+            }
+        }
+
+        /* --------------------------------------------------
+         * 9. COMPLETED STEPS HANDLER
+         * -------------------------------------------------- */
+        function toggleCompletedActiveStep() {
+            const stepId = stepsData[state.currentIdx].id;
+            const index = state.completedSteps.indexOf(stepId);
+
+            if (index === -1) {
+                state.completedSteps.push(stepId);
+                const node = document.getElementById(`station-node-${state.currentIdx}`);
+                if (node) node.classList.add("completed");
+            } else {
+                state.completedSteps.splice(index, 1);
+                const node = document.getElementById(`station-node-${state.currentIdx}`);
+                if (node) node.classList.remove("completed");
+            }
+
+            localStorage.setItem("agora_completed", JSON.stringify(state.completedSteps));
+            renderStep(state.currentIdx);
+        }
+
+        function forceMarkCompleted(stepId) {
+            if (!state.completedSteps.includes(stepId)) {
+                state.completedSteps.push(stepId);
+                const stepIdx = stepsData.findIndex(s => s.id === stepId);
+                const node = document.getElementById(`station-node-${stepIdx}`);
+                if (node) node.classList.add("completed");
+                localStorage.setItem("agora_completed", JSON.stringify(state.completedSteps));
+                updateProgressMetrics();
+            }
+        }
+
+        /* --------------------------------------------------
+         * 10. DUAL VIEW MODE toggler (GUIDE vs GALLERY)
+         * -------------------------------------------------- */
+        function switchViewMode(mode) {
+            state.viewMode = mode;
+            const btnGuide = document.getElementById("btn-mode-guide");
+            const btnGallery = document.getElementById("btn-mode-gallery");
+            const containerGuide = document.getElementById("container-guide-mode");
+            const containerGallery = document.getElementById("container-gallery-mode");
+            const timelineTrainSection = document.getElementById("timeline-train-section");
+
+            if (mode === "guide") {
+                btnGuide.classList.add("active");
+                btnGallery.classList.remove("active");
+                containerGuide.style.display = "grid";
+                containerGallery.style.display = "none";
+                timelineTrainSection.style.display = "flex";
+                renderStep(state.currentIdx);
+            } else {
+                btnGuide.classList.remove("active");
+                btnGallery.classList.add("active");
+                containerGuide.style.display = "none";
+                containerGallery.style.display = "grid";
+                timelineTrainSection.style.display = "none";
+                
+                // Stop Autoplay if running
+                if (state.autoplay.active) {
+                    toggleAutoplay();
+                }
+
+                // Stop active video/iframe playback
+                if (activeStepVideo) {
+                    activeStepVideo.style.display = 'none';
+                    activeStepVideo.pause();
+                }
+                if (activeStepYoutube) {
+                    activeStepYoutube.style.display = 'none';
+                    activeStepYoutube.src = '';
+                }
+                
+                renderGalleryGrid();
+            }
+        }
+
+        function renderGalleryGrid() {
+            const container = document.getElementById("container-gallery-mode");
+            container.innerHTML = "";
+
+            stepsData.forEach((step, idx) => {
+                const card = document.createElement("div");
+                card.className = "gallery-card";
+                card.onclick = () => jumpToStep(idx);
+
+                const isRead = state.completedSteps.includes(step.id);
+                const statusIcon = isRead ? "✓ Leído" : "○ Pendiente";
+                const statusClass = isRead ? "read" : "unread";
+
+                let themeColor = "var(--cat-inscripcion)";
+                if (step.category === "Plataforma") themeColor = "var(--cat-plataforma)";
+                else if (step.category === "Estudio") themeColor = "var(--cat-estudio)";
+                else if (step.category === "Evaluación") themeColor = "var(--cat-evaluacion)";
+                else if (step.category === "Continuidad") themeColor = "var(--cat-continuidad)";
+
+                card.innerHTML = `
+                    <div class="gallery-card-img-wrapper">
+                        <span class="gallery-card-badge" style="background-color: ${themeColor};">${step.category}</span>
+                        <img src="${step.img}" class="gallery-card-img">
+                    </div>
+                    <div class="gallery-card-info">
+                        <div class="gallery-card-id">PASO ${String(step.id).padStart(2, '0')}</div>
+                        <h4 class="gallery-card-title">${step.title}</h4>
+                        <p class="gallery-card-desc">${step.desc.replace(/<[^>]*>/g, '')}</p>
+                        <div class="gallery-card-footer">
+                            <span class="gallery-card-status ${statusClass}">${statusIcon}</span>
+                            <span style="color: var(--text-muted);">Haga clic para ir</span>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        /* --------------------------------------------------
+         * 11. QUIZ SIMULATOR IN-FLOW
+         * -------------------------------------------------- */
+        function renderQuizSim() {
+            const questionText = document.getElementById("incontext-question-text");
+            const optionsList = document.getElementById("incontext-options-list");
+            const quizFeedback = document.getElementById("incontext-quiz-feedback");
+            const quizBox = document.getElementById("incontext-quiz-box");
+            
+            const qNum = document.getElementById("incontext-question-index");
+            const qScore = document.getElementById("incontext-score-text");
+
+            quizFeedback.style.display = "none";
+            
+            if (state.quiz.completed) {
+                // Render finished view
+                const isApproved = state.quiz.correctCount >= 4;
+                quizBox.className = "incontext-quiz-container approved-theme";
+                
+                questionText.innerHTML = isApproved 
+                    ? `<div style='text-align:center;'><span style='font-size:2rem;'>🎉</span><br><span style='color:#34d399; font-weight:700;'>¡Quiz Aprobado!</span></div>`
+                    : `<div style='text-align:center;'><span style='font-size:2rem;'>⚠️</span><br><span style='color:#f87171; font-weight:700;'>Quiz No Aprobado</span></div>`;
+                
+                optionsList.innerHTML = isApproved 
+                    ? `<p style='font-size:0.85rem; color:var(--text-secondary); text-align:center; line-height:1.5; margin: 0.5rem 0 1rem 0;'>Has contestado de manera correcta el simulador interactivo de Agora C-Digital. ¡Buen trabajo!</p>`
+                    : `<p style='font-size:0.85rem; color:var(--text-secondary); text-align:center; line-height:1.5; margin: 0.5rem 0 1rem 0;'>Debes contestar de manera correcta al menos 4 de las 5 preguntas del cuestionario. Te sugerimos reintentar.</p>`;
+
+                optionsList.innerHTML += `<button class="read-status-btn" style="margin:0 auto; display:block;" onclick="restartQuiz()">Reintentar Cuestionario</button>`;
+                
+                qNum.textContent = "Evaluación terminada";
+                qScore.textContent = `Puntaje: ${state.quiz.correctCount}/5`;
+                
+                // Complete Quiz Steps
+                forceMarkCompleted(24);
+                return;
+            }
+
+            quizBox.className = "incontext-quiz-container";
+            const q = quizQuestions[state.quiz.currentQuestionIdx];
+            qNum.textContent = `Pregunta ${state.quiz.currentQuestionIdx + 1} de 5`;
+            qScore.textContent = `Aciertos: ${state.quiz.correctCount}/5`;
+
+            questionText.textContent = q.question;
+            optionsList.innerHTML = "";
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-option-button";
+                btn.innerHTML = `${index + 1}. ${opt}`;
+                btn.onclick = () => selectQuizAnswer(index);
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(selIdx) {
+            if (state.quiz.selectedOption !== null) return; // Prevent double trigger
+            
+            state.quiz.selectedOption = selIdx;
+            const q = quizQuestions[state.quiz.currentQuestionIdx];
+            const isCorrect = selIdx === q.correct;
+            
+            const btnList = document.querySelectorAll(".quiz-option-button");
+            btnList.forEach(btn => btn.classList.add("disabled"));
+
+            const selBtn = btnList[selIdx];
+            const feedbackBox = document.getElementById("incontext-quiz-feedback");
+
+            if (isCorrect) {
+                selBtn.classList.add("correct");
+                state.quiz.correctCount++;
+                feedbackBox.className = "quiz-feedback-box correct";
+                feedbackBox.textContent = `✓ ¡Correcto! ${q.feedback}`;
+            } else {
+                selBtn.classList.add("incorrect");
+                btnList[q.correct].classList.add("correct");
+                feedbackBox.className = "quiz-feedback-box incorrect";
+                feedbackBox.textContent = `✗ Incorrecto. La respuesta correcta era la ${q.correct + 1}.`;
+            }
+
+            document.getElementById("incontext-score-text").textContent = `Aciertos: ${state.quiz.correctCount}/5`;
+
+            setTimeout(() => {
+                state.quiz.selectedOption = null;
+                state.quiz.currentQuestionIdx++;
+                
+                if (state.quiz.currentQuestionIdx >= quizQuestions.length) {
+                    state.quiz.completed = true;
+                    if (state.quiz.correctCount >= 4) {
+                        unlockBadge("quiz_master");
+                    }
+                }
+                renderQuizSim();
+            }, 3500);
+        }
+
+        function restartQuiz() {
+            state.quiz.currentQuestionIdx = 0;
+            state.quiz.selectedOption = null;
+            state.quiz.correctCount = 0;
+            state.quiz.completed = false;
+            renderQuizSim();
+        }
+
+        /* --------------------------------------------------
+         * 12. AUTOPLAY PRESENTATION CONTROLLER
+         * -------------------------------------------------- */
+        function toggleAutoplay() {
+            if (state.autoplay.active) {
+                // Pause
+                state.autoplay.active = false;
+                btnAutoplay.classList.remove("active");
+                svgPlayIcon.setAttribute("d", "M8 5v14l11-7z");
+                autoplayRing.classList.remove("active");
+                clearInterval(state.autoplay.timer);
+            } else {
+                // Play
+                state.autoplay.active = true;
+                btnAutoplay.classList.add("active");
+                svgPlayIcon.setAttribute("d", "M6 19h4V5H6v14zm8-14v14h4V5h-4z");
+                autoplayRing.classList.add("active");
+                
+                startAutoplayTimer();
+            }
+        }
+
+        function startAutoplayTimer() {
+            state.autoplay.tick = 0;
+            autoplayTimerFill.style.strokeDashoffset = 125.6;
+
+            state.autoplay.timer = setInterval(() => {
+                state.autoplay.tick += 100;
+                
+                const percent = (state.autoplay.tick / state.autoplay.duration);
+                const offset = 125.6 - (125.6 * percent);
+                autoplayTimerFill.style.strokeDashoffset = offset;
+
+                if (state.autoplay.tick >= state.autoplay.duration) {
+                    // Automatically mark completed before advancing
+                    forceMarkCompleted(stepsData[state.currentIdx].id);
+
+                    if (state.currentIdx < stepsData.length - 1) {
+                        changeStep(1);
+                    } else {
+                        // Finished walkthrough
+                        toggleAutoplay();
+                        showConfettiCelebration();
+                    }
+                }
+            }, 100);
+        }
+
+        function resetAutoplayTimer() {
+            clearInterval(state.autoplay.timer);
+            startAutoplayTimer();
+        }
+
+        /* --------------------------------------------------
+         * 13. APUNTES BLOC DE NOTAS DRAWER
+         * -------------------------------------------------- */
+        function toggleNotesDrawer() {
+            const drawer = document.getElementById("drawer-notes");
+            drawer.classList.toggle("open");
+        }
+
+        function saveApuntes() {
+            const text = document.getElementById("textarea-apuntes").value;
+            localStorage.setItem("agora_notes", text);
+            document.getElementById("char-notes-counter").textContent = `${text.length} caracteres`;
+
+            const labelSave = document.getElementById("label-save-indicator");
+            labelSave.classList.add("show");
+            
+            // Auto hide save indicator
+            clearTimeout(window.notesSaveTimeout);
+            window.notesSaveTimeout = setTimeout(() => {
+                labelSave.classList.remove("show");
+            }, 1200);
+        }
+
+        /* --------------------------------------------------
+         * 14. GAMIFICATION & BADGES SYSTEM
+         * -------------------------------------------------- */
+        function openAchievementsModal() {
+            renderModalBadges();
+            document.getElementById("overlay-badges").classList.add("active");
+        }
+
+        function closeAchievementsModal() {
+            document.getElementById("overlay-badges").classList.remove("active");
+        }
+
+        function renderModalBadges() {
+            const list = document.getElementById("modal-badges-list");
+            list.innerHTML = "";
+
+            badgesData.forEach(badge => {
+                const isUnlocked = state.unlockedBadges.includes(badge.id);
+                const card = document.createElement("div");
+                card.className = `badge-item-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+
+                card.innerHTML = `
+                    <div class="badge-visual-circle">
+                        ${isUnlocked ? '🎖️' : '🔒'}
+                    </div>
+                    <div class="badge-text-details">
+                        <span class="badge-item-name">${badge.name}</span>
+                        <span class="badge-item-desc">${badge.desc}</span>
+                        <span style="font-size:0.65rem; color:var(--text-muted);">Requisito: ${badge.condition}</span>
+                        <span class="badge-status-tag ${isUnlocked ? 'unlocked' : 'locked'}">
+                            ${isUnlocked ? 'Desbloqueado' : 'Bloqueado'}
+                        </span>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function unlockBadge(badgeId) {
+            if (!state.unlockedBadges.includes(badgeId)) {
+                state.unlockedBadges.push(badgeId);
+                localStorage.setItem("agora_badges", JSON.stringify(state.unlockedBadges));
+                
+                // Show floating toast
+                const badge = badgesData.find(b => b.id === badgeId);
+                if (badge) {
+                    showToastNotification(badge.name);
+                }
+
+                valBadgesCount.textContent = `${state.unlockedBadges.length}/5`;
+                showConfettiCelebration();
+            }
+        }
+
+        function showToastNotification(name) {
+            const toast = document.getElementById("toast-badge");
+            document.getElementById("toast-badge-name").textContent = name;
+            
+            toast.classList.add("active");
+            setTimeout(() => {
+                toast.classList.remove("active");
+            }, 4500);
+        }
+
+        function checkNavigationMilestones(stepId) {
+            if (stepId === 1) unlockBadge("primer_paso");
+            if (stepId === 8) unlockBadge("matricula_ok");
+            if (stepId === 9) unlockBadge("entorno_estudiante");
+        }
+
+        /* --------------------------------------------------
+         * 15. IMAGE LIGHTBOX OVERLAY
+         * -------------------------------------------------- */
+        function openLightbox() {
+            const currentStep = stepsData[state.currentIdx];
+            const videoUrl = currentStep.video || (isLocalVideo(currentStep.img) || isYouTube(currentStep.img) || isGoogleDrive(currentStep.img) ? currentStep.img : null);
+            if (videoUrl) return; // Do not open lightbox for video steps
+            
+            const overlay = document.getElementById("overlay-lightbox");
+            const img = document.getElementById("lightbox-img");
+            img.src = currentStep.img;
+            overlay.classList.add("active");
+        }
+
+        function closeLightbox() {
+            document.getElementById("overlay-lightbox").classList.remove("active");
+        }
+
+        /* --------------------------------------------------
+         * 16. CANVAS CONFETTI EFFECT
+         * -------------------------------------------------- */
+        function showConfettiCelebration() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.style.display = "block";
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const confettiCount = 140;
+            const colors = ['#2dd4bf', '#38bdf8', '#818cf8', '#34d399', '#ffffff'];
+            const particles = [];
+            
+            class ConfettiParticle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height - canvas.height;
+                    this.r = Math.random() * 5 + 4;
+                    this.d = Math.random() * confettiCount;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.tilt = Math.random() * 8 - 4;
+                    this.tiltAngleIncremental = Math.random() * 0.05 + 0.02;
+                    this.tiltAngle = 0;
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    ctx.lineWidth = this.r / 1.8;
+                    ctx.strokeStyle = this.color;
+                    ctx.moveTo(this.x + this.tilt + this.r / 2, this.y);
+                    ctx.lineTo(this.x + this.tilt, this.y + this.tilt + this.r / 2);
+                    ctx.stroke();
+                }
+                
+                update() {
+                    this.tiltAngle += this.tiltAngleIncremental;
+                    this.y += (Math.cos(this.d) + 3 + this.r / 2.2) / 2;
+                    this.x += Math.sin(this.tiltAngle);
+                    this.tilt = Math.sin(this.tiltAngle - this.r / 2) * 5;
+                    
+                    if (this.y > canvas.height) {
+                        this.y = -20;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+            }
+            
+            for (let i = 0; i < confettiCount; i++) {
+                particles.push(new ConfettiParticle());
+            }
+            
+            let animId;
+            const duration = 4000;
+            const start = Date.now();
+            
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                
+                if (Date.now() - start < duration) {
+                    animId = requestAnimationFrame(loop);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    canvas.style.display = "none";
+                    cancelAnimationFrame(animId);
+                }
+            }
+            loop();
+        }
+    </script>
+
+
+<canva-element-overlay style="position: fixed; z-index: 2147483647; pointer-events: none;"><template shadowrootmode="open"><div style="position: fixed; pointer-events: none; inset: 0px;"></div></template></canva-element-overlay>    <a id="back-to-presentation-fab" href="../../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body></html>

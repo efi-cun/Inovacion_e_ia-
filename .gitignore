@@ -1,0 +1,6 @@
+*.bak
+index_backup_*.html
+*.eml
+*.pptx
+.DS_Store
+Thumbs.db

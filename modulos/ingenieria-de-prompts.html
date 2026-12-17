@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+    <meta name="author" content="Yeison Oyola Triviño">
+    <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+    <title>NEURAL_PROMPT v4.0 // Masterclass & Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=JetBrains+Mono:ital,wght@0,300;0,500;0,700;1,400&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #020408;
+            --card-bg: rgba(8, 15, 30, 0.75);
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff0055;
+            --neon-green: #00ff66;
+            --neon-purple: #7000ff;
+            --neon-orange: #ff9900;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(0, 243, 255, 0.25);
+            --glow-cyan: 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(0, 243, 255, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+        }
+
+        /* HUD Overlay Scanlines */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Cyber Canvas Background */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header Nav */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 4, 8, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #fff;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-dot {
+            width: 10px; height: 10px;
+            background: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            margin-left: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 140px 20px 80px 20px;
+        }
+
+        section {
+            margin-bottom: 120px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .tagline {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-dim);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .cyber-image-frame {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.2);
+            background: #000;
+        }
+
+        .cyber-image-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            filter: contrast(1.1) brightness(0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .cyber-image-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .cyber-image-frame::after {
+            content: 'NEURAL_LINK // ACTIVE';
+            position: absolute;
+            bottom: 12px; right: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--neon-green);
+            padding: 4px 8px;
+            border: 1px solid var(--neon-green);
+            border-radius: 4px;
+        }
+
+        /* GRID LAYOUTS */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .cyber-card:hover .card-img-container img {
+            transform: scale(1.08);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .card-num {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-magenta);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* MOTOR DE IA & TEMPERATURA */
+        .engine-box {
+            background: var(--card-bg);
+            border: 1px solid var(--neon-purple);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .temp-slider-container {
+            margin-top: 20px;
+            background: rgba(2, 4, 8, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(112, 0, 255, 0.3);
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            outline: none;
+            -webkit-appearance: none;
+            margin: 15px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* FORMULA INTERACTIVA */
+        .formula-box {
+            background: rgba(3, 7, 18, 0.9);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .formula-step {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .formula-step:hover, .formula-step.active {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 102, 0.08);
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+        }
+
+        .formula-step h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-green);
+            margin-bottom: 5px;
+        }
+
+        /* TERMINAL DISPLAY */
+        .terminal {
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 20px;
+            position: relative;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-content {
+            color: #33ff57;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            min-height: 90px;
+        }
+
+        /* SIMULADOR / PLAYGROUND */
+        .playground {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        select, input {
+            width: 100%;
+            background: rgba(2, 4, 8, 0.85);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 6px;
+            padding: 12px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.3);
+        }
+
+        .btn-cyber {
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-cyber:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            color: #fff;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s;
+            margin-right: 8px;
+            margin-bottom: 10px;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--neon-magenta);
+            background: rgba(255, 0, 85, 0.15);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { text-align: center; }
+            h1 { font-size: 2.3rem; }
+            header { padding: 15px 20px; }
+            nav { display: none; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <header>
+        <div class="logo">
+            <div class="logo-dot"></div>
+            NEURAL_PROMPT v4.0
+        </div>
+        <nav>
+            <a href="#conceptos">// Fundamentos</a>
+            <a href="#tecnica">// Arquitectura & Frameworks</a>
+            <a href="#avanzado">// Nivel Experto</a>
+            <a href="#actividad">// Compilador</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <div class="tagline">&lt; System.Engine.AI &gt;</div>
+                <h1>Ingeniería de Prompts</h1>
+                <p class="subtitle">Plataforma avanzada de aprendizaje en diseño de instrucciones. Domina la comunicación entre la mente humana y los modelos sintácticos de última generación.</p>
+                <a href="#actividad" class="btn-cyber">Lanzar Compilador</a>
+            </div>
+            <div class="cyber-image-frame">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Cyberpunk AI Core Interface">
+            </div>
+        </section>
+
+        <section id="conceptos">
+            <h2 style="font-family: 'Orbitron'; font-size: 1.8rem; margin-bottom: 30px; color: #fff;">
+                <span style="color: var(--neon-cyan);">&gt;</span> FUNDAMENTOS DEL MOTOR NEURAL
+            </h2>
+            <div class="grid-3">
+                <div class="cyber-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=600&q=80" alt="Artificial Intelligence Concept">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-num">01 // BÁSICO</div>
+                        <div class="card-title">¿Qué es un Prompt?</div>
+                        <div class="card-body">Es el vector de entrada codificado en lenguaje natural que orienta el espacio latente del modelo (LLM) para generar una respuesta exacta y coherente.</div>
+                    </div>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80" alt="Data Flow Network">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-num">02 // PROCESAMIENTO</div>
+                        <div class="card-title">Tokens & Contexto</div>
+                        <div class="card-body">La IA lee en <b>Tokens</b> (~4 caracteres). La <b>Ventana de Contexto</b> es la memoria de trabajo: instrucciones claras e higiénicas previenen la degradación del modelo.</div>
+                    </div>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80" alt="Neural Circuit Board">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-num">03 // CONTROL</div>
+                        <div class="card-title">Parámetro Temperatura</div>
+                        <div class="card-body">Ajusta la aleatoriedad de la respuesta. Valores bajos (0.1 - 0.3) producen análisis exactos; valores altos (0.7 - 1.0) maximizan la creatividad.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engine-box">
+                <h3 style="font-family: 'Orbitron'; color: var(--neon-purple);">// SIMULADOR DE TEMPERATURA NEURAL</h3>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 5px;">Mueve el control para analizar cómo varía el comportamiento del modelo:</p>
+                
+                <div class="temp-slider-container">
+                    <div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.9rem;">
+                        <span>Temperatura: <b id="temp-val" style="color: var(--neon-cyan);">0.2</b></span>
+                        <span id="temp-label" style="color: var(--neon-green);">MODO: ANALÍTICO / TÉCNICO</span>
+                    </div>
+                    <input type="range" min="0" max="1" step="0.1" value="0.2" class="slider" id="tempRange" oninput="updateTemp(this.value)">
+                    <p id="temp-desc" style="font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; font-family: 'JetBrains Mono';">
+                        > Ideal para: Refactorización de código, finanzas, auditorías y respuestas deterministas sin margen de error.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tecnica">
+            <h2 style="font-family: 'Orbitron'; font-size: 1.8rem; margin-bottom: 30px; color: #fff;">
+                <span style="color: var(--neon-magenta);">&gt;</span> FRAMEWORKS DE PROMPTING ESTRUCTURADO
+            </h2>
+
+            <div class="grid-2" style="margin-bottom: 30px;">
+                <div class="cyber-card" style="padding: 25px;">
+                    <div class="card-num">FRAMEWORK A // RTCFR</div>
+                    <div class="card-title" style="color: var(--neon-cyan);">Modelo Multipropósito</div>
+                    <div class="card-body">
+                        <b>• Rol:</b> Asigna la especialidad del sistema.<br>
+                        <b>• Tarea:</b> Instrucción directa con verbo de acción.<br>
+                        <b>• Contexto:</b> Escenario previo o información de fondo.<br>
+                        <b>• Formato:</b> Tabla, código, lista, párrafo.<br>
+                        <b>• Restricción:</b> Reglas negativas y límites.
+                    </div>
+                </div>
+
+                <div class="cyber-card" style="padding: 25px;">
+                    <div class="card-num">FRAMEWORK B // COAST</div>
+                    <div class="card-title" style="color: var(--neon-magenta);">Modelo de Estrategia Corporativa</div>
+                    <div class="card-body">
+                        <b>• Context (Contexto):</b> Estado actual del entorno.<br>
+                        <b>• Objective (Objetivo):</b> Meta final a conseguir.<br>
+                        <b>• Actions (Acciones):</b> Pasos requeridos para ejecutar.<br>
+                        <b>• Scenario (Escenario):</b> Plataforma o medio objetivo.<br>
+                        <b>• Task (Tarea):</b> Entregable concreto.
+                    </div>
+                </div>
+            </div>
+
+            <div class="formula-box">
+                <p style="color: var(--text-dim);">Inspecciona los componentes clave de la arquitectura RTCFR:</p>
+                
+                <div class="formula-grid">
+                    <div class="formula-step active" onclick="showStep('rol', this)">
+                        <h4>ROL</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-dim);">Persona</span>
+                    </div>
+                    <div class="formula-step" onclick="showStep('tarea', this)">
+                        <h4>TAREA</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-dim);">Acción</span>
+                    </div>
+                    <div class="formula-step" onclick="showStep('contexto', this)">
+                        <h4>CONTEXTO</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-dim);">Entorno</span>
+                    </div>
+                    <div class="formula-step" onclick="showStep('formato', this)">
+                        <h4>FORMATO</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-dim);">Estructura</span>
+                    </div>
+                    <div class="formula-step" onclick="showStep('restriccion', this)">
+                        <h4>RESTRICCIÓN</h4>
+                        <span style="font-size: 0.8rem; color: var(--text-dim);">Límites</span>
+                    </div>
+                </div>
+
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="dot dot-red"></div>
+                        <div class="dot dot-yellow"></div>
+                        <div class="dot dot-green"></div>
+                        <span style="color: var(--text-dim); font-size: 0.75rem; margin-left: 10px;">inspector.sh</span>
+                    </div>
+                    <div class="terminal-content" id="terminal-text">
+                        // ROL SELECCIONADO:
+                        <br>Define la identidad experta del modelo.
+                        <br>Ejemplo: "Actúa como un Arquitecto de Software Senior especializado en ciberseguridad."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="avanzado">
+            <h2 style="font-family: 'Orbitron'; font-size: 1.8rem; margin-bottom: 30px; color: #fff;">
+                <span style="color: var(--neon-purple);">&gt;</span> TÉCNICAS AVANZADAS (NIVEL EXPERTO)
+            </h2>
+            <div class="grid-3">
+                <div class="cyber-card" style="padding: 25px;">
+                    <div class="card-num" style="color: var(--neon-cyan);">01 // INYECCIÓN DE EJEMPLOS</div>
+                    <div class="card-title">Few-Shot Prompting</div>
+                    <div class="card-body">Entrega ejemplos explícitos de "Entrada / Salida" en el prompt para condicionar la estructura exacta sin margen de desviación.</div>
+                </div>
+
+                <div class="cyber-card" style="padding: 25px;">
+                    <div class="card-num" style="color: var(--neon-magenta);">02 // CADENA DE PENSAMIENTO</div>
+                    <div class="card-title">Chain-of-Thought (CoT)</div>
+                    <div class="card-body">Fuerza a la red a razonar paso a paso mediante el comando: <i>"Analiza el problema de forma secuencial antes de dar el resultado final"</i>.</div>
+                </div>
+
+                <div class="cyber-card" style="padding: 25px;">
+                    <div class="card-num" style="color: var(--neon-orange);">03 // SIMULACIÓN MULTI-AGENTE</div>
+                    <div class="card-title">Debate de Roles Cruzados</div>
+                    <div class="card-body">Pide a la IA que simule una discusión entre dos expertos (Ej: Diseñador UX vs. Desarrollador) antes de proponer la solución óptima.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="actividad">
+            <h2 style="font-family: 'Orbitron'; font-size: 1.8rem; margin-bottom: 10px; color: #fff;">
+                <span style="color: var(--neon-green);">&gt;</span> SIMULADOR Y COMPILADOR DE PROMPTS
+            </h2>
+            <p style="color: var(--text-dim); margin-bottom: 20px;">Carga un escenario del mundo real o construye tu prompt desde cero:</p>
+
+            <div style="margin-bottom: 20px;">
+                <span style="font-family: 'JetBrains Mono'; font-size: 0.85rem; color: var(--neon-cyan); display: block; margin-bottom: 8px;">CASOS DE USO PRECONFIGURADOS:</span>
+                <button class="preset-btn" onclick="loadPreset('dev')">💻 Ciberseguridad / Dev</button>
+                <button class="preset-btn" onclick="loadPreset('sales')">📞 Negociación B2B</button>
+                <button class="preset-btn" onclick="loadPreset('marketing')">📊 Análisis FODA</button>
+            </div>
+
+            <div class="playground">
+                <div class="grid-3">
+                    <div class="input-group">
+                        <label>1. Asignar Rol (Persona)</label>
+                        <input type="text" id="p-rol" placeholder="Ej: Profesor de Mecánica Cuántica">
+                    </div>
+                    <div class="input-group">
+                        <label>2. Tarea Principal (Acción)</label>
+                        <input type="text" id="p-tarea" placeholder="Ej: Explicar el entrelazamiento cuántico">
+                    </div>
+                    <div class="input-group">
+                        <label>3. Audiencia / Contexto</label>
+                        <input type="text" id="p-contexto" placeholder="Ej: Para estudiantes de secundaria">
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-top: 15px;">
+                    <div class="input-group">
+                        <label>4. Formato de Salida</label>
+                        <select id="p-formato">
+                            <option value="Una analogía sencilla en 1 párrafo">Analogía breve (1 Párrafo)</option>
+                            <option value="Una lista estructurada de 3 puntos clave">Lista codificada (Bullets)</option>
+                            <option value="Una tabla comparativa de fortalezas y debilidades">Tabla Comparativa</option>
+                            <option value="Un guion de diálogo didáctico de simulación">Diálogo de Script</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>5. Restricción / Límite</label>
+                        <input type="text" id="p-restriccion" placeholder="Ej: No uses jerga matemática compleja">
+                    </div>
+                    <div class="input-group" style="display: flex; align-items: flex-end;">
+                        <button class="btn-cyber" style="width: 100%;" onclick="compilePrompt()">Compilar Prompt</button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <label style="color: var(--neon-green);">// PROMPT COMPILADO LISTO PARA USAR EN CUALQUIER IA:</label>
+                    <div class="terminal" style="border-color: var(--neon-green);">
+                        <div class="terminal-content" id="prompt-output" style="color: #fff;">
+                            [Esperando parámetros o carga de presets...]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Matrix Canvas Background Effect
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZµΞΨΩ';
+        const fontSize = 14;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = new Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(2, 4, 8, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(0, 243, 255, 0.12)';
+            ctx.font = fontSize + 'px "JetBrains Mono"';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 50);
+
+        // Temperature Controls
+        function updateTemp(val) {
+            document.getElementById('temp-val').innerText = val;
+            const label = document.getElementById('temp-label');
+            const desc = document.getElementById('temp-desc');
+
+            if (val <= 0.3) {
+                label.innerText = "MODO: ANALÍTICO / TÉCNICO";
+                label.style.color = "var(--neon-green)";
+                desc.innerText = "> Ideal para: Refactorización de código, finanzas, auditorías y respuestas deterministas sin margen de error.";
+            } else if (val <= 0.7) {
+                label.innerText = "MODO: BALANCEADO / DOCENTE";
+                label.style.color = "var(--neon-cyan)";
+                desc.innerText = "> Ideal para: Explicaciones didácticas, redacción general, estructuración de planes y resúmenes.";
+            } else {
+                label.innerText = "MODO: CREATIVO / INNOVACIÓN";
+                label.style.color = "var(--neon-magenta)";
+                desc.innerText = "> Ideal para: Lluvia de ideas, generación de historias, campañas de marketing y conceptos disruptivos.";
+            }
+        }
+
+        // Inspector Data Steps
+        const dataSteps = {
+            rol: "// ROL (PERSONA):\nDefine la identidad sintética del modelo.\nEjemplo: 'Actúa como un Senior DevOps Engineer especialista en Kubernetes.'",
+            tarea: "// TAREA (ACCIÓN):\nLa instrucción directa sin ambigüedades.\nEjemplo: 'Audita el siguiente archivo YAML de configuración y detecta fallos de seguridad.'",
+            contexto: "// CONTEXTO:\nEl marco situacional e información de fondo.\nEjemplo: 'El sistema corre en un cluster de producción con tráfico alto de e-commerce.'",
+            formato: "// FORMATO:\nEspecifica la estructura exacta de la respuesta.\nEjemplo: 'Responde usando una Tabla Markdown con las columnas: Vulnerabilidad | Severidad | Solución.'",
+            restriccion: "// RESTRICCIÓN:\nDefine los límites que la IA NO debe cruzar.\nEjemplo: 'No modifiques la versión de las imágenes de Docker existentes.'"
+        };
+
+        function showStep(stepKey, element) {
+            document.querySelectorAll('.formula-step').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('terminal-text').innerText = dataSteps[stepKey];
+        }
+
+        // Prompt Compiler Function
+        function compilePrompt() {
+            const rol = document.getElementById('p-rol').value.trim() || '[Sin Rol]';
+            const tarea = document.getElementById('p-tarea').value.trim() || '[Sin Tarea]';
+            const contexto = document.getElementById('p-contexto').value.trim() || '[Sin Contexto]';
+            const formato = document.getElementById('p-formato').value;
+            const restriccion = document.getElementById('p-restriccion').value.trim() || '[Sin Restricciones]';
+
+            const compiledText = `Actúa como ${rol}. Tu tarea es ${tarea}. Ten en cuenta el siguiente contexto: ${contexto}. Presenta la respuesta en el siguiente formato: ${formato}. Importante: ${restriccion}.`;
+
+            document.getElementById('prompt-output').innerText = compiledText;
+        }
+
+        // Presets Loader
+        function loadPreset(type) {
+            if (type === 'dev') {
+                document.getElementById('p-rol').value = "Auditor de Ciberseguridad Senior";
+                document.getElementById('p-tarea').value = "Analizar un script de Python en búsqueda de vulnerabilidades de inyección SQL";
+                document.getElementById('p-contexto').value = "Aplicación bancaria crítica en fase de revisión de código";
+                document.getElementById('p-formato').value = "Una lista estructurada de 3 puntos clave";
+                document.getElementById('p-restriccion').value = "Muestra la versión corregida del código con comentarios explicativos";
+            } else if (type === 'sales') {
+                document.getElementById('p-rol').value = "Cliente B2B exigente y escéptico";
+                document.getElementById('p-tarea').value = "Simular una objeción sobre el costo elevado de un software CRM";
+                document.getElementById('p-contexto').value = "Reunión de cierre de venta con un equipo comercial";
+                document.getElementById('p-formato').value = "Un guion de diálogo didáctico de simulación";
+                document.getElementById('p-restriccion').value = "Responde una objeción a la vez y evalúa mi capacidad de respuesta";
+            } else if (type === 'marketing') {
+                document.getElementById('p-rol').value = "Consultor Estratégico de Negocios";
+                document.getElementById('p-tarea').value = "Evaluar el impacto de la Inteligencia Artificial Generativa";
+                document.getElementById('p-contexto').value = "Empresa de educación tradicional que busca digitalizarse";
+                document.getElementById('p-formato').value = "Una tabla comparativa de fortalezas y debilidades";
+                document.getElementById('p-restriccion').value = "Incluye 2 recomendaciones clave accionables al final";
+            }
+            compilePrompt();
+        }
+    </script>
+    <a id="back-to-presentation-fab" href="../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body>
+</html>

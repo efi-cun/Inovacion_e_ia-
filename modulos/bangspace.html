@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+    <meta name="author" content="Yeison Oyola Triviño">
+    <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+    <title>Instructivo Interactivo - Space Bang (CUN)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* DESIGN SYSTEM - SPACE BANG GLOWING DARK SPACE STYLE */
+        :root {
+            --bg-space: #070913;
+            --bg-space-dark: #030408;
+            --panel-glass: rgba(15, 20, 38, 0.7);
+            --panel-glass-border: rgba(255, 255, 255, 0.07);
+            --panel-glass-active: rgba(20, 28, 55, 0.85);
+            
+            --neon-blue: #00f2fe;
+            --neon-purple: #9d4edd;
+            --neon-pink: #ff007f;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            
+            --grad-space: linear-gradient(135deg, #0f172a 0%, #070913 100%);
+            --grad-neon: linear-gradient(90deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+            --shadow-neon: 0 0 15px rgba(0, 242, 254, 0.35);
+            --shadow-purple: 0 0 15px rgba(157, 78, 221, 0.35);
+            
+            --font-sans: 'Outfit', sans-serif;
+            --font-heading: 'Orbitron', sans-serif;
+            
+            --sidebar-width: 320px;
+            --header-height: 80px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-purple) rgba(255, 255, 255, 0.03);
+        }
+
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: var(--neon-purple);
+            border-radius: 10px;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.5);
+        }
+
+        body.space-theme {
+            background-color: var(--bg-space-dark);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* GEAR BACKGROUND ANIMATIONS */
+        #gears-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            background-color: var(--bg-space-dark);
+        }
+
+        .gear-wrapper {
+            position: absolute;
+            color: rgba(0, 242, 254, 0.04);
+            pointer-events: none;
+            transform-origin: center;
+        }
+
+        .gear-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Gear specific sizes, positions, and animations */
+        .gear-1 {
+            width: 550px;
+            height: 550px;
+            top: -150px;
+            right: -100px;
+            color: rgba(157, 78, 221, 0.05); /* purple */
+            animation: spin-clockwise 90s linear infinite;
+        }
+
+        .gear-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -120px;
+            left: -100px;
+            color: rgba(0, 242, 254, 0.05); /* cian */
+            animation: spin-counterclockwise 60s linear infinite;
+        }
+
+        .gear-3 {
+            width: 280px;
+            height: 280px;
+            top: 55%;
+            right: -50px;
+            color: rgba(255, 0, 127, 0.03); /* pink */
+            animation: spin-clockwise 45s linear infinite;
+        }
+
+        .gear-4 {
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 8%;
+            color: rgba(0, 242, 254, 0.03); /* cian */
+            animation: spin-counterclockwise 35s linear infinite;
+        }
+
+        @keyframes spin-clockwise {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-counterclockwise {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        /* APP CONTAINER */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            background: radial-gradient(circle at 50% 50%, rgba(13, 20, 50, 0.4) 0%, rgba(3, 4, 8, 0.8) 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        .app-header {
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background: rgba(7, 9, 19, 0.7);
+            border-bottom: 1px solid var(--panel-glass-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .rocket-icon {
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            text-shadow: var(--shadow-neon);
+            animation: rocket-float 4s ease-in-out infinite;
+        }
+
+        @keyframes rocket-float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-4px) rotate(3deg); }
+        }
+
+        .title-group h1 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .title-group .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* SEARCH BOX */
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        #search-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-glass-border);
+            border-radius: 30px;
+            padding: 10px 40px 10px 40px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            width: 280px;
+            transition: var(--transition-smooth);
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+            width: 320px;
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            color: var(--neon-pink);
+        }
+
+        /* BUTTONS */
+        .control-btn, .control-btn-accent {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-glass-border);
+            color: var(--text-primary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+            font-size: 0.9rem;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-secondary);
+        }
+
+        .control-btn-accent {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.2) 0%, rgba(0, 242, 254, 0.2) 100%);
+            border-color: var(--neon-purple);
+        }
+
+        .control-btn-accent:hover {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.4) 0%, rgba(0, 242, 254, 0.4) 100%);
+            box-shadow: var(--shadow-purple);
+            transform: translateY(-1px);
+        }
+
+        /* MAIN LAYOUT */
+        .main-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(10, 12, 22, 0.8);
+            border-right: 1px solid var(--panel-glass-border);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: var(--transition-smooth);
+            z-index: 5;
+        }
+
+        .sidebar.collapsed {
+            margin-left: calc(-1 * var(--sidebar-width));
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            color: var(--text-primary);
+        }
+
+        .mobile-only-btn {
+            display: none;
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--grad-neon);
+            box-shadow: var(--shadow-neon);
+            border-radius: 4px;
+            transition: width 0.5s ease-out;
+        }
+
+        /* NAVIGATION STEPS LIST */
+        .steps-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 10px;
+        }
+
+        .nav-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--neon-purple);
+            padding: 5px 10px 10px 10px;
+            letter-spacing: 1px;
+        }
+
+        .steps-list {
+            list-style: none;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            transition: var(--transition-smooth);
+            position: relative;
+            border: 1px solid transparent;
+        }
+
+        .step-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+        }
+
+        .step-item.active {
+            background: rgba(0, 242, 254, 0.06);
+            border-color: rgba(0, 242, 254, 0.25);
+            color: var(--neon-blue);
+        }
+
+        .step-item.completed .item-status-dot {
+            background: var(--neon-blue);
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        .step-item.active .item-status-dot {
+            background: var(--neon-purple);
+            box-shadow: 0 0 8px var(--neon-purple);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .item-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.4); opacity: 1; }
+        }
+
+        .item-num {
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: bold;
+            width: 18px;
+        }
+
+        .step-item.active .item-num {
+            color: var(--neon-blue);
+        }
+
+        .item-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        /* COLLAPSE BUTTON */
+        .collapse-sidebar-btn {
+            position: absolute;
+            top: 50%;
+            left: var(--sidebar-width);
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 48px;
+            background: rgba(10, 12, 22, 0.9);
+            border: 1px solid var(--panel-glass-border);
+            border-left: none;
+            border-radius: 0 8px 8px 0;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+            transition: var(--transition-smooth);
+            box-shadow: 5px 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .collapse-sidebar-btn:hover {
+            color: var(--neon-blue);
+            background: rgba(15, 20, 38, 1);
+        }
+
+        .collapsed + .collapse-sidebar-btn {
+            left: 0;
+            transform: translate(0, -50%);
+            border-left: 1px solid var(--panel-glass-border);
+        }
+
+        .collapsed + .collapse-sidebar-btn i {
+            transform: rotate(180deg);
+        }
+
+        /* CONTENT AREA */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* GLASS PANEL FOR VIEWER */
+        .glass-panel {
+            background: var(--panel-glass);
+            border: 1px solid var(--panel-glass-border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            max-height: 800px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        /* SLIDE VISUAL CONTAINER */
+        .slide-visual-container {
+            position: relative;
+            background: #020205;
+            border-right: 1px solid var(--panel-glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .visual-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 242, 254, 0.15);
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            color: var(--neon-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: zoom-in;
+            position: relative;
+        }
+
+        .slide-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .image-wrapper:hover .slide-img {
+            transform: scale(1.02);
+        }
+
+        .zoom-overlay {
+            position: absolute;
+            bottom: 25px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .image-wrapper:hover .zoom-overlay {
+            opacity: 1;
+        }
+
+        /* VISUAL NAVIGATION FLOATING CONTROLS */
+        .nav-arrow-float {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(15, 20, 38, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            z-index: 3;
+            opacity: 0;
+        }
+
+        .slide-visual-container:hover .nav-arrow-float {
+            opacity: 0.8;
+        }
+
+        .nav-arrow-float:hover {
+            opacity: 1 !important;
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+            box-shadow: var(--shadow-purple);
+        }
+
+        .nav-arrow-float.prev { left: 15px; }
+        .nav-arrow-float.next { right: 15px; }
+
+        /* FLOATING TOOLBAR */
+        .floating-toolbar {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(15, 20, 38, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 5px 12px;
+            display: flex;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            z-index: 3;
+            opacity: 0.5;
+            transition: var(--transition-smooth);
+        }
+
+        .slide-visual-container:hover .floating-toolbar {
+            opacity: 1;
+        }
+
+        .tool-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .tool-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tool-btn.active {
+            color: var(--neon-blue);
+            text-shadow: var(--shadow-neon);
+        }
+
+        /* SLIDE INFO PANEL */
+        .slide-info-panel {
+            display: flex;
+            flex-direction: column;
+            padding: 35px;
+            overflow-y: auto;
+            background: linear-gradient(180deg, rgba(15, 20, 38, 0.4) 0%, rgba(7, 9, 19, 0.8) 100%);
+        }
+
+        .info-header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 20px;
+        }
+
+        .encounter-tag {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--neon-purple);
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        #step-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .info-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-description {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* PRO TIPS BOX */
+        .pro-tip-box {
+            background: rgba(157, 78, 221, 0.06);
+            border-left: 3px solid var(--neon-purple);
+            padding: 15px 20px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .tip-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--neon-purple);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .tip-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        /* TECHNICAL NOTES */
+        .notes-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+
+        .notes-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .notes-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* FOOTER NAVIGATION */
+        .info-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+            margin-top: 25px;
+        }
+
+        .footer-nav-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            font-size: 0.9rem;
+        }
+
+        .footer-nav-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .footer-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .footer-nav-btn.accent-btn {
+            background: var(--grad-neon);
+            border: none;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .footer-nav-btn.accent-btn:hover {
+            background: linear-gradient(90deg, #00d2fe 0%, #8e3ed8 100%);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+            transform: translateY(-1px);
+        }
+
+        /* DYNAMIC ACTIONS */
+        .action-btn-extra {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--neon-blue);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+        }
+
+        .action-btn-extra:hover {
+            background: rgba(0, 242, 254, 0.2);
+            border-color: var(--neon-blue);
+            box-shadow: var(--shadow-neon);
+        }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: rgba(3, 4, 8, 0.95);
+            backdrop-filter: blur(15px);
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: var(--text-secondary);
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 101;
+        }
+
+        .close-modal:hover {
+            color: var(--neon-pink);
+            transform: scale(1.1);
+        }
+
+        .modal-content-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            height: 90%;
+        }
+
+        .modal-content-img {
+            max-width: 95%;
+            max-height: 85%;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 10px 50px rgba(0, 242, 254, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-caption {
+            margin-top: 20px;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            max-width: 800px;
+            font-weight: 500;
+        }
+
+        /* GRID / MOSAICO MODAL */
+        #grid-modal {
+            flex-direction: column;
+            padding: 40px;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .modal-header-bar {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .modal-header-bar h2 {
+            font-family: var(--font-heading);
+            background: var(--grad-neon);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .close-modal-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            font-size: 1.2rem;
+        }
+
+        .close-modal-btn:hover {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+            transform: scale(1.05);
+        }
+
+        .grid-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .grid-item {
+            background: rgba(15, 20, 38, 0.6);
+            border: 1px solid var(--panel-glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: var(--shadow-neon);
+            background: rgba(15, 20, 38, 0.9);
+        }
+
+        .grid-thumb-wrapper {
+            height: 125px;
+            background: #020205;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .grid-thumb-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover .grid-thumb-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .grid-info {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .grid-info .num {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            color: var(--neon-purple);
+            font-weight: bold;
+        }
+
+        .grid-info .title {
+            font-size: 0.8rem;
+            color: #fff;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* QUIZ MODAL & CARDS */
+        .glass-panel-dark {
+            background: rgba(5, 7, 15, 0.9);
+            border: 1px solid rgba(157, 78, 221, 0.25);
+            box-shadow: 0 0 50px rgba(157, 78, 221, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            max-width: 600px;
+            width: 90%;
+            padding: 40px;
+            position: relative;
+            animation: zoomIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .quiz-badge {
+            background: rgba(157, 78, 221, 0.15);
+            border: 1px solid rgba(157, 78, 221, 0.4);
+            color: var(--neon-purple);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow-purple);
+        }
+
+        .close-quiz-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .close-quiz-btn:hover {
+            color: var(--neon-pink);
+            transform: scale(1.1);
+        }
+
+        .quiz-intro {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .quiz-intro h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .quiz-intro p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .rocket-animation {
+            margin: 20px 0;
+            color: var(--neon-blue);
+            text-shadow: var(--shadow-neon);
+            animation: bounce 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        .quiz-action-btn {
+            background: var(--grad-neon);
+            border: none;
+            color: #fff;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 14px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-neon);
+            width: 100%;
+        }
+
+        .quiz-action-btn:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .quiz-action-btn.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+            margin-bottom: 12px;
+        }
+
+        .quiz-action-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* QUIZ QUESTION LAYOUT */
+        .quiz-progress {
+            margin-bottom: 25px;
+        }
+
+        .quiz-progress span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .q-progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .q-progress-fill {
+            height: 100%;
+            width: 20%;
+            background: var(--grad-neon);
+            transition: width 0.3s ease;
+        }
+
+        .quiz-question-container h3 {
+            font-size: 1.35rem;
+            line-height: 1.4;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            color: var(--text-primary);
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+            padding-left: 25px;
+        }
+
+        .option-btn.correct {
+            background: rgba(0, 242, 254, 0.15) !important;
+            border-color: var(--neon-blue) !important;
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        .option-btn.incorrect {
+            background: rgba(255, 0, 127, 0.1) !important;
+            border-color: var(--neon-pink) !important;
+            color: var(--neon-pink);
+        }
+
+        .option-btn .option-indicator {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .option-btn:hover .option-indicator {
+            border-color: var(--text-primary);
+        }
+
+        .option-btn.correct .option-indicator {
+            background: var(--neon-blue);
+            border-color: var(--neon-blue);
+            color: #030408;
+        }
+
+        .option-btn.incorrect .option-indicator {
+            background: var(--neon-pink);
+            border-color: var(--neon-pink);
+            color: #fff;
+        }
+
+        /* QUIZ RESULTS */
+        .quiz-result {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .badge-icon {
+            font-size: 4rem;
+            color: #ffd700;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            animation: bounce 2s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        .quiz-result h2 {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+
+        .quiz-result p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* SCREEN ADAPTATIONS & MOBILE RESPONSIVENESS */
+        @media (max-width: 1024px) {
+            .glass-panel {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1.1fr 1fr;
+                max-height: 90vh;
+            }
+            
+            .slide-visual-container {
+                border-right: none;
+                border-bottom: 1px solid var(--panel-glass-border);
+            }
+            
+            .collapse-sidebar-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 70px;
+            }
+            
+            .app-header {
+                padding: 0 15px;
+            }
+            
+            .logo-area .title-group h1 {
+                font-size: 1.2rem;
+            }
+            
+            .logo-area .title-group .subtitle {
+                display: none;
+            }
+            
+            #search-input {
+                width: 160px;
+                padding-left: 30px;
+                font-size: 0.8rem;
+            }
+            
+            #search-input:focus {
+                width: 180px;
+            }
+            
+            .search-icon {
+                left: 10px;
+            }
+            
+            .main-layout {
+                position: relative;
+            }
+            
+            .sidebar {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                max-width: 290px;
+                z-index: 20;
+                box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8);
+            }
+            
+            .mobile-only-btn {
+                display: flex;
+                background: transparent;
+                border: none;
+                color: #fff;
+                font-size: 1.2rem;
+                cursor: pointer;
+            }
+            
+            .content-area {
+                padding: 15px;
+            }
+            
+            .glass-panel {
+                border-radius: 12px;
+            }
+            
+            .slide-info-panel {
+                padding: 20px;
+            }
+            
+            #step-title {
+                font-size: 1.3rem;
+            }
+            
+            .step-description {
+                font-size: 0.95rem;
+            }
+            
+            .footer-nav-btn {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+            }
+            
+            .grid-container {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 12px;
+            }
+            
+            .grid-thumb-wrapper {
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body class="space-theme">
+    
+    <!-- Gear background container -->
+    <div id="gears-bg-container">
+        <div class="gear-wrapper gear-1">
+            <svg class="gear-svg" viewBox="0 0 100 100">
+                <path d="M50,10 L54,10 L55,18 C58,19 61,21 63.5,23.5 L70.5,18.5 L73.5,21.5 L68.5,28.5 C71,31 73,34 74,37 L82,38 L82,42 L74,43 C73,46 71,49 68.5,51.5 L73.5,58.5 L70.5,61.5 L63.5,56.5 C61,59 58,61 55,62 L54,70 L50,70 L49,62 C46,61 43,59 40.5,56.5 L33.5,61.5 L30.5,58.5 L35.5,51.5 C33,49 31,46 30,43 L22,42 L22,38 L30,37 C31,34 33,31 35.5,28.5 L30.5,21.5 L33.5,18.5 L40.5,23.5 C43,21 46,19 49,18 Z M50,28 C37.8,28 28,37.8 28,50 C28,62.2 37.8,72 50,72 C62.2,72 72,62.2 72,50 C72,37.8 62.2,28 50,28 Z M50,38 C56.6,38 62,43.4 62,50 C62,56.6 56.6,62 50,62 C43.4,62 38,56.6 38,50 C38,43.4 43.4,38 50,38 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="gear-wrapper gear-2">
+            <svg class="gear-svg" viewBox="0 0 100 100">
+                <path d="M50,10 L54,10 L55,18 C58,19 61,21 63.5,23.5 L70.5,18.5 L73.5,21.5 L68.5,28.5 C71,31 73,34 74,37 L82,38 L82,42 L74,43 C73,46 71,49 68.5,51.5 L73.5,58.5 L70.5,61.5 L63.5,56.5 C61,59 58,61 55,62 L54,70 L50,70 L49,62 C46,61 43,59 40.5,56.5 L33.5,61.5 L30.5,58.5 L35.5,51.5 C33,49 31,46 30,43 L22,42 L22,38 L30,37 C31,34 33,31 35.5,28.5 L30.5,21.5 L33.5,18.5 L40.5,23.5 C43,21 46,19 49,18 Z M50,28 C37.8,28 28,37.8 28,50 C28,62.2 37.8,72 50,72 C62.2,72 72,62.2 72,50 C72,37.8 62.2,28 50,28 Z M50,38 C56.6,38 62,43.4 62,50 C62,56.6 56.6,62 50,62 C43.4,62 38,56.6 38,50 C38,43.4 43.4,38 50,38 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="gear-wrapper gear-3">
+            <svg class="gear-svg" viewBox="0 0 100 100">
+                <path d="M50,10 L54,10 L55,18 C58,19 61,21 63.5,23.5 L70.5,18.5 L73.5,21.5 L68.5,28.5 C71,31 73,34 74,37 L82,38 L82,42 L74,43 C73,46 71,49 68.5,51.5 L73.5,58.5 L70.5,61.5 L63.5,56.5 C61,59 58,61 55,62 L54,70 L50,70 L49,62 C46,61 43,59 40.5,56.5 L33.5,61.5 L30.5,58.5 L35.5,51.5 C33,49 31,46 30,43 L22,42 L22,38 L30,37 C31,34 33,31 35.5,28.5 L30.5,21.5 L33.5,18.5 L40.5,23.5 C43,21 46,19 49,18 Z M50,28 C37.8,28 28,37.8 28,50 C28,62.2 37.8,72 50,72 C62.2,72 72,62.2 72,50 C72,37.8 62.2,28 50,28 Z M50,38 C56.6,38 62,43.4 62,50 C62,56.6 56.6,62 50,62 C43.4,62 38,56.6 38,50 C38,43.4 43.4,38 50,38 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="gear-wrapper gear-4">
+            <svg class="gear-svg" viewBox="0 0 100 100">
+                <path d="M50,10 L54,10 L55,18 C58,19 61,21 63.5,23.5 L70.5,18.5 L73.5,21.5 L68.5,28.5 C71,31 73,34 74,37 L82,38 L82,42 L74,43 C73,46 71,49 68.5,51.5 L73.5,58.5 L70.5,61.5 L63.5,56.5 C61,59 58,61 55,62 L54,70 L50,70 L49,62 C46,61 43,59 40.5,56.5 L33.5,61.5 L30.5,58.5 L35.5,51.5 C33,49 31,46 30,43 L22,42 L22,38 L30,37 C31,34 33,31 35.5,28.5 L30.5,21.5 L33.5,18.5 L40.5,23.5 C43,21 46,19 49,18 Z M50,28 C37.8,28 28,37.8 28,50 C28,62.2 37.8,72 50,72 C62.2,72 72,62.2 72,50 C72,37.8 62.2,28 50,28 Z M50,38 C56.6,38 62,43.4 62,50 C62,56.6 56.6,62 50,62 C43.4,62 38,56.6 38,50 C38,43.4 43.4,38 50,38 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="rocket-icon"><i class="fa-solid fa-rocket"></i></div>
+                <div class="title-group">
+                    <h1>SPACE BANG</h1>
+                    <p class="subtitle">Guía de Innovación Interactiva — CUN</p>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Search bar -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Buscar un paso o concepto...">
+                    <button id="clear-search" class="clear-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <!-- Audio and SFX toggles -->
+                <button id="sfx-toggle" class="control-btn" title="Efectos de sonido (Activo)">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                
+                <!-- Grid overview toggle -->
+                <button id="grid-toggle-btn" class="control-btn-accent" title="Ver todas las diapositivas">
+                    <i class="fa-solid fa-grip"></i> <span>Mosaico</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3>Pasos de la Misión</h3>
+                    <button id="sidebar-toggle" class="mobile-only-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Progreso General</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <nav class="steps-nav">
+                    <!-- First Encounter Section -->
+                    <div class="nav-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>1 ENCUENTRO: NEBULIZA</span>
+                        </div>
+                        <ul class="steps-list" id="section-1-list">
+                            <!-- JS will populate items -->
+                        </ul>
+                    </div>
+
+                    <!-- Second Encounter Section -->
+                    <div class="nav-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                            <span>2 ENCUENTRO: IDEAVERSO</span>
+                        </div>
+                        <ul class="steps-list" id="section-2-list">
+                            <!-- JS will populate items -->
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- COLLAPSE SIDEBAR TAB FOR DESKTOP -->
+            <button id="collapse-sidebar-btn" class="collapse-sidebar-btn" title="Contraer/Expandir menú lateral">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="content-area">
+                <div class="viewer-card glass-panel">
+                    
+                    <!-- Slide Image & Visual Controls -->
+                    <div class="slide-visual-container">
+                        <div class="visual-badge" id="slide-number-badge">PASO 01 / 26</div>
+                        
+                        <!-- Slide Image -->
+                        <div class="image-wrapper" id="image-wrapper">
+                            <img id="slide-image" src="" alt="Captura del paso del instructivo" class="slide-img">
+                            <div class="zoom-overlay" id="zoom-overlay">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Haz clic para ampliar
+                            </div>
+                        </div>
+
+                        <!-- Inside Visual Controls (Floating) -->
+                        <div class="visual-controls">
+                            <button id="prev-btn-float" class="nav-arrow-float prev" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button id="next-btn-float" class="nav-arrow-float next" title="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                            
+                            <div class="floating-toolbar">
+                                <button id="zoom-btn" class="tool-btn" title="Ampliar imagen"><i class="fa-solid fa-maximize"></i></button>
+                                <button id="play-btn" class="tool-btn" title="Reproducción automática"><i class="fa-solid fa-play"></i></button>
+                                <button id="speak-btn" class="tool-btn" title="Escuchar explicación (Voz)"><i class="fa-solid fa-volume-low"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explanation Content Panel -->
+                    <div class="slide-info-panel">
+                        <div class="info-header">
+                            <span class="encounter-tag" id="encounter-tag">Primer Encuentro</span>
+                            <h2 id="step-title">Cargando...</h2>
+                        </div>
+                        
+                        <div class="info-body">
+                            <p class="step-description" id="step-description">Cargando descripción...</p>
+                            
+                            <!-- Pro Tips Box (Dynamic context) -->
+                            <div class="pro-tip-box" id="pro-tip-box">
+                                <div class="tip-title">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>CONSEJO CLAVE</span>
+                                </div>
+                                <p class="tip-text" id="tip-text">Cargando consejo...</p>
+                            </div>
+
+                            <!-- Additional Notes (Extracted notes/details) -->
+                            <div class="notes-box" id="notes-box">
+                                <span class="notes-label">Detalle Técnico / Acción:</span>
+                                <p class="notes-text" id="notes-text"></p>
+                            </div>
+                        </div>
+
+                        <!-- Footer Navigation -->
+                        <div class="info-footer">
+                            <button id="prev-btn" class="footer-nav-btn"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+                            
+                            <!-- Dynamic helper actions (e.g. Try quiz, play game, etc.) -->
+                            <div id="dynamic-action-area">
+                                <!-- JS will insert buttons dynamically -->
+                            </div>
+
+                            <button id="next-btn" class="footer-nav-btn accent-btn">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- MODAL 1: FULLSCREEN IMAGE ZOOM -->
+    <div id="zoom-modal" class="modal">
+        <span class="close-modal" id="close-zoom">&times;</span>
+        <div class="modal-content-container">
+            <img class="modal-content-img" id="zoomed-image" src="" alt="Paso ampliado">
+            <div id="zoom-caption" class="modal-caption"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GRID OVERVIEW (MOSAICO) -->
+    <div id="grid-modal" class="modal">
+        <div class="modal-header-bar">
+            <h2>Mapa de la Misión Space Bang</h2>
+            <span class="close-modal-btn" id="close-grid"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="grid-container" id="grid-slides-container">
+            <!-- JS will populate thumbnails -->
+        </div>
+    </div>
+
+    <!-- MODAL 3: INTERACTIVE QUIZ (MINI JUEGO) -->
+    <div id="quiz-modal" class="modal">
+        <div class="quiz-card glass-panel-dark">
+            <div class="quiz-header">
+                <div class="quiz-badge"><i class="fa-solid fa-gamepad"></i> DESAFÍO ESPACIAL</div>
+                <button id="close-quiz" class="close-quiz-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="quiz-intro" id="quiz-intro">
+                <h2>¿Listo para validar tu conocimiento?</h2>
+                <p>Completa este breve cuestionario para desbloquear tu insignia de innovación.</p>
+                <div class="rocket-animation">
+                    <i class="fa-solid fa-space-shuttle fa-3x"></i>
+                </div>
+                <button id="start-quiz-btn" class="quiz-action-btn">Comenzar Desafío</button>
+            </div>
+
+            <div class="quiz-question-container" id="quiz-question-container" style="display: none;">
+                <div class="quiz-progress">
+                    <span>Pregunta <strong id="current-q-num">1</strong> de <strong id="total-q-num">5</strong></span>
+                    <div class="q-progress-bar"><div id="q-progress-fill" class="q-progress-fill"></div></div>
+                </div>
+                <h3 id="question-text">¿Cómo se inicia sesión en la plataforma Space Bang?</h3>
+                <div class="options-list" id="options-list">
+                    <!-- Options buttons loaded by JS -->
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quiz-result" style="display: none;">
+                <div class="badge-icon" id="badge-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 id="result-title">¡Misión Cumplida!</h2>
+                <p id="result-message">Has aprobado el desafío con excelente puntuación.</p>
+                <button id="restart-quiz-btn" class="quiz-action-btn secondary">Volver a Intentar</button>
+                <button id="finish-quiz-btn" class="quiz-action-btn">Continuar Misión</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA DE LAS DIAPOSITIVAS EXTRAÍDA Y ENRIQUECIDA
+        const slidesData = [
+            {
+                number: 1,
+                title: "Inicio de Sesión",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1oaDSTKNV25LP7LC3vB2g2O21w48vs5vd",
+                description: "Para comenzar tu misión en la plataforma de innovación Space Bang, navega hacia la dirección <strong style='color: var(--neon-blue);'>space-bang.com/login</strong>. Allí encontrarás la pantalla de inicio principal, donde debes hacer clic en el botón con el logo de Google.",
+                tip: "Asegúrate de estar utilizando una pestaña normal del navegador y no en modo incógnito, para guardar de forma óptima tus avances.",
+                notes: "Acceso inicial. URL https://space-bang.com/"
+            },
+            {
+                number: 2,
+                title: "Credenciales Institucionales CUN",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/11MxFRMJf9jocP-av4LHTP5g94TPGl3FA",
+                description: "Se desplegará el gestor de cuentas de Google. Selecciona o inicia sesión digitando tu correo electrónico institucional de la CUN (@cun.edu.co).",
+                tip: "Si ya tienes tu correo CUN guardado en el navegador, simplemente haz clic sobre él para un acceso automático de un solo clic.",
+                notes: "Autenticación institucional obligatoria CUN."
+            },
+            {
+                number: 3,
+                title: "Ingreso al Planeta Nebuliza Innova",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1ZqnUejaNOdq_prkDnmmj2-xvW3H6uNIo",
+                description: "Una vez dentro del espacio de Space Bang, visualizarás el mapa estelar. Ubica tu primer destino: el planeta <strong style='color: var(--neon-blue);'>Nebuliza Innova</strong>, y haz clic en el botón brillante que dice <strong>'Ingresar'</strong>.",
+                tip: "Este planeta está diseñado para la fase de inducción y activación de tus habilidades creativas iniciales.",
+                notes: "Entrada al planeta inicial de la misión."
+            },
+            {
+                number: 4,
+                title: "Visualización del Progreso",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/13VPh8LBxAcbFTyP80qdsBSWxnDx9tWXc",
+                description: "Al ingresar verás el panel de progreso del módulo. Para iniciar con el reto, debes dar clic en la primera actividad activa disponible, por ejemplo: <strong>'Bang Activa tus Ideas'</strong>.",
+                tip: "El porcentaje de progreso se irá actualizando a medida que completes las lecciones en el orden recomendado.",
+                notes: "La actividad debe quedar al 100% nivel general y cada circulo en verde."
+            },
+            {
+                number: 5,
+                title: "Apertura de Lecciones",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1ziqXywiO2e_sd4tZ4nnyaB8SGHeyjtBZ",
+                description: "Dentro del módulo, cada lección se abre individualmente al hacer clic sobre ella. Por ejemplo, inicia abriendo la lección interactiva titulada <strong>'Bienvenida Bang'</strong>.",
+                tip: "x.",
+                notes: "cada lección debe quedar con un aprobado verde."
+            },
+            {
+                number: 6,
+                title: "Navegación entre Páginas",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1MgHxCwOrsrqqJzSslpbcwDlpXjXDsGKu",
+                description: "Una vez abierta la lección interactiva, avanza a través del contenido haciendo clic en el botón <strong>'Siguiente'</strong> ubicado en la parte inferior derecha de la presentación interna.",
+                tip: "Asegúrate de leer todo el texto, ver todos los videos y esperar que carguen las animaciones antes de pulsar siguiente y asegura a llegar hasta el final de la presentación.",
+                notes: "Controles de navegación interna de las diapositivas de la lección."
+            },
+            {
+                number: 7,
+                title: "Botones con Información Extra",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1zpIzETPiR_MBKM_iCGWSWg-ACZHt3Ccv",
+                description: "A lo largo de la presentación, encontrarás botones clave rodeados por un <strong>recuadro blanco</strong>. Estos botones son interactivos y sirven para desplegar contenido adicional indispensable.",
+                tip: "Si ves un destello o borde blanco en algún elemento gráfico, haz clic en él. (es una pista o información ampliada.)",
+                notes: "Identificación de puntos interactivos extras en la lección."
+            },
+            {
+                number: 8,
+                title: "Consulta de Contenido y Cierre",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/18OBVD8yjGM7gBIXco4cZBeg9q_CE8Yzk",
+                description: "Al hacer clic en el botón interactivo, se desplegará una ventana con información extra en pantalla. Una vez la hayas estudiado, ciérrala haciendo clic en la <strong>'X'</strong> ubicada en la parte superior derecha.",
+                tip: "Puedes tomar apuntes de esta información extra, ya que suele evaluarse en el juego de preguntas al final del módulo.",
+                notes: "Ventana flotante de contenido secundario."
+            },
+            {
+                number: 9,
+                title: "Acceso al Botón de Jugar",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1GNYnq7rEiVRFFp6Epu1kduY7u2t7M1rw",
+                description: "Al completar todas las páginas y actividades del módulo formativo, se desbloqueará el botón <strong>'Jugar'</strong> en la parte inferior. Haz clic para abrir el desafío gamificado en una pestaña nueva.",
+                tip: "El botón solo se visualizara al final de el modulo.",
+                notes: "Paso de transición hacia la actividad de evaluación lúdica."
+            },
+            {
+                number: 10,
+                title: "Evaluación y Cierre de Pestaña",
+                encounter: "1er Encuentro: Nebuliza Innova",
+                image: "https://lh3.googleusercontent.com/d/1vlESO2qoB2QAw85O0Z3Txfv7PL6E7ogS",
+                description: "En la nueva pestaña se cargará un cuestionario lúdico sobre los temas vistos. Responde a las preguntas y, una vez terminado el juego, <strong>cierra la pestaña</strong> del navegador para volver al flujo principal de Space Bang.",
+                tip: "El juego es interactivo; concéntrate para obtener el puntaje máximo y avanzar con honores.",
+                notes: "Retorno al portal principal tras el juego interactivo."
+            },
+            {
+                number: 11,
+                title: "Segundo Encuentro: Viaje al Ideaverso",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/19mii3mgDD4rJNcC3ak0tYjM7gq1SMFXv",
+                description: "Para iniciar la segunda fase de co-creación, regresa al mapa estelar. Utiliza los botones de navegación orbital (flechas de menor <strong>'<'</strong> y mayor <strong>'>'</strong>) para desplazarte lateralmente e ingresar al planeta <strong style='color: var(--neon-purple);'>Ideaverso</strong>.",
+                tip: "Ideaverso es el planeta donde darás forma a tu idea de proyecto y la estructurarás con tus compañeros.",
+                notes: "Navegación del mapa orbital general."
+            },
+            {
+                number: 12,
+                title: "Estructura de Tres Submódulos",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1qJ5gQCz6N1dA9n1BFwmApmHI4_-lkdZ3",
+                description: "Al aterrizar en el planeta Ideaverso, se te presentará una interfaz que contiene <strong>3 submódulos clave</strong> que deberás realizar secuencialmente para desarrollar tu idea innovadora.",
+                tip: "El primer submódulo te servirá de inspiración, el segundo para crear el proyecto y el tercero para refinarlo.",
+                notes: "Estructura general del planeta Ideaverso."
+            },
+            {
+                number: 13,
+                title: "Sección Tarjetas Bang y Personajes",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1JhHayB_vXR1nzqBiIjU5A7NfUM8zWaL0",
+                description: "Ingresa al primer submódulo de <strong>Tarjetas Bang</strong>. Aquí verás una galería estelar con los diferentes personajes de innovación de la plataforma. Haz clic en cualquiera de ellos para ver su ficha técnica.",
+                tip: "Cada personaje representa un perfil innovador (el técnico, el visionario, el analítico, etc.). Estúdialos bien.",
+                notes: "Fichas técnicas y perfiles de los personajes de la plataforma."
+            },
+            {
+                number: 14,
+                title: "Exploración de Tarjetas Inspiradoras",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1-GECBg8oqUHFnQ4Mk8clyRbXALOcA3DT",
+                description: "Al seleccionar un personaje, se cargarán sus tarjetas inspiradoras. Estas tarjetas te muestran características, fortalezas y formas en que dicho personaje ayuda a resolver retos complejos.",
+                tip: "Estas cualidades son la base metodológica que usarás más adelante para generar ideas desde diferentes perspectivas.",
+                notes: "Visualización de habilidades creativas de los personajes."
+            },
+            {
+                number: 15,
+                title: "Creación de un Proyecto Nuevo",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1i_7ToxzNNzZdLYUSDUgTq-CQyZOKztJh",
+                description: "Dirígete al segundo submódulo en Ideaverso. Aquí inicia la acción real de co-creación. Haz clic en el botón destacado que dice <strong>'Crear proyecto nuevo'</strong>.",
+                tip: "Este paso inicial te permitirá registrar la idea en la base de datos de la CUN para recibir retroalimentación posterior.",
+                notes: "Acción para registrar una nueva propuesta innovadora."
+            },
+            {
+                number: 16,
+                title: "Datos del Proyecto e Integrantes",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1mHqLoZyJBSBGAisMIVIW8hS2oWCwcEvY",
+                description: "Se abrirá un formulario inicial. Asigna un nombre creativo a tu proyecto en la casilla correspondiente y selecciona o inscribe a los participantes que formarán parte de tu equipo.",
+                tip: "Puedes buscar a tus compañeros de la CUN digitando su nombre o correo en el campo de participantes.",
+                notes: "Formulario de registro de equipo e identificación del proyecto."
+            },
+            {
+                number: 17,
+                title: "Definición del Reto y Lanzamiento",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1Oqto-UusyyDSHqCR-N03cJf5NsIol3yc",
+                description: "En esta pantalla deberás redactar de forma clara una <strong>problemática identificada en tu entorno laboral o académico</strong>. Esta problemática será el motor del proyecto. Una vez descrita, haz clic en <strong>'Crear proyecto y comenzar'</strong>.",
+                tip: "Plantea el problema como un reto de diseño: por ejemplo, '¿Cómo podríamos agilizar el proceso de matrícula de estudiantes?' en lugar de proponer la solución directamente.",
+                notes: "Formulación del reto y botón de inicio del taller interactivo."
+            },
+            {
+                number: 18,
+                title: "Fase de Estado Sólido (Ideación Guiada)",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1GlYfLSbG01631lYrw_8b3W3atuVkmRDD",
+                description: "Al iniciar el taller, entrarás a la fase de 'Estado Sólido'. Se te presentará un recuadro de guías de innovación. Deberás reflexionar y responder las preguntas metodológicas usando las perspectivas de los <strong>5 personajes guía</strong>.",
+                tip: "Responde pensando cómo resolvería el problema cada personaje de acuerdo a su perfil único.",
+                notes: "Taller interactivo de ideación guiada por personajes."
+            },
+            {
+                number: 19,
+                title: "Adición de Ideas y Guardado",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/13PmRavIySMCwymphnpeRWK-wUr_T8EKQ",
+                description: "El sistema te permite agregar múltiples ideas de solución haciendo clic en 'Agregar idea'. Una vez tu equipo haya estructurado las propuestas, haz clic en el botón <strong>'Guardar y continuar'</strong> ubicado en la parte inferior.",
+                tip: "¡No dejes ideas por fuera! Entre más ideas proonga el equipo en esta fase, más rica será la síntesis final.",
+                notes: "Guardado y progresión del taller de ideación."
+            },
+            {
+                number: 20,
+                title: "Uso de Cartas Inspiradoras y Preguntas",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/18uyU7wQ4y6jaECEoaAB8wboWcsE1sDiL",
+                description: "En el siguiente paso, verás las tarjetas inspiradoras y la fila de personajes en la parte inferior. Deberás seleccionar a los personajes ideales de acuerdo a sus características, elegir una carta inspiradora y responder las preguntas que despliega.",
+                tip: "Elige las cartas que presenten soluciones análogas interesantes que puedan aplicarse a tu problemática.",
+                notes: "Asociación de cartas inspiradoras a la problemática."
+            },
+            {
+                number: 21,
+                title: "Asignación de Roles y Aportes",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1pQGfxAbGgW4p1xk6vEhK3fM02i5EqrqF",
+                description: "Asigna un rol a cada integrante basado en las características de los personajes de Space Bang. Cada participante deberá proponer ideas desde el enfoque de su rol. Al finalizar de registrar los aportes, pulsa <strong>'Guardar y continuar'</strong>.",
+                tip: "El trabajo colaborativo potencia la innovación. Asegúrate de que todos los integrantes del equipo registren su aporte.",
+                notes: "Simulación de roles metodológicos en el equipo de co-creación."
+            },
+            {
+                number: 22,
+                title: "Evaluación del Método VDR",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/18HYprHgF3u-glqYnzBoXKjnF4P2xXF3Z",
+                description: "Con las ideas pre-clasificadas, el equipo debe contestar el cuestionario del método <strong>VDR</strong>, evaluando cada propuesta bajo tres pilares: <strong>Viabilidad</strong> (técnica), <strong>Deseabilidad</strong> (usuario) y <strong>Rentabilidad</strong> (económica/impacto).",
+                tip: "El método VDR te ayudará a filtrar y quedarte con la idea con mayor potencial de éxito y menor riesgo.",
+                notes: "Evaluación y priorización metodológica VDR."
+            },
+            {
+                number: 23,
+                title: "Guardado y Generación del Entregable",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1fPaYg-t-KIEd1HtcXvWGcaYIhaJNt7WN",
+                description: "Una vez completado el análisis y priorizadas las ideas de solución, haz clic en el botón <strong>'Guardar y Generar documento'</strong> en la esquina inferior derecha de la pantalla.",
+                tip: "Este paso consolidará toda la información registrada por el equipo y la enviará al motor de IA.",
+                notes: "Inicio de la generación automática del reporte de innovación."
+            },
+            {
+                number: 24,
+                title: "Confirmación del Reporte (Ventana Emergente)",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/13NgbR-ideAjVv71bvmjKGVj5NdwRPOR6",
+                description: "Se abrirá una ventana emergente de confirmación de generación. Haz clic en el botón destacado <strong>'Generar documento'</strong> por segunda vez para autorizar el procesamiento de los datos.",
+                tip: "La inteligencia artificial estructurará tu proyecto en un formato formal de reporte corporativo.",
+                notes: "Ventana emergente de confirmación de exportación."
+            },
+            {
+                number: 25,
+                title: "Descarga de Proyecto en PDF",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1-k4z36oNthsKPhy5MyBvg_SN7LQ-PyBd",
+                description: "El motor de inteligencia artificial generará el proyecto consolidado. Podrás visualizar un resumen del documento y descargarlo en formato <strong>PDF</strong>. Una vez descargado, cierra la ventana emergente en la <strong>'X'</strong> de la esquina superior derecha.",
+                tip: "Guarda muy bien este PDF, ya que es el entregable de innovación que sustenta tu propuesta ante la institución.",
+                notes: "Descarga oficial del documento final del proyecto."
+            },
+            {
+                number: 26,
+                title: "Ciclo Completado y Retorno al Inicio",
+                encounter: "2do Encuentro: Ideaverso",
+                image: "https://lh3.googleusercontent.com/d/1f28YCcAVhm8ybWnw74spzvPHcHbQwVci",
+                description: "¡Enhorabuena! Has culminado con éxito todos los pasos de la misión Space Bang. El sistema te informará que has terminado y podrás hacer clic para volver a la interfaz principal.",
+                tip: "¡Estás listo para iniciar una nueva órbita de innovación! Puedes crear un proyecto diferente para resolver otros retos laborales.",
+                notes: "Paso final del instructivo."
+            }
+        ];
+
+        // PREGUNTAS DEL QUIZ INTERACTIVO
+        const quizQuestions = [
+            {
+                question: "¿Cómo se inicia sesión en la plataforma Space Bang?",
+                options: [
+                    "Con un usuario y contraseña tradicionales creados por el administrador.",
+                    "Haciendo clic en el logo de Google e iniciando sesión con tu cuenta institucional CUN (@cun.edu.co).",
+                    "Mediante una cuenta de Facebook o redes sociales externas.",
+                    "Ingresando de forma anónima sin registrar datos personales."
+                ],
+                answer: 1,
+                explanation: "Correcto. El ingreso a Space Bang se realiza de manera segura mediante el inicio de sesión de Google usando tu correo CUN institucional."
+            },
+            {
+                question: "¿Qué indica un recuadro blanco alrededor de un botón en las lecciones?",
+                options: [
+                    "Que el botón está deshabilitado y no se puede hacer clic.",
+                    "Que es una respuesta incorrecta de un examen.",
+                    "Que se trata de un botón interactivo que despliega información adicional al hacer clic.",
+                    "Que es el botón para salir de la plataforma."
+                ],
+                answer: 2,
+                explanation: "¡Exacto! Los botones interactivos de recuadro blanco contienen explicaciones adicionales clave para tu formación."
+            },
+            {
+                question: "¿Cómo te trasladas hacia el planeta Ideaverso en el mapa estelar?",
+                options: [
+                    "Comprando un pase de viaje en la tienda de la plataforma.",
+                    "Escribiendo en la barra de búsqueda la palabra 'Ideaverso'.",
+                    "Navegando lateralmente usando las flechas de menor '<' y mayor '>' en la órbita estelar.",
+                    "Esperando a que la plataforma te redirija automáticamente tras 10 minutos de inactividad."
+                ],
+                answer: 2,
+                explanation: "Así es. Las flechas de dirección lateral te permiten explorar y viajar entre los diferentes planetas de Space Bang."
+            },
+            {
+                question: "¿En qué consiste la metodología de evaluación VDR utilizada para evaluar las ideas?",
+                options: [
+                    "Velocidad, Dirección y Rotación de la propuesta.",
+                    "Viabilidad (técnica), Deseabilidad (usuario) y Rentabilidad (impacto).",
+                    "Valor, Dificultad y Requerimientos de desarrollo.",
+                    "Visualización, Diseño y Redacción de la idea."
+                ],
+                answer: 1,
+                explanation: "¡Perfecto! El método VDR asegura que la idea elegida sea técnicamente posible (Viabilidad), requerida por el usuario (Deseabilidad) y sostenible en el tiempo (Rentabilidad)."
+            },
+            {
+                question: "¿Qué genera el motor de Inteligencia Artificial al finalizar el taller en Ideaverso?",
+                options: [
+                    "Un video animado de los personajes realizando la propuesta.",
+                    "Una calificación numérica del 1 al 10 enviado al correo institucional.",
+                    "Un documento de proyecto estructurado que se puede descargar en formato PDF.",
+                    "Un diploma impreso que se envía a tu domicilio laboral."
+                ],
+                answer: 2,
+                explanation: "¡Excelente! La IA consolida todos tus aportes en un reporte estructurado descargable en formato PDF para presentarlo formalmente."
+            }
+        ];
+
+        // STATE MANAGEMENT
+        let currentIndex = 0;
+        let autoPlayActive = false;
+        let autoPlayInterval = null;
+        let synthVoice = null;
+        let synthUtterance = null;
+        let currentPlayingSpeech = false;
+        let isMuted = false;
+        let collapsedSidebar = false;
+        let audioCtx = null;
+
+        // DOM ELEMENTS
+        const slideImage = document.getElementById("slide-image");
+        const stepTitle = document.getElementById("step-title");
+        const stepDescription = document.getElementById("step-description");
+        const tipText = document.getElementById("tip-text");
+        const notesText = document.getElementById("notes-text");
+        const encounterTag = document.getElementById("encounter-tag");
+        const slideNumberBadge = document.getElementById("slide-number-badge");
+
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const prevBtnFloat = document.getElementById("prev-btn-float");
+        const nextBtnFloat = document.getElementById("next-btn-float");
+
+        const section1List = document.getElementById("section-1-list");
+        const section2List = document.getElementById("section-2-list");
+
+        const progressText = document.getElementById("progress-text");
+        const progressFill = document.getElementById("progress-fill");
+
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const sfxToggleBtn = document.getElementById("sfx-toggle");
+        const gridToggleBtn = document.getElementById("grid-toggle-btn");
+        const collapseSidebarBtn = document.getElementById("collapse-sidebar-btn");
+        const sidebar = document.getElementById("sidebar");
+
+        // Floating tools
+        const zoomBtn = document.getElementById("zoom-btn");
+        const playBtn = document.getElementById("play-btn");
+        const speakBtn = document.getElementById("speak-btn");
+        const imageWrapper = document.getElementById("image-wrapper");
+
+        // Modals
+        const zoomModal = document.getElementById("zoom-modal");
+        const zoomedImage = document.getElementById("zoomed-image");
+        const zoomCaption = document.getElementById("zoom-caption");
+        const closeZoom = document.getElementById("close-zoom");
+
+        const gridModal = document.getElementById("grid-modal");
+        const closeGrid = document.getElementById("close-grid");
+        const gridSlidesContainer = document.getElementById("grid-slides-container");
+
+        const quizModal = document.getElementById("quiz-modal");
+        const closeQuiz = document.getElementById("close-quiz");
+        const quizIntro = document.getElementById("quiz-intro");
+        const startQuizBtn = document.getElementById("start-quiz-btn");
+        const quizQuestionContainer = document.getElementById("quiz-question-container");
+        const currentQNum = document.getElementById("current-q-num");
+        const totalQNum = document.getElementById("total-q-num");
+        const qProgressFill = document.getElementById("q-progress-fill");
+        const questionText = document.getElementById("question-text");
+        const optionsList = document.getElementById("options-list");
+        const quizResult = document.getElementById("quiz-result");
+        const restartQuizBtn = document.getElementById("restart-quiz-btn");
+        const finishQuizBtn = document.getElementById("finish-quiz-btn");
+
+        // INITIALIZATION
+        function init() {
+            buildSidebarMenu();
+            loadProgress();
+            renderCurrentSlide();
+            setupEventListeners();
+            initSpeechSynthesis();
+        }
+
+        // PROCEDURAL SFX USING WEB AUDIO
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                const now = audioCtx.currentTime;
+                
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+                    gainNode.gain.setValueAtTime(0.1, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } 
+                else if (type === 'next') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(900, now + 0.2);
+                    gainNode.gain.setValueAtTime(0.15, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+                else if (type === 'prev') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.2);
+                    gainNode.gain.setValueAtTime(0.15, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+                else if (type === 'correct') {
+                    const osc2 = audioCtx.createOscillator();
+                    const gainNode2 = audioCtx.createGain();
+                    osc2.connect(gainNode2);
+                    gainNode2.connect(audioCtx.destination);
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    gainNode.gain.setValueAtTime(0.1, now);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(783.99, now + 0.15);
+                    gainNode2.gain.setValueAtTime(0.1, now + 0.15);
+                    gainNode2.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                    osc2.start(now + 0.15);
+                    osc2.stop(now + 0.45);
+                }
+                else if (type === 'incorrect') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(100, now + 0.15);
+                    gainNode.gain.setValueAtTime(0.1, now);
+                    gainNode.gain.linearRampToValueAtTime(0.01, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                }
+                else if (type === 'victory') {
+                    const freqs = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                    freqs.forEach((freq, idx) => {
+                        const subOsc = audioCtx.createOscillator();
+                        const subGain = audioCtx.createGain();
+                        subOsc.connect(subGain);
+                        subGain.connect(audioCtx.destination);
+                        
+                        const startTime = now + (idx * 0.08);
+                        subOsc.type = 'sine';
+                        subOsc.frequency.setValueAtTime(freq, startTime);
+                        subGain.gain.setValueAtTime(0.08, startTime);
+                        subGain.gain.exponentialRampToValueAtTime(0.005, startTime + 0.4);
+                        subOsc.start(startTime);
+                        subOsc.stop(startTime + 0.45);
+                    });
+                }
+            } catch (e) {
+                console.error("Web Audio API error:", e);
+            }
+        }
+
+        // BUILD SIDEBAR MENU ITEMS
+        function buildSidebarMenu() {
+            section1List.innerHTML = "";
+            section2List.innerHTML = "";
+            
+            slidesData.forEach((slide, index) => {
+                const li = document.createElement("li");
+                li.className = "step-item";
+                li.dataset.index = index;
+                li.id = `step-item-${index}`;
+                
+                li.innerHTML = `
+                    <div class="item-status-dot"></div>
+                    <div class="item-num">${String(slide.number).padStart(2, '0')}</div>
+                    <div class="item-title" title="${slide.title}">${slide.title}</div>
+                `;
+                
+                li.addEventListener("click", () => {
+                    playSound('click');
+                    goToSlide(index);
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.add("collapsed");
+                    }
+                });
+                
+                if (slide.number <= 10) {
+                    section1List.appendChild(li);
+                } else {
+                    section2List.appendChild(li);
+                }
+            });
+        }
+
+        // LOAD PROGRESS
+        function loadProgress() {
+            const savedIndex = localStorage.getItem("spaceBang_currentIndex");
+            if (savedIndex !== null) {
+                currentIndex = parseInt(savedIndex, 10);
+                if (isNaN(currentIndex) || currentIndex < 0 || currentIndex >= slidesData.length) {
+                    currentIndex = 0;
+                }
+            }
+            
+            const completedRaw = localStorage.getItem("spaceBang_completed");
+            let completedSet = new Set();
+            if (completedRaw) {
+                try {
+                    JSON.parse(completedRaw).forEach(n => completedSet.add(n));
+                } catch(e) {}
+            }
+            
+            for (let i = 0; i <= currentIndex; i++) {
+                completedSet.add(i);
+            }
+            
+            localStorage.setItem("spaceBang_completed", JSON.stringify(Array.from(completedSet)));
+            updateProgressUI(completedSet);
+        }
+
+        // SAVE CURRENT STATE
+        function saveProgress() {
+            localStorage.setItem("spaceBang_currentIndex", currentIndex);
+            
+            const completedRaw = localStorage.getItem("spaceBang_completed");
+            let completedSet = new Set();
+            if (completedRaw) {
+                try {
+                    JSON.parse(completedRaw).forEach(n => completedSet.add(n));
+                } catch(e) {}
+            }
+            completedSet.add(currentIndex);
+            
+            localStorage.setItem("spaceBang_completed", JSON.stringify(Array.from(completedSet)));
+            updateProgressUI(completedSet);
+        }
+
+        // UPDATE PROGRESS BAR
+        function updateProgressUI(completedSet) {
+            const total = slidesData.length;
+            const completedCount = completedSet.size;
+            const percentage = Math.round((completedCount / total) * 100);
+            
+            progressText.innerText = `${percentage}%`;
+            progressFill.style.width = `${percentage}%`;
+            
+            slidesData.forEach((_, index) => {
+                const item = document.getElementById(`step-item-${index}`);
+                if (item) {
+                    item.classList.remove("active", "completed");
+                    if (index === currentIndex) {
+                        item.classList.add("active");
+                    } else if (completedSet.has(index)) {
+                        item.classList.add("completed");
+                    }
+                }
+            });
+        }
+
+        // RENDER SLIDE INFO
+        function renderCurrentSlide() {
+            const slide = slidesData[currentIndex];
+            
+            slideImage.src = slide.image;
+            slideImage.alt = `Diapositiva ${slide.number} - ${slide.title}`;
+            slideNumberBadge.innerText = `PASO ${String(slide.number).padStart(2, '0')} / ${slidesData.length}`;
+            
+            stepTitle.innerText = slide.title;
+            stepDescription.innerHTML = slide.description;
+            encounterTag.innerText = slide.encounter;
+            
+            if (slide.number <= 10) {
+                encounterTag.style.color = "var(--neon-blue)";
+                encounterTag.style.textShadow = "0 0 10px rgba(0, 242, 254, 0.2)";
+            } else {
+                encounterTag.style.color = "var(--neon-purple)";
+                encounterTag.style.textShadow = "0 0 10px rgba(157, 78, 221, 0.2)";
+            }
+            
+            if (slide.tip) {
+                tipText.innerText = slide.tip;
+                document.getElementById("pro-tip-box").style.display = "block";
+            } else {
+                document.getElementById("pro-tip-box").style.display = "none";
+            }
+            
+            if (slide.notes) {
+                notesText.innerText = slide.notes;
+                document.getElementById("notes-box").style.display = "block";
+            } else {
+                document.getElementById("notes-box").style.display = "none";
+            }
+            
+            prevBtn.disabled = currentIndex === 0;
+            prevBtnFloat.disabled = currentIndex === 0;
+            
+            if (currentIndex === slidesData.length - 1) {
+                nextBtn.innerHTML = `Terminar Misión <i class="fa-solid fa-flag-checkered"></i>`;
+                nextBtnFloat.disabled = true;
+            } else {
+                nextBtn.innerHTML = `Siguiente <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtnFloat.disabled = false;
+            }
+            
+            const actionArea = document.getElementById("dynamic-action-area");
+            actionArea.innerHTML = "";
+            
+            if (slide.number === 10) {
+                const btn = document.createElement("button");
+                btn.className = "action-btn-extra";
+                btn.innerHTML = `<i class="fa-solid fa-gamepad"></i> Quiz 1er Encuentro`;
+                btn.addEventListener("click", () => openQuizModal(0));
+                actionArea.appendChild(btn);
+            } else if (slide.number === 26) {
+                const btn = document.createElement("button");
+                btn.className = "action-btn-extra";
+                btn.innerHTML = `<i class="fa-solid fa-trophy"></i> Desafío Final`;
+                btn.addEventListener("click", () => openQuizModal(0));
+                actionArea.appendChild(btn);
+            }
+            
+            stopSpeech();
+        }
+
+        // SLIDE NAVIGATION
+        function nextSlide() {
+            if (currentIndex < slidesData.length - 1) {
+                playSound('next');
+                currentIndex++;
+                saveProgress();
+                renderCurrentSlide();
+                scrollToActiveSidebarItem();
+            } else {
+                playSound('victory');
+                openQuizModal(0);
+            }
+        }
+
+        // PREV SLIDE
+        function prevSlide() {
+            if (currentIndex > 0) {
+                playSound('prev');
+                currentIndex--;
+                saveProgress();
+                renderCurrentSlide();
+                scrollToActiveSidebarItem();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < slidesData.length) {
+                currentIndex = index;
+                saveProgress();
+                renderCurrentSlide();
+                scrollToActiveSidebarItem();
+            }
+        }
+
+        function scrollToActiveSidebarItem() {
+            const activeItem = document.getElementById(`step-item-${currentIndex}`);
+            if (activeItem) {
+                activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // SETUP EVENT LISTENERS
+        function setupEventListeners() {
+            nextBtn.addEventListener("click", nextSlide);
+            prevBtn.addEventListener("click", prevSlide);
+            nextBtnFloat.addEventListener("click", nextSlide);
+            prevBtnFloat.addEventListener("click", prevSlide);
+            
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowRight" || e.key === "Space" && e.target.tagName !== "INPUT") {
+                    if (quizModal.style.display !== "flex" && gridModal.style.display !== "flex" && zoomModal.style.display !== "flex") {
+                        e.preventDefault();
+                        nextSlide();
+                    }
+                } else if (e.key === "ArrowLeft") {
+                    if (quizModal.style.display !== "flex" && gridModal.style.display !== "flex" && zoomModal.style.display !== "flex") {
+                        e.preventDefault();
+                        prevSlide();
+                    }
+                } else if (e.key === "Escape") {
+                    closeAllModals();
+                }
+            });
+
+            imageWrapper.addEventListener("click", openZoomModal);
+            zoomBtn.addEventListener("click", openZoomModal);
+            closeZoom.addEventListener("click", () => { zoomModal.style.display = "none"; });
+            zoomModal.addEventListener("click", (e) => {
+                if (e.target === zoomModal) { zoomModal.style.display = "none"; }
+            });
+
+            playBtn.addEventListener("click", toggleAutoPlay);
+            speakBtn.addEventListener("click", toggleSpeech);
+
+            searchInput.addEventListener("input", handleSearch);
+            clearSearchBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                clearSearchBtn.style.display = "none";
+                handleSearch();
+            });
+
+            sfxToggleBtn.addEventListener("click", () => {
+                isMuted = !isMuted;
+                if (isMuted) {
+                    sfxToggleBtn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i>`;
+                    sfxToggleBtn.title = "Efectos de sonido (Silenciado)";
+                    sfxToggleBtn.style.borderColor = "var(--text-muted)";
+                    sfxToggleBtn.style.color = "var(--text-muted)";
+                } else {
+                    sfxToggleBtn.innerHTML = `<i class="fa-solid fa-volume-high"></i>`;
+                    sfxToggleBtn.title = "Efectos de sonido (Activo)";
+                    sfxToggleBtn.style.borderColor = "var(--panel-glass-border)";
+                    sfxToggleBtn.style.color = "var(--text-primary)";
+                    playSound('click');
+                }
+            });
+
+            gridToggleBtn.addEventListener("click", openGridModal);
+            closeGrid.addEventListener("click", () => { gridModal.style.display = "none"; });
+            gridModal.addEventListener("click", (e) => {
+                if (e.target === gridModal) { gridModal.style.display = "none"; }
+            });
+
+            collapseSidebarBtn.addEventListener("click", () => {
+                playSound('click');
+                collapsedSidebar = !collapsedSidebar;
+                if (collapsedSidebar) {
+                    sidebar.classList.add("collapsed");
+                } else {
+                    sidebar.classList.remove("collapsed");
+                }
+            });
+
+            const sidebarToggle = document.getElementById("sidebar-toggle");
+            sidebarToggle.addEventListener("click", () => {
+                playSound('click');
+                sidebar.classList.add("collapsed");
+            });
+        }
+
+        // ZOOM MODAL
+        function openZoomModal() {
+            playSound('click');
+            const slide = slidesData[currentIndex];
+            zoomedImage.src = slide.image;
+            zoomCaption.innerText = `${slide.encounter} • Paso ${slide.number}: ${slide.title}`;
+            zoomModal.style.display = "flex";
+        }
+
+        // SLIDESHOW
+        function toggleAutoPlay() {
+            playSound('click');
+            autoPlayActive = !autoPlayActive;
+            
+            if (autoPlayActive) {
+                playBtn.classList.add("active");
+                playBtn.innerHTML = `<i class="fa-solid fa-pause"></i>`;
+                playBtn.title = "Pausar reproducción";
+                
+                autoPlayInterval = setInterval(() => {
+                    if (currentIndex < slidesData.length - 1) {
+                        nextSlide();
+                    } else {
+                        toggleAutoPlay();
+                    }
+                }, 5000);
+            } else {
+                playBtn.classList.remove("active");
+                playBtn.innerHTML = `<i class="fa-solid fa-play"></i>`;
+                playBtn.title = "Reproducción automática";
+                if (autoPlayInterval) {
+                    clearInterval(autoPlayInterval);
+                }
+            }
+        }
+
+        // TEXT TO SPEECH
+        function initSpeechSynthesis() {
+            if ('speechSynthesis' in window) {
+                synthVoice = window.speechSynthesis;
+            } else {
+                speakBtn.style.display = "none";
+            }
+        }
+
+        function toggleSpeech() {
+            playSound('click');
+            if (!synthVoice) return;
+            if (currentPlayingSpeech) {
+                stopSpeech();
+            } else {
+                startSpeech();
+            }
+        }
+
+        function startSpeech() {
+            stopSpeech();
+            const slide = slidesData[currentIndex];
+            const tempDiv = document.createElement("div");
+            tempDiv.innerHTML = slide.description;
+            const cleanDesc = tempDiv.textContent || tempDiv.innerText || "";
+            const textToSpeak = `Paso ${slide.number}. ${slide.title}. ${cleanDesc}. Consejo: ${slide.tip || ""}`;
+            
+            synthUtterance = new SpeechSynthesisUtterance(textToSpeak);
+            synthUtterance.lang = 'es-ES';
+            
+            const voices = synthVoice.getVoices();
+            const esVoice = voices.find(v => v.lang.includes('es'));
+            if (esVoice) {
+                synthUtterance.voice = esVoice;
+            }
+            
+            synthUtterance.onend = () => { stopSpeechUI(); };
+            synthUtterance.onerror = () => { stopSpeechUI(); };
+            
+            speakBtn.classList.add("active");
+            speakBtn.innerHTML = `<i class="fa-solid fa-volume-high"></i>`;
+            speakBtn.title = "Silenciar voz";
+            currentPlayingSpeech = true;
+            synthVoice.speak(synthUtterance);
+        }
+
+        function stopSpeech() {
+            if (synthVoice && currentPlayingSpeech) {
+                synthVoice.cancel();
+                stopSpeechUI();
+            }
+        }
+
+        function stopSpeechUI() {
+            speakBtn.classList.remove("active");
+            speakBtn.innerHTML = `<i class="fa-solid fa-volume-low"></i>`;
+            speakBtn.title = "Escuchar explicación (Voz)";
+            currentPlayingSpeech = false;
+        }
+
+        // SEARCH FILTER
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            if (query === "") {
+                clearSearchBtn.style.display = "none";
+                slidesData.forEach((_, idx) => {
+                    const el = document.getElementById(`step-item-${idx}`);
+                    if (el) el.style.display = "flex";
+                });
+                return;
+            }
+            
+            clearSearchBtn.style.display = "block";
+            
+            slidesData.forEach((slide, idx) => {
+                const el = document.getElementById(`step-item-${idx}`);
+                if (!el) return;
+                
+                const matchTitle = slide.title.toLowerCase().includes(query);
+                const tempDiv = document.createElement("div");
+                tempDiv.innerHTML = slide.description;
+                const cleanDesc = tempDiv.textContent.toLowerCase();
+                const matchDesc = cleanDesc.includes(query);
+                const matchNotes = (slide.notes || "").toLowerCase().includes(query);
+                const matchNum = String(slide.number).includes(query);
+                
+                if (matchTitle || matchDesc || matchNotes || matchNum) {
+                    el.style.display = "flex";
+                } else {
+                    el.style.display = "none";
+                }
+            });
+        }
+
+        // GRID MODAL
+        function openGridModal() {
+            playSound('click');
+            gridSlidesContainer.innerHTML = "";
+            
+            slidesData.forEach((slide, index) => {
+                const gridItem = document.createElement("div");
+                gridItem.className = "grid-item";
+                if (index === currentIndex) {
+                    gridItem.style.borderColor = "var(--neon-blue)";
+                }
+                
+                gridItem.innerHTML = `
+                    <div class="grid-thumb-wrapper">
+                        <img src="${slide.image}" alt="Paso ${slide.number}">
+                    </div>
+                    <div class="grid-info">
+                        <span class="num">PASO ${String(slide.number).padStart(2, '0')}</span>
+                        <span class="title">${slide.title}</span>
+                    </div>
+                `;
+                
+                gridItem.addEventListener("click", () => {
+                    playSound('click');
+                    goToSlide(index);
+                    gridModal.style.display = "none";
+                });
+                gridSlidesContainer.appendChild(gridItem);
+            });
+            gridModal.style.display = "flex";
+        }
+
+        // QUIZ MODULE
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+
+        function openQuizModal(startIndex = 0) {
+            playSound('click');
+            currentQuestionIndex = startIndex;
+            quizScore = 0;
+            quizIntro.style.display = "flex";
+            quizQuestionContainer.style.display = "none";
+            quizResult.style.display = "none";
+            quizModal.style.display = "flex";
+        }
+
+        startQuizBtn.addEventListener("click", () => {
+            playSound('click');
+            quizIntro.style.display = "none";
+            quizQuestionContainer.style.display = "block";
+            loadQuizQuestion();
+        });
+
+        function loadQuizQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            currentQNum.innerText = currentQuestionIndex + 1;
+            totalQNum.innerText = quizQuestions.length;
+            
+            const percentage = ((currentQuestionIndex) / quizQuestions.length) * 100;
+            qProgressFill.style.width = `${percentage}%`;
+            
+            questionText.innerText = q.question;
+            optionsList.innerHTML = "";
+            
+            q.options.forEach((option, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `
+                    <span class="option-indicator">${String.fromCharCode(65 + idx)}</span>
+                    <span>${option}</span>
+                `;
+                btn.addEventListener("click", () => handleAnswerSelect(idx, btn));
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function handleAnswerSelect(selectedIdx, clickedBtn) {
+            const q = quizQuestions[currentQuestionIndex];
+            const allButtons = optionsList.querySelectorAll(".option-btn");
+            allButtons.forEach(btn => btn.style.pointerEvents = "none");
+            
+            if (selectedIdx === q.answer) {
+                playSound('correct');
+                clickedBtn.classList.add("correct");
+                quizScore++;
+            } else {
+                playSound('incorrect');
+                clickedBtn.classList.add("incorrect");
+                allButtons[q.answer].classList.add("correct");
+            }
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizQuestions.length) {
+                    loadQuizQuestion();
+                } else {
+                    showQuizResults();
+                }
+            }, 2000);
+        }
+
+        function showQuizResults() {
+            playSound('victory');
+            quizQuestionContainer.style.display = "none";
+            quizResult.style.display = "flex";
+            const scorePct = Math.round((quizScore / quizQuestions.length) * 100);
+            
+            if (scorePct >= 80) {
+                document.getElementById("badge-icon").innerHTML = `<i class="fa-solid fa-award" style="color: #ffd700;"></i>`;
+                document.getElementById("result-title").innerText = "¡Misión Completada!";
+                document.getElementById("result-message").innerText = `Has aprobado el Desafío Espacial de Innovación con una puntuación de ${quizScore}/${quizQuestions.length} (${scorePct}%). ¡Felicidades, eres un experto en el ecosistema Space Bang CUN!`;
+            } else {
+                document.getElementById("badge-icon").innerHTML = `<i class="fa-solid fa-circle-xmark" style="color: var(--neon-pink);"></i>`;
+                document.getElementById("result-title").innerText = "Sigue Entrenando";
+                document.getElementById("result-message").innerText = `Obtuviste ${quizScore}/${quizQuestions.length} respuestas correctas (${scorePct}%). Repasa el instructivo e intenta de nuevo para desbloquear tu insignia.`;
+            }
+        }
+
+        restartQuizBtn.addEventListener("click", () => { openQuizModal(0); });
+        finishQuizBtn.addEventListener("click", () => { playSound('click'); quizModal.style.display = "none"; });
+        closeQuiz.addEventListener("click", () => { quizModal.style.display = "none"; });
+
+        function closeAllModals() {
+            zoomModal.style.display = "none";
+            gridModal.style.display = "none";
+            quizModal.style.display = "none";
+        }
+
+        window.onload = init;
+    </script>
+    <a id="back-to-presentation-fab" href="../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body>
+</html>

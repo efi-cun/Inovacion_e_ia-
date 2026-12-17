@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+    <meta name="author" content="Yeison Oyola Triviño">
+    <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+    <title>Misión SST: Aventura CUN — Reinducción</title>
+    <meta name="description" content="Curso interactivo estilo videojuego de Reinducción en Seguridad y Salud en el Trabajo - CUN">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modules.css?v=3">
+    <link rel="stylesheet" href="css/game.css?v=2">
+</head>
+<body>
+    <!-- ============ LOADING SCREEN ============ -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <svg viewBox="0 0 80 80" class="shield-icon">
+                    <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="none" stroke="var(--primary)" stroke-width="3"/>
+                    <path d="M30 42 L37 49 L52 34" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="brand-logos-pill brand-logos-pill--loading">
+                <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                <span class="brand-logo-divider" aria-hidden="true"></span>
+                <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+            </div>
+            <h2>🎮 MISIÓN SST: AVENTURA CUN</h2>
+            <p>Iniciando mundo y cargando sesión del jugador...</p>
+            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- ============ APP CONTAINER ============ -->
+    <div id="app" class="app hidden">
+
+        <!-- ============ LANDING / LOGIN (oculto) ============ -->
+        <section id="view-landing" class="view hidden">
+            <div class="landing-bg">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                    <div class="shape shape-4"></div>
+                    <div class="shape shape-5"></div>
+                </div>
+            </div>
+            <div class="landing-container">
+                <div class="landing-hero">
+                    <div class="brand-logos-pill brand-logos-pill--hero">
+                        <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                        <span class="brand-logo-divider" aria-hidden="true"></span>
+                        <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+                    </div>
+                    <div class="shield-badge">
+                        <svg viewBox="0 0 80 80" class="shield-icon-lg">
+                            <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="var(--primary)" stroke="var(--accent)" stroke-width="2"/>
+                            <text x="40" y="48" text-anchor="middle" fill="white" font-size="20" font-weight="bold" font-family="Poppins">SST</text>
+                        </svg>
+                    </div>
+                    <h1 class="landing-title">Curso de Reinducción<br><span>SST</span></h1>
+                    <p class="landing-subtitle">Seguridad y Salud en el Trabajo — CUN</p>
+                    <p class="landing-desc">Un programa diseñado para refrescar y fortalecer la cultura de prevención, autocuidado y respuesta oportuna ante eventualidades laborales.</p>
+                </div>
+
+                <div class="auth-card hidden" id="auth-card">
+                    <!-- LOGIN FORM -->
+                    <div id="login-form" class="auth-form active">
+                        <h2>Iniciar Sesión</h2>
+                        <p class="auth-hint">Accede con tu correo corporativo CUN</p>
+                        <div class="form-group">
+                            <label for="login-email">Correo corporativo</label>
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="var(--text-muted)"/></svg>
+                                <input type="email" id="login-email" placeholder="usuario@cun.edu.co" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña</label>
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="var(--text-muted)"/></svg>
+                                <input type="password" id="login-password" placeholder="Tu contraseña" autocomplete="current-password">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="btn-login">Ingresar</button>
+                        <p class="auth-switch">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+                        <div id="login-error" class="error-msg hidden"></div>
+                    </div>
+
+                    <!-- REGISTER FORM -->
+                    <div id="register-form" class="auth-form">
+                        <h2>Registro</h2>
+                        <p class="auth-hint">Crea tu cuenta con correo corporativo CUN</p>
+                        <div class="form-group">
+                            <label for="reg-name">Nombre completo</label>
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="var(--text-muted)"/></svg>
+                                <input type="text" id="reg-name" placeholder="Nombre y apellidos">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-id">Cédula</label>
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 9h-2v2H9v-2H7v-2h2V7h2v2h2v2z" fill="var(--text-muted)"/></svg>
+                                <input type="text" id="reg-id" placeholder="Número de cédula" inputmode="numeric">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Correo corporativo</label>
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="var(--text-muted)"/></svg>
+                                <input type="email" id="reg-email" placeholder="usuario@cun.edu.co" autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Contraseña</label>
+                            <div class="input-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="var(--text-muted)"/></svg>
+                                <input type="password" id="reg-password" placeholder="Crea una contraseña" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="btn-register">Crear cuenta</button>
+                        <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+                        <div id="register-error" class="error-msg hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <section id="view-dashboard" class="view active">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <div class="brand-logos-pill" title="CUN · EFI">
+                        <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                        <span class="brand-logo-divider" aria-hidden="true"></span>
+                        <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+                    </div>
+                    <div class="shield-badge-sm">
+                        <svg viewBox="0 0 80 80" width="36" height="36">
+                            <path d="M40 5 L70 20 L70 45 C70 62 55 75 40 78 C25 75 10 62 10 45 L10 20 Z" fill="var(--primary)" stroke="var(--accent)" stroke-width="2"/>
+                            <text x="40" y="48" text-anchor="middle" fill="white" font-size="18" font-weight="bold" font-family="Poppins">SST</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="header-title">🎮 MISIÓN SST</h1>
+                        <p class="header-subtitle" id="user-greeting">Sesión iniciada</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline btn-sm game-hud-btn" id="btn-sound" title="Activar/Desactivar sonido arcade">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                    <button class="btn btn-outline btn-sm game-hud-btn" id="btn-achievements" title="Logros y Trofeos">
+                        🏆 <span id="achievements-count">0/6</span>
+                    </button>
+                    <button class="btn btn-outline btn-sm game-hud-btn" id="btn-profile" title="Personalizar Jugador">
+                        ✏️ Perfil
+                    </button>
+                    <button class="theme-toggle" id="theme-toggle" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+                        <span class="theme-toggle-knob" id="theme-knob">☀️</span>
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="btn-links" title="Enlaces de interés">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg>
+                        Enlaces
+                    </button>
+                    <button class="btn btn-outline btn-sm hidden" id="btn-logout" title="Cerrar sesión">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/></svg>
+                        Salir
+                    </button>
+                </div>
+            </header>
+
+            <!-- Player Game HUD -->
+            <div class="player-hud">
+                <div class="hud-avatar-box" id="btn-avatar-quick" title="Cambiar avatar">
+                    <span class="hud-avatar" id="hud-avatar">🛡️</span>
+                    <span class="hud-level-pill" id="hud-level">NV 1</span>
+                </div>
+                <div class="hud-identity">
+                    <div class="hud-rank-row">
+                        <span class="hud-player-name" id="hud-player-name">Colaborador CUN</span>
+                        <span class="hud-rank-badge" id="hud-rank-title">🔰 Recluta SST</span>
+                    </div>
+                    <div class="hud-xp-track">
+                        <div class="hud-xp-fill" id="hud-xp-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="hud-xp-meta">
+                        <span id="hud-xp-text">0 / 150 XP</span>
+                        <span id="hud-stars-total">⭐ 0 / 18</span>
+                    </div>
+                </div>
+                <div class="hud-currencies">
+                    <div class="hud-stat-chip" title="Monedas SST">
+                        <span>🪙</span>
+                        <strong id="hud-coins">0</strong>
+                    </div>
+                    <div class="hud-stat-chip" title="Mejor Racha">
+                        <span>🔥</span>
+                        <strong id="hud-best-streak">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar / Campaign Map Banner -->
+            <div class="progress-section game-campaign-banner">
+                <div class="progress-header">
+                    <span>🗺️ Campaña: Mapa de Mundos SST</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="modules-completed">0 de 6 mundos conquistados</span>
+                    <span id="date-start"></span>
+                </div>
+            </div>
+
+            <!-- World Map / Module Cards -->
+            <div class="modules-grid game-world-map" id="modules-grid">
+                <div class="module-card" data-module="1" id="card-modulo1">
+                    <div class="module-card-header">
+                        <span class="module-number">MUNDO 01</span>
+                        <span class="module-status" id="status-1">⚔️</span>
+                    </div>
+                    <div class="module-icon">📋</div>
+                    <h3>Fundamentos de SST</h3>
+                    <p>Base Central · Política y Gestión Ambiental</p>
+                    <div class="module-stars" id="stars-1">☆☆☆</div>
+                    <div class="module-meta">
+                        <span>⏱ 15 min</span>
+                        <span>⚔️ Jefe: +150 XP</span>
+                    </div>
+                    <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-1"></div></div>
+                    <div class="module-play-cta" id="cta-1">▶ JUGAR NIVEL</div>
+                </div>
+
+                <div class="module-card" data-module="2" id="card-modulo2">
+                    <div class="module-card-header">
+                        <span class="module-number">MUNDO 02</span>
+                        <span class="module-status" id="status-2">⚔️</span>
+                    </div>
+                    <div class="module-icon">🚨</div>
+                    <h3>Planes de Emergencia</h3>
+                    <p>Zona de Alerta · Brigada y rutas</p>
+                    <div class="module-stars" id="stars-2">☆☆☆</div>
+                    <div class="module-meta">
+                        <span>⏱ 10 min</span>
+                        <span>⚔️ Jefe: +150 XP</span>
+                    </div>
+                    <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-2"></div></div>
+                    <div class="module-play-cta" id="cta-2">▶ JUGAR NIVEL</div>
+                </div>
+
+                <div class="module-card" data-module="3" id="card-modulo3">
+                    <div class="module-card-header">
+                        <span class="module-number">MUNDO 03</span>
+                        <span class="module-status" id="status-3">⚔️</span>
+                    </div>
+                    <div class="module-icon">⚡</div>
+                    <h3>Accidente, Incidente y Enfermedad</h3>
+                    <p>Laboratorio · Clasificación y reporte</p>
+                    <div class="module-stars" id="stars-3">☆☆☆</div>
+                    <div class="module-meta">
+                        <span>⏱ 15 min</span>
+                        <span>⚔️ Jefe: +200 XP</span>
+                    </div>
+                    <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-3"></div></div>
+                    <div class="module-play-cta" id="cta-3">▶ JUGAR NIVEL</div>
+                </div>
+
+                <div class="module-card" data-module="4" id="card-modulo4">
+                    <div class="module-card-header">
+                        <span class="module-number">MUNDO 04</span>
+                        <span class="module-status" id="status-4">⚔️</span>
+                    </div>
+                    <div class="module-icon">⚠️</div>
+                    <h3>Actos y Condiciones Inseguras</h3>
+                    <p>Campo de Inspección · Peligro y Riesgo</p>
+                    <div class="module-stars" id="stars-4">☆☆☆</div>
+                    <div class="module-meta">
+                        <span>⏱ 15 min</span>
+                        <span>⚔️ Jefe: +200 XP</span>
+                    </div>
+                    <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-4"></div></div>
+                    <div class="module-play-cta" id="cta-4">▶ JUGAR NIVEL</div>
+                </div>
+
+                <div class="module-card" data-module="5" id="card-modulo5">
+                    <div class="module-card-header">
+                        <span class="module-number">MUNDO 05</span>
+                        <span class="module-status" id="status-5">⚔️</span>
+                    </div>
+                    <div class="module-icon">🛡️</div>
+                    <h3>Peligros, Autocuidado y Equipos</h3>
+                    <p>Fortaleza · 7 tipos de peligros</p>
+                    <div class="module-stars" id="stars-5">☆☆☆</div>
+                    <div class="module-meta">
+                        <span>⏱ 15 min</span>
+                        <span>⚔️ Jefe: +250 XP</span>
+                    </div>
+                    <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-5"></div></div>
+                    <div class="module-play-cta" id="cta-5">▶ JUGAR NIVEL</div>
+                </div>
+
+                <div class="module-card" data-module="6" id="card-modulo6">
+                    <div class="module-card-header">
+                        <span class="module-number">MUNDO 06</span>
+                        <span class="module-status" id="status-6">⚔️</span>
+                    </div>
+                    <div class="module-icon">👑</div>
+                    <h3>Comités de SST (Jefe Final)</h3>
+                    <p>Consejo Supremo · COPASST y Equidad</p>
+                    <div class="module-stars" id="stars-6">☆☆☆</div>
+                    <div class="module-meta">
+                        <span>⏱ 10 min</span>
+                        <span>⚔️ Jefe Final: +300 XP</span>
+                    </div>
+                    <div class="module-progress-bar"><div class="module-progress-fill" id="mprogress-6"></div></div>
+                    <div class="module-play-cta" id="cta-6">▶ JUGAR NIVEL</div>
+                </div>
+            </div>
+
+            <!-- Certificate Section hidden/disabled -->
+
+            <!-- Institutional Footer -->
+            <footer class="dashboard-footer">
+                <div class="brand-logos-pill brand-logos-pill--footer">
+                    <img src="assets/img/logo-cun.png" alt="Logo CUN" class="brand-logo-img">
+                    <span class="brand-logo-divider" aria-hidden="true"></span>
+                    <img src="assets/img/logo-efi-color.png" alt="Logo EFI" class="brand-logo-img brand-logo-efi">
+                </div>
+                <p class="dashboard-footer-text">Corporación Unificada Nacional de Educación Superior — CUN · EFI · Seguridad y Salud en el Trabajo</p>
+            </footer>
+        </section>
+
+        <!-- ============ MODULE VIEW ============ -->
+        <section id="view-module" class="view">
+            <header class="module-header">
+                <button class="btn btn-ghost btn-back" id="btn-back-dashboard">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+                    Volver
+                </button>
+                <div class="module-header-info">
+                    <span class="module-header-number" id="mod-header-num">Módulo 01</span>
+                    <h2 id="mod-header-title">Fundamentos de SST</h2>
+                </div>
+                <div class="module-header-timer">
+                    <span id="mod-timer">⏱ 15:00</span>
+                </div>
+            </header>
+
+            <div class="module-content" id="module-content">
+                <!-- Dynamic content injected by JS -->
+            </div>
+
+            <div class="module-nav">
+                <button class="btn btn-outline" id="btn-prev-section" disabled>← Anterior</button>
+                <div class="section-dots" id="section-dots"></div>
+                <button class="btn btn-primary" id="btn-next-section">Siguiente →</button>
+            </div>
+        </section>
+
+        <!-- ============ QUIZ VIEW (BOSS BATTLE) ============ -->
+        <section id="view-quiz" class="view">
+            <header class="quiz-header">
+                <button class="btn btn-ghost btn-back" id="btn-back-module">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+                    Huir
+                </button>
+                <div class="quiz-header-info">
+                    <h2 id="quiz-title">⚔️ Batalla de Jefe</h2>
+                    <p id="quiz-subtitle">Mundo 01</p>
+                </div>
+                <div class="quiz-progress">
+                    <span id="quiz-counter">1/5</span>
+                </div>
+            </header>
+
+            <!-- Battle Arena HUD -->
+            <div class="battle-hud">
+                <div class="battle-side player-side">
+                    <div class="battle-avatar" id="battle-player-avatar">🛡️</div>
+                    <div class="battle-bars">
+                        <div class="battle-label-row">
+                            <span id="battle-player-name">Agente</span>
+                            <span class="battle-combo hidden" id="battle-combo">🔥 COMBO x2</span>
+                        </div>
+                        <div class="battle-hearts" id="battle-hearts">❤️❤️❤️</div>
+                    </div>
+                </div>
+                <div class="battle-vs">VS</div>
+                <div class="battle-side boss-side">
+                    <div class="battle-bars">
+                        <div class="battle-label-row">
+                            <span id="battle-boss-name">Jefe del Nivel</span>
+                            <span id="battle-boss-hp-text">HP 100%</span>
+                        </div>
+                        <div class="boss-hp-track">
+                            <div class="boss-hp-fill" id="boss-hp-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="battle-avatar boss-avatar" id="battle-boss-icon">👾</div>
+                </div>
+            </div>
+
+            <div class="quiz-content" id="quiz-content">
+                <div id="arcade-game-stage" class="arcade-game-stage hidden"></div>
+                <div class="quiz-question" id="quiz-question-box">
+                    <h3 id="quiz-question-text"></h3>
+                    <div class="quiz-options" id="quiz-options"></div>
+                </div>
+                <div class="quiz-feedback hidden" id="quiz-feedback">
+                    <div class="feedback-icon" id="feedback-icon"></div>
+                    <p id="feedback-text"></p>
+                    <button class="btn btn-primary" id="btn-next-question">Siguiente turno</button>
+                </div>
+            </div>
+
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- ============ QUIZ RESULT VIEW ============ -->
+        <section id="view-quiz-result" class="view">
+            <div class="result-container">
+                <div class="result-icon" id="result-icon"></div>
+                <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <div class="result-rewards" id="result-rewards">
+                    <span class="reward-pill" id="reward-xp">+0 XP</span>
+                    <span class="reward-pill coins" id="reward-coins">+0 🪙</span>
+                </div>
+                <div class="result-score">
+                    <div class="score-circle">
+                        <span class="score-value" id="score-value">0</span>
+                        <span class="score-label">%</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <div class="result-stat correct">
+                        <span class="stat-num" id="correct-count">0</span>
+                        <span>Ataques Certeros</span>
+                    </div>
+                    <div class="result-stat incorrect">
+                        <span class="stat-num" id="incorrect-count">0</span>
+                        <span>Fallos</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="btn-retry-quiz">🔄 Rejugar Batalla</button>
+                    <button class="btn btn-outline hidden" id="btn-go-dashboard">🗺️ Volver al Mapa</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate View hidden/disabled -->
+
+        <!-- ============ LINKS MODAL ============ -->
+        <div class="modal hidden" id="modal-links">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🔗 Enlaces de Interés</h2>
+                    <button class="modal-close" id="close-links-modal">✕</button>
+                </div>
+                <div class="modal-body">
+                    <a href="https://repo.cunapp.dev/web/2025/Seguridad-y-Salud-en-el-Trabajo/funciones-y-responsabilidades-de-SST.pdf" target="_blank" class="link-card">
+                        <span class="link-icon">📄</span>
+                        <div>
+                            <strong>Funciones y Responsabilidades SST</strong>
+                            <p>Conoce las funciones aplicables para todos los colaboradores</p>
+                        </div>
+                    </a>
+                    <a href="https://survey.zohopublic.com/zs/lLC5Vs" target="_blank" class="link-card">
+                        <span class="link-icon">📝</span>
+                        <div>
+                            <strong>Perfil Sociodemográfico</strong>
+                            <p>Formulario obligatorio para todo colaborador</p>
+                        </div>
+                    </a>
+                    <a href="https://cun.edu.co/administrativos/seguridad-y-salud-en-el-trabajo/" target="_blank" class="link-card">
+                        <span class="link-icon">🌐</span>
+                        <div>
+                            <strong>Página Oficial SST CUN</strong>
+                            <p>Información completa sobre Seguridad y Salud en el Trabajo</p>
+                        </div>
+                    </a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScTbf29kWUv_MMMiyeZZ73Xchxpm1mvNmIk72a9bxP7X0GQhg/viewform" target="_blank" class="link-card">
+                        <span class="link-icon">📱</span>
+                        <div>
+                            <strong>QR Novedades SST</strong>
+                            <p>Reporta incidentes, actos o condiciones inseguras</p>
+                        </div>
+                    </a>
+                    <div class="link-card link-card-contact">
+                        <span class="link-icon">📧</span>
+                        <div>
+                            <strong>Correos de Contacto</strong>
+                            <p><strong>SST:</strong> sst@cun.edu.co</p>
+                            <p><strong>COPASST:</strong> copasst@cun.edu.co</p>
+                            <p><strong>Convivencia:</strong> comiteconvivencialaboral@cun.edu.co</p>
+                            <p><strong>Equidad:</strong> generoydiversidad@cun.edu.co</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ INFO MODAL WITH MASCOT ============ -->
+        <div class="modal hidden" id="modal-info">
+            <div class="modal-overlay"></div>
+            <div class="modal-content info-modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-info-title">ℹ️ Información</h2>
+                    <button class="modal-close" id="close-info-modal">✕</button>
+                </div>
+                <div class="modal-body" style="display:flex; gap: 1rem; align-items: center;">
+                    <img src="assets/img/mascot_engineer.jpg" alt="Mascota SST" style="width: 150px; border-radius: 10px;">
+                    <p id="modal-info-text" style="flex: 1; font-size: 1.1rem; line-height: 1.5;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ ACHIEVEMENTS MODAL ============ -->
+        <div class="modal hidden" id="modal-achievements">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🏆 Sala de Trofeos y Logros</h2>
+                    <button class="modal-close" id="close-achievements-modal">✕</button>
+                </div>
+                <div class="modal-body" id="achievements-list"></div>
+            </div>
+        </div>
+
+        <!-- ============ PROFILE MODAL ============ -->
+        <div class="modal hidden" id="modal-profile">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎮 Perfil del Jugador</h2>
+                    <button class="modal-close" id="close-profile-modal">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="profile-name-input">Nombre del Jugador</label>
+                        <input type="text" id="profile-name-input" class="game-input" placeholder="Tu nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label>Elige tu Avatar</label>
+                        <div class="avatar-picker" id="avatar-picker"></div>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="btn-save-profile">Guardar Cambios ✓</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ FLOATING THEME TOGGLE ============ -->
+        <button class="theme-toggle-float" id="theme-toggle-float" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+            <span class="theme-toggle-icon" id="theme-icon-float">☀️</span>
+        </button>
+
+        <!-- ============ CONFETTI CANVAS ============ -->
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/progress.js?v=3"></script>
+    <script src="js/auth.js?v=2"></script>
+    <script src="js/game.js?v=2"></script>
+    <script src="js/minigames/arcade-base.js?v=1"></script>
+    <script src="js/minigames/modulo1-game.js?v=2"></script>
+    <script src="js/minigames/modulo2-game.js?v=3"></script>
+    <script src="js/minigames/modulo3-game.js?v=3"></script>
+    <script src="js/minigames/modulo4-game.js?v=3"></script>
+    <script src="js/minigames/modulo5-game.js?v=2"></script>
+    <script src="js/minigames/modulo6-game.js?v=2"></script>
+    <script src="js/activities.js"></script>
+    <script src="js/modules/modulo1.js"></script>
+    <script src="js/modules/modulo2.js"></script>
+    <script src="js/modules/modulo3.js"></script>
+    <script src="js/modules/modulo4.js"></script>
+    <script src="js/modules/modulo5.js?v=3"></script>
+    <script src="js/modules/modulo6.js"></script>
+    <script src="js/app.js?v=9"></script>
+    <a id="back-to-presentation-fab" href="../../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body>
+</html>

@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+  <meta name="author" content="Yeison Oyola Triviño">
+  <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+  <title>Metodología Scrum & Manejo de Plane | Colaboradores CUN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cun: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              accent: '#38bdf8'
+            },
+            plane: {
+              brand: '#3F76FF',
+              dark: '#0B0F17',
+              card: '#161B26',
+              border: '#222938'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #26334d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4e75; }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.995);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glass-card {
+      background: rgba(22, 27, 38, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .tilt-card {
+      transition: transform 0.15s ease-out, box-shadow 0.25s ease-out, border-color 0.25s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 20px 35px -10px rgba(16, 185, 129, 0.2), 0 0 15px rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* Print styles for exporting complete deck to PDF */
+    @media print {
+      body { background: white !important; color: #0f172a !important; }
+      #bg-particles { display: none !important; }
+      #presentation-container { height: auto !important; overflow: visible !important; }
+      .slide {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        min-height: 100vh !important;
+        padding: 3rem !important;
+        border-bottom: 2px solid #e2e8f0;
+      }
+      #nav-header, #nav-footer, #modal-overview, #speaker-notes-panel, #global-timer-widget {
+        display: none !important;
+      }
+      .glass-panel, .glass-card {
+        background: white !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      .text-slate-400, .text-slate-300 { color: #475569 !important; }
+      .text-white { color: #0f172a !important; }
+      .bg-slate-900, .bg-slate-950, .bg-slate-800 { background: #f8fafc !important; }
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col font-sans select-none overflow-hidden bg-slate-950 text-slate-100 relative">
+
+  <!-- PARTICLES BACKGROUND CANVAS -->
+  <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+  <!-- TOP APP / HEADER BAR -->
+  <header id="nav-header" class="h-14 border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md px-4 flex items-center justify-between z-30 shrink-0 relative">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cun-600 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-sm shadow-md shadow-cun-500/20">
+          CUN
+        </span>
+        <div class="leading-tight">
+          <div class="text-xs font-semibold text-slate-200 tracking-wide flex items-center gap-1.5">
+            <span>Colaboradores CUN</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-mono">Plane Institucional</span>
+          </div>
+          <div class="text-[11px] text-slate-400">Metodología Scrum & Gestión Ágil de Proyectos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Slide Counter and Progress -->
+    <div class="flex items-center gap-3">
+      <button onclick="toggleSlideOverview()" title="Ver cuadrícula de diapositivas (Esc)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-cun-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        <span id="slide-indicator" class="font-bold text-white">01</span>
+        <span class="text-slate-500">/</span>
+        <span id="slide-total" class="text-slate-400">19</span>
+      </button>
+
+      <!-- Mini progress bar -->
+      <div class="w-32 h-2 bg-slate-800 rounded-full overflow-hidden hidden sm:block border border-slate-700/50">
+        <div id="top-progress-bar" class="h-full bg-gradient-to-r from-cun-500 to-cun-accent transition-all duration-300 w-[5%]"></div>
+      </div>
+    </div>
+
+    <!-- Actions / Shortcuts -->
+    <div class="flex items-center gap-2">
+      <!-- Direct Plane link -->
+      <a href="https://proyectos.cunapp.pro/?next_path=/capital-social/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-plane-brand/15 text-blue-300 border border-plane-brand/30 hover:bg-plane-brand/25 transition" title="Acceso al entorno Plane (Ejemplo: Capital Social)">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+        <span>proyectos.cunapp.pro</span>
+      </a>
+
+      <!-- Audio Synthesizer toggle -->
+      <button id="audio-toggle-btn" onclick="SoundFX.toggle()" title="Sonidos FX (S)" class="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition cursor-pointer">
+        🔊
+      </button>
+
+      <!-- Daily Standup Timer toggle -->
+      <button onclick="toggleGlobalTimer()" title="Temporizador Daily 15 Minutos (T)" class="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </button>
+
+      <!-- Speaker Notes toggle -->
+      <button onclick="toggleSpeakerNotes()" title="Notas del Presentador (N)" class="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition cursor-pointer">
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+      </button>
+
+      <!-- Fullscreen toggle -->
+      <button onclick="toggleFullscreen()" title="Pantalla Completa (F)" class="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/60 transition cursor-pointer">
+        <svg id="fullscreen-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SLIDES CONTAINER -->
+  <main id="presentation-container" class="flex-1 relative overflow-y-auto overflow-x-hidden p-4 md:p-8 flex items-center justify-center z-10">
+
+    <!-- SLIDE 1: PORTADA HERO 3D (UNIVERSAL PARA TODOS LOS COLABORADORES) -->
+    <section class="slide active w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Portada & Bienvenida" data-notes="Bienvenidos colaboradores de la CUN. Esta capacitación presenta el marco de trabajo ágil Scrum y la herramienta institucional Plane para transformar la gestión en todas las áreas de la universidad, utilizando el caso de Capital Social como ejemplo práctico.">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
+        <!-- Columna Izquierda: Texto y CTA -->
+        <div class="lg:col-span-7 text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 text-xs font-semibold shadow-lg shadow-emerald-900/20">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            CORPORACIÓN UNIFICADA NACIONAL DE EDUCACIÓN SUPERIOR - CUN • CAPACITACIÓN INSTITUCIONAL
+          </div>
+
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+            Metodología <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">Scrum</span><br>
+            & Gestión en <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Plane</span>
+          </h1>
+
+          <p class="text-base md:text-lg text-slate-300 font-light leading-relaxed max-w-xl">
+            Guía de adopción ágil para <strong class="text-white font-medium">todos los colaboradores de la CUN</strong>: optimiza tus proyectos, mejora la comunicación y entrega valor continuo con Plane <em>(Caso de estudio: Capital Social)</em>.
+          </p>
+
+          <!-- Acceso y CTA -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="https://proyectos.cunapp.pro/?next_path=/capital-social/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-emerald-500/20 hover:scale-105 transition flex items-center gap-2">
+              <span>Ingresar a Plane CUN ↗</span>
+            </a>
+            <button onclick="nextSlide()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs border border-slate-700 transition flex items-center gap-2 cursor-pointer">
+              <span>Iniciar Capacitación →</span>
+            </button>
+          </div>
+
+          <!-- Atajos rápidos -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 pt-2">
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-300">[→] Avanzar</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-300">[Esc] Índice</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-300">[N] Notas</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-300">[S] Sonido</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-300">[F] Pantalla Completa</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Hero 3D Card con Glow -->
+        <div class="lg:col-span-5 relative">
+          <div class="absolute -inset-2 bg-gradient-to-r from-emerald-500/30 via-sky-500/30 to-indigo-500/30 rounded-3xl blur-2xl opacity-60 animate-pulse"></div>
+          <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl glass-panel tilt-card">
+            <img src="../assets/hero.jpg" alt="Scrum & Plane 3D Hero CUN" class="w-full h-auto object-cover rounded-xl shadow-inner" />
+            <div class="p-3.5 bg-slate-950/90 backdrop-blur-md border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="font-mono text-slate-200 font-semibold">Ecosistema CUN Proyectos</span>
+              </div>
+              <span class="font-mono text-emerald-400 text-[11px]">proyectos.cunapp.pro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: CONTEXTO TRANSVERSAL PARA TODOS LOS COLABORADORES -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Propósito Institucional CUN" data-notes="Scrum y Plane no son exclusivos de programadores o de un área única. Aplica para equipos académicos, administrativos, de talento humano, bienestar y proyectos institucionales como Capital Social.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-1">01. Propósito Institucional</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">¿Por qué Scrum & Plane para Todos los Colaboradores?</h2>
+      <p class="text-slate-300 mb-6 max-w-3xl text-sm leading-relaxed">
+        La agilidad es para <strong>toda la universidad</strong>: reemplaza cadenas interminables de correos, chats y hojas sueltas por un flujo transparente donde cada área sabe exactamente qué debe entregar, quién lo lidera y cómo avanza.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-4">
+        <!-- Áreas Administrativas -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between border-t-4 border-t-amber-400">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg font-bold mb-3">
+              🏛️
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">Áreas Administrativas & Operativas</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              Finanzas, Talento Humano, Registro y Operaciones: visualizan solicitudes, contratos y procesos repetitivos sin depender de reportes manuales.
+            </p>
+          </div>
+          <div class="p-2 rounded bg-amber-950/40 text-[11px] text-amber-300 font-mono">
+            Beneficio: Cero solicitudes perdidas o sin responsable.
+          </div>
+        </div>
+
+        <!-- Áreas Académicas -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between border-t-4 border-t-sky-400">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400 text-lg font-bold mb-3">
+              🎓
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">Áreas Académicas & Docencia</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              Direcciones de Programa, Escuelas e Investigación: coordinan renovaciones de registro calificado, diseño curricular y eventos en Sprints predecibles.
+            </p>
+          </div>
+          <div class="p-2 rounded bg-sky-950/40 text-[11px] text-sky-300 font-mono">
+            Beneficio: Entregas parciales y fechas institucionales al día.
+          </div>
+        </div>
+
+        <!-- Innovación y Capital Social -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between border-t-4 border-t-emerald-400">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg font-bold mb-3">
+              🌱
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">Proyectos Especiales & Capital Social</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              Iniciativas de impacto social, TI y bienestar: gestionan becas, apoyos, plataformas y convocatorias con métricas de entrega en tiempo real.
+            </p>
+          </div>
+          <div class="p-2 rounded bg-emerald-950/40 text-[11px] text-emerald-300 font-mono">
+            Beneficio: Caso práctico demostrativo en esta capacitación.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <span class="text-emerald-400 font-bold">● Principio CUN:</span> Un solo lenguaje de trabajo ágil para unir todas las áreas de la Corporación.
+        </span>
+        <span class="font-mono text-cun-accent text-[11px] hidden sm:inline">Transparencia • Foco • Valor</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: FUNDAMENTOS SCRUM - PILARES Y VALORES -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Pilares & Valores de Scrum" data-notes="Scrum se basa en el empirismo: tomar decisiones basadas en lo que se experimenta y observa realmente, no en suposiciones. Los tres pilares son Transparencia, Inspección y Adaptación.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">02. El Marco Teórico</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Los 3 Pilares del Empirismo & los 5 Valores</h2>
+      <p class="text-slate-300 mb-6">El éxito de Scrum no depende de llenar campos en una herramienta, sino de la mentalidad de trabajo colaborativo en la CUN.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <!-- 3 Pilares -->
+        <div class="glass-card tilt-card p-5 rounded-xl border-l-4 border-l-emerald-500">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">1</span>
+            <h3 class="font-bold text-white text-base">Transparencia</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            El estado real de las tareas, cuellos de botella y avances son visibles para todo el equipo sin necesidad de pedir informes en PDF.
+          </p>
+          <div class="p-2 rounded bg-slate-900/60 border border-slate-800 text-[11px] text-emerald-300">
+            <strong>En Plane:</strong> El tablero Kanban y estados públicos para todas las áreas CUN.
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card p-5 rounded-xl border-l-4 border-l-sky-500">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold">2</span>
+            <h3 class="font-bold text-white text-base">Inspección</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            Revisión constante del avance hacia el objetivo acordado para detectar desviaciones o problemas a tiempo.
+          </p>
+          <div class="p-2 rounded bg-slate-900/60 border border-slate-800 text-[11px] text-sky-300">
+            <strong>En Plane:</strong> El Daily Standup frente al tablero y el progreso de ciclo.
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card p-5 rounded-xl border-l-4 border-l-indigo-500">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-bold">3</span>
+            <h3 class="font-bold text-white text-base">Adaptación</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            Si una prioridad institucional cambia o surge un bloqueo, el plan de trabajo se ajusta inmediatamente.
+          </p>
+          <div class="p-2 rounded bg-slate-900/60 border border-slate-800 text-[11px] text-indigo-300">
+            <strong>En Plane:</strong> Reordenar el Backlog o negociar el alcance del ciclo en común acuerdo.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Valores -->
+      <div class="glass-panel p-5 rounded-2xl border border-slate-800">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3">Los 5 Valores Fundamentales para Todo Colaborador CUN</div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+          <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 tilt-card">
+            <div class="text-lg mb-1">🎯</div>
+            <div class="text-xs font-bold text-white">Foco</div>
+            <div class="text-[10px] text-slate-400">Concentrarse en el Sprint Goal sin dispersarse</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 tilt-card">
+            <div class="text-lg mb-1">🤝</div>
+            <div class="text-xs font-bold text-white">Compromiso</div>
+            <div class="text-[10px] text-slate-400">Cumplir con la calidad institucional pactada</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 tilt-card">
+            <div class="text-lg mb-1">🦁</div>
+            <div class="text-xs font-bold text-white">Coraje</div>
+            <div class="text-[10px] text-slate-400">Levantar la mano ante bloqueos y ser proactivo</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 tilt-card">
+            <div class="text-lg mb-1">🗣️</div>
+            <div class="text-xs font-bold text-white">Franqueza</div>
+            <div class="text-[10px] text-slate-400">Comunicar con claridad retos y oportunidades</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900/80 border border-slate-800 tilt-card">
+            <div class="text-lg mb-1">🙌</div>
+            <div class="text-xs font-bold text-white">Respeto</div>
+            <div class="text-[10px] text-slate-400">Valorar el trabajo de cada compañero de equipo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ROLES EN SCRUM CON IMAGEN 3D -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Roles y Responsabilidades" data-notes="En Scrum no hay jerarquías tradicionales dentro del equipo: todos colaboran como una sola unidad multidisciplinaria. El PO define el QUÉ, el Equipo define el CÓMO, y el SM cuida el PROCESO.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-1">03. Estructura de Personas</div>
+      <div class="flex items-center justify-between mb-2">
+        <h2 class="text-2xl md:text-3xl font-bold text-white">Los 3 Roles en el Scrum Team</h2>
+        <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-500/30 hidden sm:inline-block">Unidad Multidisciplinaria</span>
+      </div>
+
+      <!-- Banner visual 3D Roles -->
+      <div class="relative rounded-xl overflow-hidden border border-slate-700/80 mb-4 h-36 md:h-44 w-full shadow-lg tilt-card">
+        <img src="../assets/scrum_roles.jpg" alt="Scrum Roles 3D Concept" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent flex items-end p-4">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-semibold text-slate-200">Sinergia en la CUN: PO (Visión y Valor) + SM (Facilitación y Bloqueos) + Equipo (Ejecución y Calidad)</span>
+            <span class="text-[11px] font-mono text-cun-accent hidden sm:inline">Colaboración Horizontal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- PO -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between border-t-4 border-t-amber-400">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-mono font-bold">Product Owner</span>
+              <span class="text-xl">👑</span>
+            </div>
+            <h3 class="text-base font-bold text-white">El Dueño del Valor</h3>
+            <p class="text-[11px] text-amber-200/80 font-mono mb-2">¿QUÉ se debe construir y POR QUÉ?</p>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-1.5"><span class="text-amber-400">▸</span> Administra el <strong>Product Backlog</strong> en Plane.</li>
+              <li class="flex items-start gap-1.5"><span class="text-amber-400">▸</span> Define <strong>Criterios de Aceptación</strong> claros.</li>
+              <li class="flex items-start gap-1.5"><span class="text-amber-400">▸</span> Enlace con directivos y beneficiarios CUN.</li>
+            </ul>
+          </div>
+          <div class="mt-3 p-2 rounded bg-amber-950/40 border border-amber-500/20 text-[10px] text-amber-200">
+            <strong>En Plane:</strong> Prioriza issues y valida el estado "Completed".
+          </div>
+        </div>
+
+        <!-- SM -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between border-t-4 border-t-emerald-400">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">Scrum Master</span>
+              <span class="text-xl">🛡️</span>
+            </div>
+            <h3 class="text-base font-bold text-white">El Facilitador Ágil</h3>
+            <p class="text-[11px] text-emerald-200/80 font-mono mb-2">¿CÓMO fluir sin tropiezos?</p>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span> Vela por el marco Scrum y los tiempos.</li>
+              <li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span> <strong>Elimina impedimentos y bloqueos</strong>.</li>
+              <li class="flex items-start gap-1.5"><span class="text-emerald-400">▸</span> Modera ceremonias y protege el foco del equipo.</li>
+            </ul>
+          </div>
+          <div class="mt-3 p-2 rounded bg-emerald-950/40 border border-emerald-500/20 text-[10px] text-emerald-200">
+            <strong>En Plane:</strong> Gestiona Cycles, Burndown y páginas de retrospectiva.
+          </div>
+        </div>
+
+        <!-- Devs / Equipo -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between border-t-4 border-t-sky-400">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-mono font-bold">Equipo Ejecutor / Colaboradores</span>
+              <span class="text-xl">⚡</span>
+            </div>
+            <h3 class="text-base font-bold text-white">Creadores del Entregable</h3>
+            <p class="text-[11px] text-sky-200/80 font-mono mb-2">¿CÓMO se construye la solución?</p>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li class="flex items-start gap-1.5"><span class="text-sky-400">▸</span> Especialistas, analistas, docentes y desarrolladores.</li>
+              <li class="flex items-start gap-1.5"><span class="text-sky-400">▸</span> Estiman el esfuerzo en <strong>Story Points</strong>.</li>
+              <li class="flex items-start gap-1.5"><span class="text-sky-400">▸</span> Actualizan sus tareas diariamente en Plane.</li>
+            </ul>
+          </div>
+          <div class="mt-3 p-2 rounded bg-sky-950/40 border border-sky-500/20 text-[10px] text-sky-200">
+            <strong>En Plane:</strong> Mueven tarjetas, crean subtareas y reportan avances.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: LOS 5 EVENTOS CON DIAGRAMA ISOMÉTRICO 3D -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Los 5 Eventos de Scrum" data-notes="Los eventos de Scrum están diseñados para crear regularidad y minimizar reuniones innecesarias. Cada evento tiene un propósito claro y un tiempo máximo asignado (Timebox).">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-1">04. El Ritmo de Trabajo</div>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Los 5 Eventos (Ceremonias) de Scrum</h2>
+
+      <!-- Imagen 3D Scrum Framework Cycle -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center mb-4">
+        <div class="lg:col-span-5 relative rounded-xl overflow-hidden border border-slate-700/80 shadow-xl tilt-card h-44 md:h-52">
+          <img src="../assets/scrum_cycle.jpg" alt="Scrum Framework 3D Cycle" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex items-end p-3">
+            <span class="text-[11px] font-mono text-emerald-300">Ciclo Ágil: Backlog ➜ Planning ➜ Sprint ➜ Demo</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 gap-2 text-xs">
+          <div class="glass-panel p-3 rounded-xl border border-slate-700/60">
+            <div class="text-amber-400 font-bold flex items-center justify-between">
+              <span>Sprint Planning</span>
+              <span class="text-[10px] font-mono text-slate-400">2-4 hrs</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Fijar el <strong>Sprint Goal</strong> y cargar tareas del backlog al ciclo.</p>
+          </div>
+
+          <div class="glass-panel p-3 rounded-xl border border-slate-700/60">
+            <div class="text-emerald-400 font-bold flex items-center justify-between">
+              <span>Daily Scrum</span>
+              <span class="text-[10px] font-mono text-slate-400">15 min</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Sincronización diaria rápida de avances y bloqueos en el tablero.</p>
+          </div>
+
+          <div class="glass-panel p-3 rounded-xl border border-slate-700/60">
+            <div class="text-sky-400 font-bold flex items-center justify-between">
+              <span>Sprint Review</span>
+              <span class="text-[10px] font-mono text-slate-400">1-2 hrs</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Demostración práctica del entregable terminado a directivos CUN.</p>
+          </div>
+
+          <div class="glass-panel p-3 rounded-xl border border-slate-700/60">
+            <div class="text-purple-400 font-bold flex items-center justify-between">
+              <span>Retrospectiva</span>
+              <span class="text-[10px] font-mono text-slate-400">1-1.5 hrs</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">Inspección interna del equipo y acuerdos de mejora continua.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Refinement note -->
+      <div class="glass-card p-3 rounded-xl flex items-center justify-between border-l-4 border-l-cun-accent text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="text-lg">🔄</span>
+          <div>
+            <strong class="text-white">Refinamiento de Backlog (Continuo):</strong>
+            <span class="text-slate-300">Espacio durante el ciclo para aclarar dudas, dividir historias complejas y estimar previo al próximo Planning.</span>
+          </div>
+        </div>
+        <span class="text-[10px] font-mono text-cun-accent bg-sky-950/50 px-2 py-0.5 rounded border border-sky-500/20 whitespace-nowrap">5-10% del tiempo</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ARTEFACTOS Y COMPROMISOS -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Artefactos y Compromisos" data-notes="Cada artefacto de Scrum incluye un compromiso explícito que garantiza transparencia y enfoque. El Product Backlog se compromete con el Product Goal; el Sprint Backlog con el Sprint Goal; y el Incremento con la Definition of Done.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">05. Entregables Transparentes</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Artefactos de Scrum & sus Compromisos</h2>
+      <p class="text-slate-300 mb-6">Cada artefacto representa trabajo o valor y tiene una meta explícita de medición.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <!-- Artefacto 1 -->
+        <div class="glass-card tilt-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold mb-1">Artefacto 1</div>
+            <h3 class="text-xl font-bold text-white mb-2">Product Backlog</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              La lista ordenada y viva de todo lo que podría ser necesario en el área o proyecto. Evoluciona con las metas de la CUN.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30">
+            <div class="text-[10px] font-mono uppercase text-amber-400 font-bold">Compromiso</div>
+            <div class="text-sm font-bold text-white">Product Goal (Objetivo de Producto)</div>
+            <div class="text-[11px] text-slate-400 mt-1">El estado futuro deseado hacia el que camina todo el equipo.</div>
+          </div>
+        </div>
+
+        <!-- Artefacto 2 -->
+        <div class="glass-card tilt-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-1">Artefacto 2</div>
+            <h3 class="text-xl font-bold text-white mb-2">Sprint Backlog</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              El conjunto de elementos seleccionados del Product Backlog, más el plan práctico de entrega para el Sprint actual.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
+            <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold">Compromiso</div>
+            <div class="text-sm font-bold text-white">Sprint Goal (Objetivo del Sprint)</div>
+            <div class="text-[11px] text-slate-400 mt-1">El único objetivo compartido por el que el equipo trabaja durante el ciclo.</div>
+          </div>
+        </div>
+
+        <!-- Artefacto 3 -->
+        <div class="glass-card tilt-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold mb-1">Artefacto 3</div>
+            <h3 class="text-xl font-bold text-white mb-2">El Incremento</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              La suma de todos los elementos completados durante el Sprint, utilizables de inmediato y aportando valor tangible a la universidad.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30">
+            <div class="text-[10px] font-mono uppercase text-sky-400 font-bold">Compromiso</div>
+            <div class="text-sm font-bold text-white">Definition of Done (DoD)</div>
+            <div class="text-[11px] text-slate-400 mt-1">Lista formal de criterios de calidad que garantiza que algo está 100% listo.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DoR vs DoD Comparison -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3 tilt-card">
+          <span class="text-emerald-400 text-lg font-bold">🟢</span>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">DoR (Definition of Ready - Listo para Iniciar)</h4>
+            <p class="text-xs text-slate-400 mt-0.5">La historia tiene descripción, criterios de aceptación, estimación y no tiene bloqueos pendientes antes de entrar al sprint.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3 tilt-card">
+          <span class="text-sky-400 text-lg font-bold">🏁</span>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">DoD (Definition of Done - Terminado de Verdad)</h4>
+            <p class="text-xs text-slate-400 mt-0.5">El entregable ha sido probado, revisado por pares y validado por el PO. No requiere trabajo adicional para considerarse finalizado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: HISTORIAS DE USUARIO CON SELECTOR MULTI-ÁREA -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Historias de Usuario y Estimación" data-notes="Prueba los ejemplos de diferentes áreas en el generador interactivo: docente, administrativo, o líder de capital social. Cada uno genera su markdown listo para Plane.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-1">06. Granularidad del Trabajo</div>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Historias de Usuario & Estimación Ágil</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-3">
+        <!-- Formato Teórico -->
+        <div class="glass-card p-4 rounded-xl flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white mb-2">Estructura Estándar para Cualquier Área CUN</h3>
+            <div class="space-y-1.5 text-xs mb-3">
+              <div class="p-2 rounded bg-slate-900 border border-slate-800">
+                <span class="text-emerald-400 font-bold font-mono">COMO:</span> [Rol institucional: Docente, Coordinador, Líder, Estudiante]
+              </div>
+              <div class="p-2 rounded bg-slate-900 border border-slate-800">
+                <span class="text-sky-400 font-bold font-mono">QUIERO:</span> [Acción o entregable esperado]
+              </div>
+              <div class="p-2 rounded bg-slate-900 border border-slate-800">
+                <span class="text-amber-400 font-bold font-mono">PARA:</span> [Valor o beneficio concreto para la CUN]
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400">
+              💡 <strong>Criterios de Aceptación:</strong> Lista de verificación que delimita qué define la tarea como 'Aprobada'.
+            </div>
+          </div>
+        </div>
+
+        <!-- Fibonacci Grid -->
+        <div class="glass-card p-4 rounded-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-white">Story Points (Fibonacci)</h3>
+              <span class="text-[10px] font-mono text-indigo-300 bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-500/30">Esfuerzo Relativo</span>
+            </div>
+            <div class="grid grid-cols-6 gap-1.5 text-center mb-2">
+              <div class="p-1.5 rounded bg-slate-900 border border-emerald-500/40">
+                <div class="font-bold text-emerald-400 font-mono text-sm">1</div>
+                <div class="text-[8px] text-slate-400">Trivial</div>
+              </div>
+              <div class="p-1.5 rounded bg-slate-900 border border-emerald-500/40">
+                <div class="font-bold text-emerald-400 font-mono text-sm">2</div>
+                <div class="text-[8px] text-slate-400">Fácil</div>
+              </div>
+              <div class="p-1.5 rounded bg-slate-900 border border-sky-500/40">
+                <div class="font-bold text-sky-400 font-mono text-sm">3</div>
+                <div class="text-[8px] text-slate-400">Simple</div>
+              </div>
+              <div class="p-1.5 rounded bg-slate-900 border border-sky-500/40">
+                <div class="font-bold text-sky-400 font-mono text-sm">5</div>
+                <div class="text-[8px] text-slate-400">Medio</div>
+              </div>
+              <div class="p-1.5 rounded bg-slate-900 border border-amber-500/40">
+                <div class="font-bold text-amber-400 font-mono text-sm">8</div>
+                <div class="text-[8px] text-slate-400">Complejo</div>
+              </div>
+              <div class="p-1.5 rounded bg-slate-900 border border-rose-500/40">
+                <div class="font-bold text-rose-400 font-mono text-sm">13+</div>
+                <div class="text-[8px] text-slate-400">Dividir ✂️</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-rose-300 bg-rose-950/30 p-2 rounded border border-rose-500/30">
+              ⚠️ Si una tarea supera 8 puntos, debe dividirse en 2 o más antes de entrar al Sprint.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GENERADOR INTERACTIVO CON SELECTOR DE PERFIL -->
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/30 glass-card tilt-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-white">Generador en Vivo de Tarjeta Plane para Colaboradores</h4>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-400 text-[11px]">Cargar Plantilla:</span>
+            <button onclick="loadStoryPreset('social')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 font-mono text-[10px] border border-slate-700">Capital Social</button>
+            <button onclick="loadStoryPreset('admin')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 font-mono text-[10px] border border-slate-700">Administrativo</button>
+            <button onclick="loadStoryPreset('academic')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-400 font-mono text-[10px] border border-slate-700">Académico</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-3">
+          <div>
+            <label class="text-[10px] text-slate-400 font-mono block mb-1">1. Rol (COMO):</label>
+            <input id="gen-role" type="text" value="Líder de Capital Social" class="w-full text-xs p-2 rounded bg-slate-950 border border-slate-800 text-slate-100 focus:border-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 font-mono block mb-1">2. Funcionalidad (QUIERO):</label>
+            <input id="gen-action" type="text" value="Descargar el consolidado de beneficiarios en Excel" class="w-full text-xs p-2 rounded bg-slate-950 border border-slate-800 text-slate-100 focus:border-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 font-mono block mb-1">3. Beneficio CUN (PARA):</label>
+            <input id="gen-benefit" type="text" value="Auditar la entrega de apoyos del ciclo vigente" class="w-full text-xs p-2 rounded bg-slate-950 border border-slate-800 text-slate-100 focus:border-emerald-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-slate-400">Puntos:</span>
+            <select id="gen-points" class="text-xs bg-slate-950 border border-slate-800 text-emerald-400 font-mono rounded px-2 py-1">
+              <option value="1">1 Pt (Trivial)</option>
+              <option value="2">2 Pts (Fácil)</option>
+              <option value="3" selected>3 Pts (Simple)</option>
+              <option value="5">5 Pts (Medio)</option>
+              <option value="8">8 Pts (Complejo)</option>
+            </select>
+          </div>
+
+          <button onclick="copyGeneratedStory()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs uppercase tracking-wide transition flex items-center gap-1.5 shadow-md shadow-emerald-950 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+            <span id="copy-btn-text">Copiar para Plane (Markdown)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: INTRODUCCIÓN A PLANE CON MOCKUP 3D -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Introducción a Plane" data-notes="Plane es la herramienta institucional de proyectos en proyectos.cunapp.pro. Cada área tiene su espacio, y hoy usamos Capital Social como ejemplo interactivo para ver la configuración real.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-1">07. La Herramienta Institucional</div>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Conociendo Plane en la CUN</h2>
+      <p class="text-slate-300 mb-4 text-xs md:text-sm">Plataforma oficial para la gestión de proyectos de todas las áreas en <code class="text-emerald-400 font-mono">proyectos.cunapp.pro</code> (Ejemplo en vivo: <span class="text-sky-300 font-mono">capital-social</span>).</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Dashboard 3D Image -->
+        <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl tilt-card h-64 md:h-80">
+          <img src="../assets/plane_dashboard.jpg" alt="Plane 3D Dashboard Mockup" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex items-end p-4">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-mono text-emerald-300">● Workspace Ejemplo: Capital Social</span>
+              <a href="https://proyectos.cunapp.pro/?next_path=/capital-social/" target="_blank" class="text-[11px] font-mono text-sky-400 underline" rel="noopener noreferrer">Abrir Plataforma ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estructura de Plane -->
+        <div class="lg:col-span-6 space-y-2.5 text-xs">
+          <div class="glass-card p-3 rounded-xl flex items-start gap-3 tilt-card">
+            <span class="text-lg">🏢</span>
+            <div>
+              <strong class="text-white">1. Workspaces (Espacios por Dirección / Área):</strong>
+              <p class="text-slate-400">Entornos separados según el área de la CUN (ej. Capital Social, Académico, TI, Administrativo).</p>
+            </div>
+          </div>
+          <div class="glass-card p-3 rounded-xl flex items-start gap-3 tilt-card">
+            <span class="text-lg">📁</span>
+            <div>
+              <strong class="text-white">2. Proyectos (Projects):</strong>
+              <p class="text-slate-400">Contenedores específicos de cada iniciativa o frente de trabajo institucional.</p>
+            </div>
+          </div>
+          <div class="glass-card p-3 rounded-xl flex items-start gap-3 tilt-card">
+            <span class="text-lg">📦</span>
+            <div>
+              <strong class="text-white">3. Módulos & Ciclos (Modules & Cycles):</strong>
+              <p class="text-slate-400">Modules agrupan Épicas; Cycles organizan Sprints de 1-2 semanas con Burndown en vivo.</p>
+            </div>
+          </div>
+          <div class="glass-card p-3 rounded-xl flex items-start gap-3 tilt-card">
+            <span class="text-lg">📝</span>
+            <div>
+              <strong class="text-white">4. Issues & Sub-issues:</strong>
+              <p class="text-slate-400">Historias, tareas operativas y solicitudes con responsable, puntos y fecha de entrega.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: MAPEO DIRECTO SCRUM vs PLANE -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Mapeo Scrum ⇄ Plane" data-notes="Para que nadie se confunda, aquí está el diccionario exacto: cuando en Scrum decimos Sprint, en Plane es Cycle. Cuando decimos Épica, en Plane es Module. Cuando decimos Tarea o Historia, en Plane es Issue.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">08. Diccionario de Equivalencias</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Mapeo Conceptual: Scrum ⇄ Plane</h2>
+      <p class="text-slate-300 mb-6">Cómo traducir cada concepto de Scrum dentro de la interfaz de Plane en la CUN.</p>
+
+      <div class="glass-panel rounded-2xl overflow-hidden border border-slate-700/80">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/90 text-slate-300 font-mono uppercase text-[11px] border-b border-slate-800">
+              <tr>
+                <th class="p-3.5 pl-6 font-semibold">Concepto Scrum</th>
+                <th class="p-3.5 font-semibold text-plane-brand">Equivalente en Plane</th>
+                <th class="p-3.5 font-semibold text-emerald-400">¿Dónde se encuentra?</th>
+                <th class="p-3.5 pr-6 font-semibold">Propósito Práctico</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-300">
+              <tr class="hover:bg-slate-900/40 transition">
+                <td class="p-3.5 pl-6 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span> Product Backlog
+                </td>
+                <td class="p-3.5 font-mono text-sky-300 font-semibold">Issues (Estado Backlog)</td>
+                <td class="p-3.5 text-slate-400">Menú lateral ➜ Issues ➜ Backlog</td>
+                <td class="p-3.5 pr-6">Lista completa de requerimientos priorizados por el PO.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40 transition">
+                <td class="p-3.5 pl-6 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> El Sprint
+                </td>
+                <td class="p-3.5 font-mono text-emerald-300 font-semibold">Cycles (Ciclos)</td>
+                <td class="p-3.5 text-slate-400">Menú lateral ➜ Cycles</td>
+                <td class="p-3.5 pr-6">Iteración temporal (ej. 2 semanas) con fecha de inicio y fin.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40 transition">
+                <td class="p-3.5 pl-6 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Épica / Gran Funcionalidad
+                </td>
+                <td class="p-3.5 font-mono text-indigo-300 font-semibold">Modules (Módulos)</td>
+                <td class="p-3.5 text-slate-400">Menú lateral ➜ Modules</td>
+                <td class="p-3.5 pr-6">Agrupador temático de varios issues con avance porcentual global.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40 transition">
+                <td class="p-3.5 pl-6 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-400"></span> Historia de Usuario / Tarea
+                </td>
+                <td class="p-3.5 font-mono text-sky-300 font-semibold">Issue & Sub-issues</td>
+                <td class="p-3.5 text-slate-400">Botón azul "+ New Issue" (Atajo: C)</td>
+                <td class="p-3.5 pr-6">Elemento de trabajo atómico asignado a un colaborador con puntos.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40 transition">
+                <td class="p-3.5 pl-6 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span> Tablero Scrum / Daily
+                </td>
+                <td class="p-3.5 font-mono text-purple-300 font-semibold">Kanban Board View</td>
+                <td class="p-3.5 text-slate-400">Icono de columnas en la vista de ciclo</td>
+                <td class="p-3.5 pr-6">Flujo visual de estados para la sincronización diaria de 15 min.</td>
+              </tr>
+              <tr class="hover:bg-slate-900/40 transition">
+                <td class="p-3.5 pl-6 font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span> DoD / Minutas de Retros
+                </td>
+                <td class="p-3.5 font-mono text-rose-300 font-semibold">Pages (Documentación)</td>
+                <td class="p-3.5 text-slate-400">Menú lateral ➜ Pages</td>
+                <td class="p-3.5 pr-6">Artículos y notas con acuerdos de trabajo y actas de retrospectiva.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ANATOMÍA DE UN ISSUE EN PLANE -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Anatomía de un Issue" data-notes="Un issue no puede ser solo un título vago como 'Revisar cosas'. Debe contener título conciso, descripción con criterios de aceptación, prioridad, estimación en puntos, asignado y ciclo correspondiente.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">09. Creación de Tareas</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Anatomía de un Issue Perfecto en Plane</h2>
+      <p class="text-slate-300 mb-6">Campos obligatorios y buenas prácticas para que cualquier compañero entienda qué se espera.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Mockup Visual -->
+        <div class="lg:col-span-7 glass-panel p-5 rounded-2xl border border-slate-700 space-y-4 tilt-card">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-xs border border-emerald-500/30">CUN-204</span>
+              <span class="text-xs text-slate-400">Ejemplo: Proyecto Institucional</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-mono text-amber-300 font-semibold">In Progress</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wide">Título del Issue</div>
+            <h3 class="text-lg font-bold text-white mt-0.5">Automatizar generación y envío de constancias a estudiantes</h3>
+          </div>
+
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
+            <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wide">Descripción en Markdown</div>
+            <p class="text-xs text-slate-300">
+              Permitir a los colaboradores de atención y programas emitir constancias con firma digital y validación QR.
+            </p>
+            <div class="text-xs font-bold text-emerald-400 pt-1">Criterios de Aceptación:</div>
+            <ul class="text-[11px] text-slate-300 space-y-1 font-mono">
+              <li>[x] Genera documento PDF con membrete institucional CUN.</li>
+              <li>[ ] Valida que el estudiante tenga matrícula activa en el periodo.</li>
+              <li>[ ] Notificación automática al correo institucional del solicitante.</li>
+            </ul>
+          </div>
+
+          <!-- Metadata row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-mono">Prioridad</div>
+              <div class="text-rose-400 font-bold mt-0.5 flex items-center gap-1">🔴 Urgent</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-mono">Estimación</div>
+              <div class="text-sky-300 font-bold mt-0.5 font-mono">5 Puntos</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-mono">Ciclo / Sprint</div>
+              <div class="text-emerald-300 font-bold mt-0.5">Cycle #12</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-mono">Asignado</div>
+              <div class="text-white font-medium mt-0.5 truncate">Colaborador CUN</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanation Column -->
+        <div class="lg:col-span-5 space-y-3 flex flex-col justify-between">
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500 tilt-card">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">1. Título Claro (Acción + Objeto)</h4>
+            <p class="text-xs text-slate-300">Evitar "Error en el sistema" o "Revisar". Usar títulos descriptivos que cualquier colaborador entienda de inmediato.</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-sky-500 tilt-card">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">2. Criterios de Aceptación Obligatorios</h4>
+            <p class="text-xs text-slate-300">Utilizar el formato de lista de verificación <code class="text-emerald-400">[ ]</code> para que el ejecutor y el PO sepan con exactitud qué define "Terminado".</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-amber-500 tilt-card">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">3. Asignación Individual y Estimación</h4>
+            <p class="text-xs text-slate-300">Toda tarea en curso debe tener un responsable visible y su estimación en puntos acordada en el Planning.</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-purple-500 tilt-card">
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">4. Atajo Rápido de Creación</h4>
+            <p class="text-xs text-slate-300">Presiona la tecla <kbd class="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-white text-[11px] border border-slate-700">C</kbd> en cualquier parte de Plane para abrir el modal de nuevo issue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: GESTIÓN DE CICLOS (CYCLES) EN PLANE -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Ciclos (Cycles) en Plane" data-notes="Los Cycles en Plane son el corazón del ritmo Scrum. Tienen fecha de inicio, fecha de fin y no deben sobrecargarse de trabajo a mitad de camino. Si algo no se termina, se evalúa en la retrospectiva.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">10. El Sprint en la Práctica</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Gestión de Ciclos (Cycles = Sprints)</h2>
+      <p class="text-slate-300 mb-6">El ciclo de vida de una iteración dentro de <code class="text-emerald-400 font-mono">proyectos.cunapp.pro</code>.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <!-- Paso 1 -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs mb-3 font-mono">01</div>
+            <h3 class="text-base font-bold text-white mb-2">Crear el Ciclo</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              El Scrum Master o líder define el nombre (ej. <em>Sprint 13 - Equipo CUN</em>), fecha de inicio y fecha de cierre (habitualmente 14 días calendario).
+            </p>
+          </div>
+          <span class="mt-3 text-[10px] font-mono text-indigo-300 bg-indigo-950/60 p-1.5 rounded">Estado: Upcoming</span>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs mb-3 font-mono">02</div>
+            <h3 class="text-base font-bold text-white mb-2">Cargar el Alcance</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Durante el Sprint Planning, el equipo traslada los issues priorizados desde el Backlog hacia el ciclo activo según la capacidad de puntos.
+            </p>
+          </div>
+          <span class="mt-3 text-[10px] font-mono text-amber-300 bg-amber-950/60 p-1.5 rounded">Sprint Goal fijado</span>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs mb-3 font-mono">03</div>
+            <h3 class="text-base font-bold text-white mb-2">Ejecución & Burndown</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              El ciclo pasa a estado activo. Los colaboradores actualizan sus tarjetas en cada Daily y Plane grafica la quema de puntos automáticamente.
+            </p>
+          </div>
+          <span class="mt-3 text-[10px] font-mono text-emerald-300 bg-emerald-950/60 p-1.5 rounded">Estado: Current</span>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-xs mb-3 font-mono">04</div>
+            <h3 class="text-base font-bold text-white mb-2">Cierre & Traspaso</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Al finalizar el plazo, se cierra el ciclo. Los entregables completados pasan al incremento; lo inconcluso se replanifica.
+            </p>
+          </div>
+          <span class="mt-3 text-[10px] font-mono text-sky-300 bg-sky-950/60 p-1.5 rounded">Estado: Completed</span>
+        </div>
+      </div>
+
+      <!-- FAQ box -->
+      <div class="glass-panel p-4 rounded-xl border border-slate-700/80 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">💡</span>
+          <div>
+            <h4 class="text-xs font-bold text-white uppercase tracking-wider">¿Qué pasa si una tarea no se termina al cerrar el ciclo?</h4>
+            <p class="text-xs text-slate-300">Plane pregunta si deseas mover los issues incompletos al siguiente ciclo o devolverlos al Backlog. En la retrospectiva se analiza la causa.</p>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1.5 rounded border border-slate-800">Transparencia Total</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: MÓDULOS (MODULES) = GRANDES METAS INSTITUCIONALES -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Módulos (Épicas) en Plane" data-notes="Los Modules en Plane representan las Épicas: iniciativas grandes que abarcan varios sprints. Permiten que los directivos y líderes de la CUN vean el porcentaje de avance de una meta institucional completa.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">11. Gestión Estratégica</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Módulos (Modules) = Grandes Metas Institucionales</h2>
+      <p class="text-slate-300 mb-6">Agrupación funcional de entregables mayores para dar visibilidad a directivos y líderes de la CUN.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card tilt-card p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="p-2 rounded-lg bg-indigo-500/20 text-indigo-400 font-bold">📦</span>
+              <h3 class="text-lg font-bold text-white">¿Por qué usar Módulos en la CUN?</h3>
+            </div>
+            <ul class="space-y-3 text-xs text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold">✓</span>
+                <div>
+                  <strong class="text-white">Visibilidad para Directivos y Vicerrectorías:</strong> Permite ver el % de avance de una iniciativa global sin perderse en el detalle técnico de cada tarea.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold">✓</span>
+                <div>
+                  <strong class="text-white">Líder Responsable (Module Lead):</strong> Cada módulo tiene un líder asignado que responde por la coordinación transversal de los requerimientos.
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-indigo-400 font-bold">✓</span>
+                <div>
+                  <strong class="text-white">Plazo Estratégico:</strong> Tienen fecha de inicio y fecha meta que pueden abarcar 2, 3 o más Sprints consecutivos.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs text-indigo-200">
+            <strong>Diferencia clave:</strong> Los <em>Cycles</em> miden tiempo y ritmo (Sprint); los <em>Modules</em> miden metas y funcionalidades (Épica).
+          </div>
+        </div>
+
+        <!-- Ejemplos prácticos CUN de múltiples áreas -->
+        <div class="space-y-3">
+          <!-- Ejemplo 1: Capital Social -->
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 tilt-card">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-white">Módulo: Convocatoria de Apoyos (Ejemplo Capital Social)</span>
+              <span class="text-xs font-mono text-emerald-400 font-bold">85% Completado</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: 85%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Líder: Coordinador de Capital Social</span>
+              <span>17 de 20 issues finalizados</span>
+            </div>
+          </div>
+
+          <!-- Ejemplo 2: Académico -->
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 tilt-card">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-white">Módulo: Renovación Registro Calificado (Académico)</span>
+              <span class="text-xs font-mono text-sky-400 font-bold">50% Completado</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
+              <div class="h-full bg-sky-500 rounded-full" style="width: 50%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Líder: Dirección de Programa</span>
+              <span>6 de 12 entregables aprobados</span>
+            </div>
+          </div>
+
+          <!-- Ejemplo 3: Administrativo -->
+          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 tilt-card">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-white">Módulo: Portal de Autoservicio para Colaboradores (TI / Talento)</span>
+              <span class="text-xs font-mono text-amber-400 font-bold">30% Completado</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-2">
+              <div class="h-full bg-amber-500 rounded-full" style="width: 30%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Líder: Coordinador de Talento Humano</span>
+              <span>3 de 10 issues finalizados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: VISTAS Y FILTROS EN PLANE -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Vistas y Filtros en Plane" data-notes="Plane ofrece varias vistas: Kanban para el Daily, Lista para el Planning o Refinamiento, y Calendario para fechas límite. Dominar los filtros permite a cada miembro aislar sus tareas con un solo clic.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">12. Productividad Personal</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Vistas y Filtros Potentes en Plane</h2>
+      <p class="text-slate-300 mb-6">Adapta la interfaz según tu rol en la CUN: Daily, Planificación o Gestión personal diaria.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-3">📊</div>
+            <h3 class="text-base font-bold text-white mb-2">Vista Tablero (Kanban)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              Organizada por columnas de estados (Backlog, Todo, In Progress, In Review, Done).
+            </p>
+            <div class="p-2.5 rounded bg-slate-900 text-[11px] text-emerald-300 font-mono">
+              Ideal para: El Daily Standup de 15 minutos y mover tarjetas con drag & drop.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-3">📋</div>
+            <h3 class="text-base font-bold text-white mb-2">Vista Lista (List View)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              Visualización compacta tipo tabla con alta densidad de información.
+            </p>
+            <div class="p-2.5 rounded bg-slate-900 text-[11px] text-sky-300 font-mono">
+              Ideal para: Sprint Planning, refinamiento y edición rápida de múltiples campos.
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-3">📅</div>
+            <h3 class="text-base font-bold text-white mb-2">Vista Calendario & Gantt</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              Muestra las tareas según sus fechas límite (Due Dates) y duración.
+            </p>
+            <div class="p-2.5 rounded bg-slate-900 text-[11px] text-amber-300 font-mono">
+              Ideal para: Verificar entregables institucionales con fecha inamovible.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros mágicos -->
+      <div class="glass-panel p-5 rounded-2xl border border-slate-700/80">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3">Filtros Imprescindibles para Todo Colaborador CUN</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 tilt-card">
+            <div class="font-bold text-white flex items-center gap-1.5 mb-1">
+              <span>👤</span> Filtro: "Assignee = Yo"
+            </div>
+            <p class="text-slate-400 text-[11px]">Limpia todo el ruido de la pantalla y muestra exclusivamente las tareas donde tú eres responsable.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 tilt-card">
+            <div class="font-bold text-white flex items-center gap-1.5 mb-1">
+              <span>⚡</span> Filtro: "Cycle = Current Cycle"
+            </div>
+            <p class="text-slate-400 text-[11px]">Oculta el backlog general y se enfoca únicamente en el compromiso del sprint en curso.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 tilt-card">
+            <div class="font-bold text-white flex items-center gap-1.5 mb-1">
+              <span>🔖</span> Filtro: "Priority = Urgent / High"
+            </div>
+            <p class="text-slate-400 text-[11px]">Permite al Scrum Master y al equipo identificar de inmediato los cuellos de botella que ponen en riesgo la entrega.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: SIMULADOR INTERACTIVO DE TABLERO PLANE -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-2" data-title="Simulador Interactivo de Tablero" data-notes="Esta diapositiva es interactiva. Invita al equipo a mover tareas de columna para demostrar cómo funciona el tablero de Plane durante un ciclo y cómo se actualiza automáticamente el porcentaje de avance del Sprint.">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold">13. Dinámica Práctica</div>
+          <h2 class="text-2xl md:text-3xl font-bold text-white">Simulador Interactivo de Tablero Plane</h2>
+        </div>
+        <!-- Live Progress Counter -->
+        <div class="glass-panel px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-[10px] uppercase font-mono text-slate-400">Progreso Sprint Institucional</div>
+            <div id="sim-progress-text" class="text-sm font-bold text-emerald-400 font-mono">0 / 4 Completados (0%)</div>
+          </div>
+          <div class="w-16 h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="sim-progress-fill" class="h-full bg-emerald-500 transition-all duration-300 w-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-300 mb-3">Haz clic en los botones de acción de cada tarjeta para moverla entre los estados del flujo de trabajo:</p>
+
+      <!-- Interactive Kanban columns -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs mb-3">
+        <!-- Columna 1: Por Hacer (Todo) -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col h-[280px]">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+            <div class="flex items-center gap-1.5 font-bold text-slate-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              <span>Por Hacer (Todo)</span>
+            </div>
+            <span id="col-todo-count" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400">2</span>
+          </div>
+          <div id="col-todo" class="space-y-2 overflow-y-auto flex-1 pr-1">
+            <!-- Card 1 -->
+            <div id="card-1" class="p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shadow-sm tilt-card">
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                <span>CUN-101</span>
+                <span class="text-amber-400 font-bold">3 Pts</span>
+              </div>
+              <div class="font-medium text-xs text-white mb-2 leading-snug">Publicar guía de inducción para nuevos colaboradores</div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-700/60">
+                <span class="text-[10px] text-slate-400">Talento Humano</span>
+                <button onclick="moveSimCard('card-1', 'progress')" class="px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-mono text-[10px] transition cursor-pointer">
+                  Mover a En Curso →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div id="card-2" class="p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shadow-sm tilt-card">
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                <span>CUN-102</span>
+                <span class="text-rose-400 font-bold">5 Pts</span>
+              </div>
+              <div class="font-medium text-xs text-white mb-2 leading-snug">Actualizar base de datos de beneficiarios (Capital Social)</div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-700/60">
+                <span class="text-[10px] text-slate-400">Operaciones</span>
+                <button onclick="moveSimCard('card-2', 'progress')" class="px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-mono text-[10px] transition cursor-pointer">
+                  Mover a En Curso →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 2: En Curso (In Progress) -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col h-[280px]">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+            <div class="flex items-center gap-1.5 font-bold text-sky-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              <span>En Curso (In Progress)</span>
+            </div>
+            <span id="col-progress-count" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400">1</span>
+          </div>
+          <div id="col-progress" class="space-y-2 overflow-y-auto flex-1 pr-1">
+            <!-- Card 3 -->
+            <div id="card-3" class="p-2.5 rounded-lg bg-slate-800/90 border border-sky-500/30 text-slate-200 shadow-sm tilt-card">
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                <span>CUN-103</span>
+                <span class="text-sky-400 font-bold">2 Pts</span>
+              </div>
+              <div class="font-medium text-xs text-white mb-2 leading-snug">Consolidar evidencias para renovación curricular</div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-700/60">
+                <button onclick="moveSimCard('card-3', 'todo')" class="text-[10px] text-slate-400 hover:text-white">← Todo</button>
+                <button onclick="moveSimCard('card-3', 'review')" class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-mono text-[10px] transition cursor-pointer">
+                  A Revisión →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 3: En Revisión (In Review) -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col h-[280px]">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+            <div class="flex items-center gap-1.5 font-bold text-amber-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>En Revisión (In Review)</span>
+            </div>
+            <span id="col-review-count" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400">1</span>
+          </div>
+          <div id="col-review" class="space-y-2 overflow-y-auto flex-1 pr-1">
+            <!-- Card 4 -->
+            <div id="card-4" class="p-2.5 rounded-lg bg-slate-800/90 border border-amber-500/30 text-slate-200 shadow-sm tilt-card">
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
+                <span>CUN-100</span>
+                <span class="text-amber-400 font-bold">3 Pts</span>
+              </div>
+              <div class="font-medium text-xs text-white mb-2 leading-snug">Validación jurídica de convenios institucionales</div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-700/60">
+                <button onclick="moveSimCard('card-4', 'progress')" class="text-[10px] text-slate-400 hover:text-white">← Curso</button>
+                <button onclick="moveSimCard('card-4', 'done')" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold font-mono text-[10px] transition cursor-pointer">
+                  Aprobar (Done) ✓
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 4: Terminado (Done) -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col h-[280px]">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+            <div class="flex items-center gap-1.5 font-bold text-emerald-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>Terminado (Done)</span>
+            </div>
+            <span id="col-done-count" class="px-1.5 py-0.5 rounded bg-emerald-950 text-[10px] font-mono text-emerald-300 border border-emerald-500/30">0</span>
+          </div>
+          <div id="col-done" class="space-y-2 overflow-y-auto flex-1 pr-1">
+            <!-- Las tarjetas aprobadas caerán aquí -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-400 px-2">
+        <span>💡 En el Daily Standup, revisamos de derecha a izquierda: primero destrabamos lo que está en <em>In Review</em> para llevarlo a <em>Done</em>.</span>
+        <button onclick="resetSimCards()" class="text-xs text-cun-accent hover:underline cursor-pointer">↺ Reiniciar Simulador</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: PROTOCOLO DEL DAILY SCRUM (15 MINUTOS) -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Protocolo del Daily Standup" data-notes="El Daily dura exactamente 15 minutos. No es una rendición de cuentas para el jefe; es una sincronización entre pares para ver cómo estamos avanzando hacia el objetivo del sprint y qué impedimentos tenemos.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">14. Sincronización Diaria</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Protocolo del Daily Standup con Plane</h2>
+      <p class="text-slate-300 mb-6">Máximo 15 minutos. Foco en destrabar el camino hacia el Sprint Goal en cualquier área de la CUN.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Timer Card -->
+        <div class="lg:col-span-4 glass-panel p-6 rounded-2xl border border-slate-700 flex flex-col justify-between text-center tilt-card">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Timebox Oficial</div>
+            <h3 class="text-lg font-bold text-white mb-4">Temporizador de Daily</h3>
+            
+            <div id="daily-timer-display" class="text-5xl font-black font-mono text-amber-400 my-4 tracking-wider">
+              15:00
+            </div>
+            
+            <p class="text-xs text-slate-400 mb-6">
+              Cada colaborador tiene aproximadamente <strong class="text-white">1 a 2 minutos</strong> para responder las 3 preguntas clave.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-center gap-2">
+            <button id="btn-timer-start" onclick="startDailyTimer()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs uppercase tracking-wide transition cursor-pointer">
+              Iniciar
+            </button>
+            <button id="btn-timer-pause" onclick="pauseDailyTimer()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition cursor-pointer">
+              Pausar
+            </button>
+            <button onclick="resetDailyTimer()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition cursor-pointer">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Las 3 Preguntas y Dinámica -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500 tilt-card">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-emerald-400 font-bold text-sm">Pregunta 1</span>
+              <h4 class="text-sm font-bold text-white">¿Qué completé ayer que ayudó a cumplir el Sprint Goal?</h4>
+            </div>
+            <p class="text-xs text-slate-300">Mostrar la tarjeta en Plane que pasó a 'Done' o 'In Review'. Evitar minucias operativas no relevantes.</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-sky-500 tilt-card">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-sky-400 font-bold text-sm">Pregunta 2</span>
+              <h4 class="text-sm font-bold text-white">¿En qué trabajaré hoy para avanzar hacia el Sprint Goal?</h4>
+            </div>
+            <p class="text-xs text-slate-300">Mover la tarjeta correspondiente a 'In Progress' en vivo durante la reunión.</p>
+          </div>
+
+          <div class="glass-card p-4 rounded-xl border-l-4 border-l-rose-500 tilt-card">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-rose-400 font-bold text-sm">Pregunta 3</span>
+              <h4 class="text-sm font-bold text-white">¿Qué impedimento o bloqueo tengo que frena mi avance?</h4>
+            </div>
+            <p class="text-xs text-slate-300">¡Levantar la mano sin pena! El Scrum Master o líder anota de inmediato para gestionar la solución tras los 15 minutos.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-3">
+            <span class="text-xl">⚠️</span>
+            <div>
+              <strong>Regla Antidesvío:</strong> Los debates técnicos profundos o negociaciones entre 2 personas se realizan en una sesión separada (Post-Daily).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: DOCUMENTACIÓN CON PLANE PAGES -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Plane Pages y Documentación" data-notes="Plane Pages es la biblioteca viva del proyecto. En lugar de tener actas y acuerdos perdidos en carpetas personales, se centralizan aquí: la Definición de Terminado, los acuerdos de equipo y los resultados de las retrospectivas.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">15. Memoria del Equipo</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Plane Pages: Documentación & Acuerdos</h2>
+      <p class="text-slate-300 mb-6">Centraliza acuerdos, criterios de calidad y retrospectivas dentro del mismo proyecto.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-3">📜</div>
+            <h3 class="text-base font-bold text-white mb-2">Definition of Done (DoD)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Una página fija donde todo el equipo consulta los requisitos mínimos que debe cumplir cualquier entregable antes de darse por completado.
+            </p>
+          </div>
+          <div class="text-[10px] font-mono text-emerald-300 bg-emerald-950/50 p-2 rounded border border-emerald-500/20">
+            Ej: Validación institucional + revisión de pares + visto bueno del PO.
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-3">🤝</div>
+            <h3 class="text-base font-bold text-white mb-2">Acuerdos del Equipo</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Horarios acordados de sincronización, canales oficiales de alerta rápida y tiempo de respuesta para revisión de requerimientos.
+            </p>
+          </div>
+          <div class="text-[10px] font-mono text-sky-300 bg-sky-950/50 p-2 rounded border border-sky-500/20">
+            Ej: Dailys a las 8:30 AM, respuestas a bloqueos en menos de 2h.
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card p-5 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-3">🎯</div>
+            <h3 class="text-base font-bold text-white mb-2">Actas de Retrospectivas</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Registro del aprendizaje de cada ciclo: ¿Qué salió bien? ¿Qué debemos cambiar? y los compromisos de mejora para el próximo sprint.
+            </p>
+          </div>
+          <div class="text-[10px] font-mono text-amber-300 bg-amber-950/50 p-2 rounded border border-amber-500/20">
+            Ej: Plan de acción concreto con responsable para el próximo Sprint.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <span>💡 Acceso rápido: Menú lateral izquierdo en Plane ➜ <strong>Pages</strong> ➜ <strong>+ New Page</strong>.</span>
+        <span class="font-mono text-emerald-400">Editor con soporte Markdown completo</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: BUENAS PRÁCTICAS (DO'S & DON'TS) -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Buenas Prácticas (Do's & Don'ts)" data-notes="Esta diapositiva resume los hábitos que garantizan el éxito y los errores más comunes que debemos erradicar desde el primer día en Plane y Scrum.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-2">16. Cultura de Trabajo</div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Reglas de Oro: Lo que SÍ y lo que NO</h2>
+      <p class="text-slate-300 mb-6">Hábitos que construyen equipos de alto rendimiento para todos los colaboradores de la CUN.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- DO'S -->
+        <div class="glass-card tilt-card p-6 rounded-2xl border-t-4 border-t-emerald-400">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-xl">✅</span>
+            <h3 class="text-lg font-bold text-emerald-400">Lo que SÍ debemos hacer</h3>
+          </div>
+          <ul class="space-y-3 text-xs text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span><strong>Actualizar el estado en tiempo real:</strong> Si terminas una tarea un martes a las 3 PM, muévela de inmediato; no esperes al Daily del miércoles.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span><strong>Descomponer entregables grandes:</strong> Todo issue debe poder completarse en un máximo de 1 a 3 días hábiles.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span><strong>Dejar comentarios en la tarea:</strong> Si algo se detiene por falta de un insumo, anota el motivo en el issue para trazabilidad.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span><strong>Respetar el Sprint Goal:</strong> Todo el equipo rema hacia el objetivo común antes de empezar tareas secundarias personales.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- DON'TS -->
+        <div class="glass-card tilt-card p-6 rounded-2xl border-t-4 border-t-rose-400">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-xl">❌</span>
+            <h3 class="text-lg font-bold text-rose-400">Lo que NUNCA debemos hacer</h3>
+          </div>
+          <ul class="space-y-3 text-xs text-slate-300 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-rose-400 font-bold">✗</span>
+              <span><strong>Tareas fantasma:</strong> Trabajar en requerimientos verbales o por chat que no existan formalmente en Plane.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-400 font-bold">✗</span>
+              <span><strong>Sobrecargar "In Progress":</strong> No abras 5 tareas a la vez. Termina una antes de iniciar la siguiente (respetar el límite WIP).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-400 font-bold">✗</span>
+              <span><strong>Cambiar el alcance a espaldas del PO:</strong> Si surge una urgencia real, se conversa en equipo y se negocia el cambio por otra tarea equivalente.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-400 font-bold">✗</span>
+              <span><strong>Marcar 'Done' a medias:</strong> No muevas una tarea a completada si aún le faltan revisiones o validación de criterios.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: TRIVIA INTERACTIVA / DESAFÍO ÁGIL GAMIFICADO -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center py-4" data-title="Trivia Scrum & Plane CUN" data-notes="Momento de interacción con la audiencia. Pide a los asistentes que respondan en voz alta antes de hacer clic en las opciones para comprobar su comprensión.">
+      <div class="text-xs font-mono uppercase tracking-widest text-cun-accent font-semibold mb-1">17. Desafío Gamificado</div>
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Desafío Rápido: Trivia Scrum & Plane CUN</h2>
+      <p class="text-slate-300 mb-4 text-xs md:text-sm">Comprueba tus conocimientos ágiles respondiendo las 4 preguntas interactivas:</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="trivia-container">
+        <!-- Pregunta 1 -->
+        <div class="glass-card p-4 rounded-xl border border-slate-700 space-y-2 tilt-card">
+          <div class="text-xs font-bold text-white flex items-center justify-between">
+            <span>1. ¿Cuánto dura exactamente el Daily Standup y cuál es su fin?</span>
+            <span class="text-[10px] font-mono text-emerald-400">Pregunta 1/4</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <button onclick="checkTriviaAnswer(this, false, 'El Daily no es para dar informes al jefe, sino para coordinar entre pares.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">A) 30 min para rendir cuentas detalladas al jefe.</button>
+            <button onclick="checkTriviaAnswer(this, true, '¡Correcto! Máximo 15 minutos sincronizando avances y bloqueos.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">B) Máximo 15 min para sincronizar al equipo y levantar impedimentos.</button>
+          </div>
+          <div class="trivia-feedback hidden text-[11px] font-mono p-1.5 rounded"></div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="glass-card p-4 rounded-xl border border-slate-700 space-y-2 tilt-card">
+          <div class="text-xs font-bold text-white flex items-center justify-between">
+            <span>2. ¿A qué equivale un Sprint de Scrum en la plataforma Plane?</span>
+            <span class="text-[10px] font-mono text-sky-400">Pregunta 2/4</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <button onclick="checkTriviaAnswer(this, true, '¡Excelente! En Plane, cada Sprint se gestiona como un Cycle.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">A) A un Cycle (Ciclo) con fechas de inicio y cierre.</button>
+            <button onclick="checkTriviaAnswer(this, false, 'Incorrecto. Un Module agrupa épicas/iniciativas, no iteraciones temporales.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">B) A un Module (Módulo).</button>
+          </div>
+          <div class="trivia-feedback hidden text-[11px] font-mono p-1.5 rounded"></div>
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="glass-card p-4 rounded-xl border border-slate-700 space-y-2 tilt-card">
+          <div class="text-xs font-bold text-white flex items-center justify-between">
+            <span>3. Si una tarea se estima en 13 o más Story Points:</span>
+            <span class="text-[10px] font-mono text-amber-400">Pregunta 3/4</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <button onclick="checkTriviaAnswer(this, false, 'No. Meter tareas gigantes genera retrasos y estrés.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">A) Se asigna a 3 personas en el mismo sprint.</button>
+            <button onclick="checkTriviaAnswer(this, true, '¡Regla de Oro! Es una Épica y debe dividirse antes de iniciar.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">B) Es demasiado grande y debe dividirse en tareas menores.</button>
+          </div>
+          <div class="trivia-feedback hidden text-[11px] font-mono p-1.5 rounded"></div>
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="glass-card p-4 rounded-xl border border-slate-700 space-y-2 tilt-card">
+          <div class="text-xs font-bold text-white flex items-center justify-between">
+            <span>4. ¿Cuándo se debe mover una tarjeta a 'Done' en Plane?</span>
+            <span class="text-[10px] font-mono text-purple-400">Pregunta 4/4</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <button onclick="checkTriviaAnswer(this, true, '¡Exacto! Solo cuando cumple el 100% de la Definition of Done.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">A) Cuando cumple el 100% de los criterios y la DoD acordada.</button>
+            <button onclick="checkTriviaAnswer(this, false, 'Nunca a medias: el incremento debe ser potencialmente utilizable.')" class="w-full text-left p-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 transition cursor-pointer">B) Apenas se termina el borrador, aunque falten pruebas.</button>
+          </div>
+          <div class="trivia-feedback hidden text-[11px] font-mono p-1.5 rounded"></div>
+        </div>
+      </div>
+
+      <div class="mt-4 p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400 font-bold font-mono">Puntuación:</span>
+          <span id="trivia-score" class="font-mono text-white bg-slate-800 px-2.5 py-0.5 rounded border border-slate-700">0 / 4 Aciertos</span>
+        </div>
+        <span class="text-slate-400 text-[11px]">Meta Institucional CUN: 4/4 para certificación interna 🎖️</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: RESUMEN Y PLAN DE ACCIÓN INMEDIATO PARA COLABORADORES -->
+    <section class="slide w-full max-w-6xl mx-auto flex-col justify-center items-center text-center py-6" data-title="Próximos Pasos & Acceso" data-notes="Para cerrar, asegurémonos de que todos los colaboradores tengan su acceso validado a proyectos.cunapp.pro y sepan qué hacer en el próximo Sprint Planning.">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-4">
+        <span>🚀</span> Puesta en Marcha Inmediata
+      </div>
+
+      <h2 class="text-3xl md:text-5xl font-black text-white mb-3">
+        ¡Listos para Operar en <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-sky-400">Plane</span>!
+      </h2>
+
+      <p class="text-slate-300 max-w-2xl mb-8 text-sm md:text-base">
+        El marco Scrum y Plane son herramientas al servicio de <strong>todos los colaboradores de la CUN</strong> para trabajar con orden, predictibilidad y excelencia.
+      </p>
+
+      <!-- Checklist de arranque personal -->
+      <div class="glass-panel p-6 rounded-2xl max-w-3xl w-full text-left mb-8 border border-slate-700 tilt-card">
+        <div class="text-xs font-mono uppercase tracking-wider text-cun-accent font-semibold mb-4">Checklist de Arranque para Todo Colaborador CUN:</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-200">
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold text-base leading-none">1.</span>
+            <div>
+              <strong class="text-white block">Acceso y Login:</strong>
+              Ingresa con tu correo institucional a <code class="text-emerald-300 font-mono text-[10px]">proyectos.cunapp.pro</code>.
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold text-base leading-none">2.</span>
+            <div>
+              <strong class="text-white block">Ubica tu Workspace:</strong>
+              Accede al espacio de tu área o al workspace de proyectos asignados (ej. <span class="text-emerald-300 font-mono">capital-social</span>).
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold text-base leading-none">3.</span>
+            <div>
+              <strong class="text-white block">Revisa tus Asignaciones:</strong>
+              Aplica el filtro "Assignee: Yo" y comprueba que tus tareas tengan ciclo y estado actualizados.
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
+            <span class="text-emerald-400 font-bold text-base leading-none">4.</span>
+            <div>
+              <strong class="text-white block">Próximo Sprint Planning:</strong>
+              Llega a la sesión con requerimientos leídos, dudas listas y criterios claros.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://proyectos.cunapp.pro/?next_path=/capital-social/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/20 hover:scale-105 transition flex items-center gap-2">
+          <span>Abrir Plane CUN</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+
+        <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm border border-slate-700 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <span>Exportar / Imprimir PDF</span>
+        </button>
+
+        <button onclick="goToSlide(0)" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm border border-slate-700 transition cursor-pointer">
+          ↺ Volver al Inicio
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer id="nav-footer" class="h-16 border-t border-slate-800/80 bg-slate-900/90 backdrop-blur-md px-4 flex items-center justify-between z-30 shrink-0 relative">
+    <!-- Left Navigation buttons -->
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-white font-medium text-xs border border-slate-700/60 transition flex items-center gap-2 cursor-pointer shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        <span class="hidden sm:inline">Anterior</span>
+      </button>
+
+      <button onclick="nextSlide()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-slate-950 font-bold text-xs uppercase tracking-wide transition flex items-center gap-2 cursor-pointer shadow-md shadow-emerald-950">
+        <span class="hidden sm:inline">Siguiente</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+
+    <!-- Center Slide Title Preview -->
+    <div class="hidden md:flex items-center gap-2 text-xs text-slate-400 truncate max-w-md">
+      <span class="w-2 h-2 rounded-full bg-cun-accent"></span>
+      <span id="current-slide-title" class="truncate font-medium text-slate-200">Portada & Bienvenida</span>
+    </div>
+
+    <!-- Right Quick Controls -->
+    <div class="flex items-center gap-2">
+      <button onclick="toggleSlideOverview()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono border border-slate-700/60 flex items-center gap-1.5 cursor-pointer">
+        <span>Índice [Esc]</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- SPEAKER NOTES PANEL (DRAWER) -->
+  <aside id="speaker-notes-panel" class="fixed right-0 top-14 bottom-16 w-80 sm:w-96 glass-panel border-l border-slate-800 p-5 transform translate-x-full transition-transform duration-300 z-40 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs font-mono uppercase tracking-wider">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+          <span>Notas del Presentador</span>
+        </div>
+        <button onclick="toggleSpeakerNotes()" class="text-slate-400 hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="text-xs text-slate-400 mb-1 font-mono uppercase">Diapositiva Actual</div>
+      <h3 id="notes-slide-title" class="text-base font-bold text-white mb-4">Portada & Bienvenida</h3>
+
+      <div class="text-xs text-slate-400 mb-2 font-mono uppercase">Puntos de Exposición Sugeridos:</div>
+      <div id="notes-content" class="text-xs text-slate-200 leading-relaxed space-y-2 p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-sans">
+        Bienvenidos a la capacitación sobre Metodología Scrum y manejo de Plane para todos los colaboradores de la CUN.
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+      <span>Atajo: Presiona tecla <kbd class="px-1 rounded bg-slate-800 border border-slate-700 text-white font-mono">N</kbd></span>
+      <span class="text-emerald-400 font-mono">Visible solo para ti</span>
+    </div>
+  </aside>
+
+  <!-- MODAL: OVERVIEW GRID (ESC) -->
+  <div id="modal-overview" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 p-6 hidden flex-col justify-between overflow-y-auto">
+    <div class="max-w-6xl w-full mx-auto">
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold text-white">Índice General de Diapositivas</h2>
+          <p class="text-xs text-slate-400">Selecciona cualquier diapositiva para saltar directamente a ella.</p>
+        </div>
+        <button onclick="toggleSlideOverview()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-mono border border-slate-700 cursor-pointer">
+          Cerrar [Esc] ✕
+        </button>
+      </div>
+
+      <!-- Grid of slide cards -->
+      <div id="overview-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pb-8">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING DAILY TIMER WIDGET (MINI) -->
+  <div id="global-timer-widget" class="fixed bottom-20 right-6 glass-panel border border-amber-500/30 p-3 rounded-2xl shadow-2xl z-40 hidden flex items-center gap-3">
+    <div class="text-center pl-1">
+      <div class="text-[9px] font-mono uppercase text-slate-400">Daily Standup</div>
+      <div id="global-timer-display" class="text-xl font-black font-mono text-amber-400">15:00</div>
+    </div>
+    <div class="flex items-center gap-1">
+      <button onclick="startDailyTimer()" class="p-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs cursor-pointer">▶</button>
+      <button onclick="pauseDailyTimer()" class="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs cursor-pointer">⏸</button>
+      <button onclick="resetDailyTimer()" class="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 text-xs cursor-pointer">↺</button>
+      <button onclick="toggleGlobalTimer()" class="p-1 text-slate-400 hover:text-white text-xs ml-1 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- PRESENTATION LOGIC JAVASCRIPT -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let timerInterval = null;
+    let timerSeconds = 15 * 60; // 15 minutos por defecto
+    let isTimerRunning = false;
+
+    // Elements
+    const slideIndicator = document.getElementById('slide-indicator');
+    const slideTotal = document.getElementById('slide-total');
+    const topProgressBar = document.getElementById('top-progress-bar');
+    const currentSlideTitle = document.getElementById('current-slide-title');
+    const speakerNotesPanel = document.getElementById('speaker-notes-panel');
+    const notesSlideTitle = document.getElementById('notes-slide-title');
+    const notesContent = document.getElementById('notes-content');
+    const modalOverview = document.getElementById('modal-overview');
+    const overviewGrid = document.getElementById('overview-grid');
+
+    /* --- PROCEDURAL WEB AUDIO SYNTHESIZER --- */
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      toggle() {
+        this.enabled = !this.enabled;
+        const btn = document.getElementById('audio-toggle-btn');
+        if (btn) {
+          btn.innerHTML = this.enabled ? '🔊' : '🔇';
+          btn.title = this.enabled ? 'Sonidos FX Activados' : 'Sonidos FX Silenciados';
+        }
+        if (this.enabled) this.playTick();
+      },
+      playTick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(800, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(400, this.ctx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.04);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.04);
+        } catch(e) {}
+      },
+      playWhoosh() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(320, this.ctx.currentTime + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(80, this.ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.07, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.16);
+        } catch(e) {}
+      },
+      playSuccess() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.05);
+            gain.gain.setValueAtTime(0.08, this.ctx.currentTime + idx * 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + idx * 0.05 + 0.3);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + idx * 0.05);
+            osc.stop(this.ctx.currentTime + idx * 0.05 + 0.3);
+          });
+        } catch(e) {}
+      },
+      playGong() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(180, this.ctx.currentTime + 2.5);
+          gain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 2.5);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 2.5);
+        } catch(e) {}
+      }
+    };
+
+    // Initialize presentation
+    function initPresentation() {
+      slideTotal.textContent = String(totalSlides).padStart(2, '0');
+      buildOverviewGrid();
+      updateSlideView();
+      initParticles();
+      initTiltEffect();
+    }
+
+    // Go to specific slide
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+        updateSlideView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        SoundFX.playWhoosh();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    // Update UI elements on slide change
+    function updateSlideView() {
+      const activeSlideElem = slides[currentSlide];
+      const title = activeSlideElem.getAttribute('data-title') || `Diapositiva ${currentSlide + 1}`;
+      const notes = activeSlideElem.getAttribute('data-notes') || 'No hay notas adicionales para esta diapositiva.';
+
+      // Indicators
+      slideIndicator.textContent = String(currentSlide + 1).padStart(2, '0');
+      currentSlideTitle.textContent = title;
+      notesSlideTitle.textContent = `${currentSlide + 1}. ${title}`;
+      notesContent.textContent = notes;
+
+      // Progress bar percentage
+      const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+      topProgressBar.style.width = `${progressPercent}%`;
+
+      // Highlight in overview grid
+      document.querySelectorAll('.overview-card').forEach((card, idx) => {
+        if (idx === currentSlide) {
+          card.classList.add('border-emerald-500', 'bg-emerald-950/40');
+          card.classList.remove('border-slate-800', 'bg-slate-900/60');
+        } else {
+          card.classList.remove('border-emerald-500', 'bg-emerald-950/40');
+          card.classList.add('border-slate-800', 'bg-slate-900/60');
+        }
+      });
+    }
+
+    // Build the 19 cards overview modal
+    function buildOverviewGrid() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((slide, index) => {
+        const title = slide.getAttribute('data-title') || `Slide ${index + 1}`;
+        const card = document.createElement('div');
+        card.className = `overview-card p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-600 transition cursor-pointer flex flex-col justify-between h-28 text-left ${index === currentSlide ? 'border-emerald-500 bg-emerald-950/40' : ''}`;
+        card.innerHTML = `
+          <div>
+            <span class="text-[10px] font-mono text-cun-accent font-bold">#${String(index + 1).padStart(2, '0')}</span>
+            <div class="text-xs font-semibold text-white mt-1 line-clamp-2 leading-tight">${title}</div>
+          </div>
+          <div class="text-[9px] text-slate-500 font-mono">Diapositiva</div>
+        `;
+        card.onclick = () => {
+          goToSlide(index);
+          toggleSlideOverview();
+        };
+        overviewGrid.appendChild(card);
+      });
+    }
+
+    // Toggle overview modal
+    function toggleSlideOverview() {
+      SoundFX.playTick();
+      if (modalOverview.classList.contains('hidden')) {
+        modalOverview.classList.remove('hidden');
+        modalOverview.classList.add('flex');
+      } else {
+        modalOverview.classList.add('hidden');
+        modalOverview.classList.remove('flex');
+      }
+    }
+
+    // Toggle speaker notes drawer
+    function toggleSpeakerNotes() {
+      SoundFX.playTick();
+      speakerNotesPanel.classList.toggle('translate-x-full');
+    }
+
+    // Toggle global timer widget
+    function toggleGlobalTimer() {
+      SoundFX.playTick();
+      document.getElementById('global-timer-widget').classList.toggle('hidden');
+    }
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      SoundFX.playTick();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      // If typing in an input, do nothing
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      switch (e.key) {
+        case 'ArrowRight':
+        case ' ': // Space
+        case 'PageDown':
+          e.preventDefault();
+          nextSlide();
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+        case 'Backspace':
+          e.preventDefault();
+          prevSlide();
+          break;
+        case 'Home':
+          e.preventDefault();
+          goToSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+          break;
+        case 'Escape':
+          e.preventDefault();
+          toggleSlideOverview();
+          break;
+        case 'n':
+        case 'N':
+          toggleSpeakerNotes();
+          break;
+        case 'f':
+        case 'F':
+          toggleFullscreen();
+          break;
+        case 's':
+        case 'S':
+          SoundFX.toggle();
+          break;
+        case 't':
+        case 'T':
+          toggleGlobalTimer();
+          break;
+      }
+    });
+
+    // Touch / Swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+    document.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 60) nextSlide();
+      if (touchEndX > touchStartX + 60) prevSlide();
+    }, false);
+
+    /* --- DAILY 15 MIN TIMER LOGIC --- */
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplays() {
+      const formatted = formatTime(timerSeconds);
+      const mainDisplay = document.getElementById('daily-timer-display');
+      const widgetDisplay = document.getElementById('global-timer-display');
+      if (mainDisplay) mainDisplay.textContent = formatted;
+      if (widgetDisplay) widgetDisplay.textContent = formatted;
+    }
+
+    function startDailyTimer() {
+      if (isTimerRunning) return;
+      SoundFX.playTick();
+      isTimerRunning = true;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplays();
+        } else {
+          clearInterval(timerInterval);
+          isTimerRunning = false;
+          SoundFX.playGong();
+          alert('⏰ ¡Fin del Timebox de 15 minutos para el Daily!');
+        }
+      }, 1000);
+    }
+
+    function pauseDailyTimer() {
+      SoundFX.playTick();
+      if (timerInterval) clearInterval(timerInterval);
+      isTimerRunning = false;
+    }
+
+    function resetDailyTimer() {
+      SoundFX.playTick();
+      pauseDailyTimer();
+      timerSeconds = 15 * 60;
+      updateTimerDisplays();
+    }
+
+    /* --- INTERACTIVE KANBAN SIMULATOR LOGIC --- */
+    function moveSimCard(cardId, targetCol) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+
+      const colTodo = document.getElementById('col-todo');
+      const colProgress = document.getElementById('col-progress');
+      const colReview = document.getElementById('col-review');
+      const colDone = document.getElementById('col-done');
+
+      const actionArea = card.querySelector('div:last-child');
+
+      if (targetCol === 'todo') {
+        colTodo.appendChild(card);
+        card.className = 'p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shadow-sm tilt-card';
+        actionArea.innerHTML = `
+          <span class="text-[10px] text-slate-400">Todo</span>
+          <button onclick="moveSimCard('${cardId}', 'progress')" class="px-2 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-mono text-[10px] transition cursor-pointer">
+            Mover a En Curso →
+          </button>
+        `;
+        SoundFX.playTick();
+      } else if (targetCol === 'progress') {
+        colProgress.appendChild(card);
+        card.className = 'p-2.5 rounded-lg bg-slate-800/90 border border-sky-500/30 text-slate-200 shadow-sm tilt-card';
+        actionArea.innerHTML = `
+          <button onclick="moveSimCard('${cardId}', 'todo')" class="text-[10px] text-slate-400 hover:text-white">← Todo</button>
+          <button onclick="moveSimCard('${cardId}', 'review')" class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-mono text-[10px] transition cursor-pointer">
+            A Revisión →
+          </button>
+        `;
+        SoundFX.playTick();
+      } else if (targetCol === 'review') {
+        colReview.appendChild(card);
+        card.className = 'p-2.5 rounded-lg bg-slate-800/90 border border-amber-500/30 text-slate-200 shadow-sm tilt-card';
+        actionArea.innerHTML = `
+          <button onclick="moveSimCard('${cardId}', 'progress')" class="text-[10px] text-slate-400 hover:text-white">← Curso</button>
+          <button onclick="moveSimCard('${cardId}', 'done')" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold font-mono text-[10px] transition cursor-pointer">
+            Aprobar (Done) ✓
+          </button>
+        `;
+        SoundFX.playTick();
+      } else if (targetCol === 'done') {
+        colDone.appendChild(card);
+        card.className = 'p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-slate-200 shadow-sm tilt-card';
+        actionArea.innerHTML = `
+          <span class="text-[10px] text-emerald-400 font-mono font-bold">✓ Completado</span>
+          <button onclick="moveSimCard('${cardId}', 'review')" class="text-[10px] text-slate-400 hover:text-white">↺ Devolver</button>
+        `;
+        SoundFX.playSuccess();
+      }
+
+      updateSimCounters();
+      initTiltEffect();
+    }
+
+    function updateSimCounters() {
+      const todoCount = document.getElementById('col-todo').children.length;
+      const progressCount = document.getElementById('col-progress').children.length;
+      const reviewCount = document.getElementById('col-review').children.length;
+      const doneCount = document.getElementById('col-done').children.length;
+
+      document.getElementById('col-todo-count').textContent = todoCount;
+      document.getElementById('col-progress-count').textContent = progressCount;
+      document.getElementById('col-review-count').textContent = reviewCount;
+      document.getElementById('col-done-count').textContent = doneCount;
+
+      const totalSimCards = 4;
+      const pct = Math.round((doneCount / totalSimCards) * 100);
+      document.getElementById('sim-progress-text').textContent = `${doneCount} / ${totalSimCards} Completados (${pct}%)`;
+      document.getElementById('sim-progress-fill').style.width = `${pct}%`;
+    }
+
+    function resetSimCards() {
+      SoundFX.playTick();
+      moveSimCard('card-1', 'todo');
+      moveSimCard('card-2', 'todo');
+      moveSimCard('card-3', 'progress');
+      moveSimCard('card-4', 'review');
+      updateSimCounters();
+    }
+
+    /* --- USER STORY GENERATOR LOGIC --- */
+    const storyPresets = {
+      social: {
+        role: "Líder de Capital Social",
+        action: "Descargar el consolidado de beneficiarios en Excel",
+        benefit: "Auditar la entrega de apoyos del ciclo vigente",
+        points: "3"
+      },
+      admin: {
+        role: "Coordinador de Talento Humano",
+        action: "Automatizar la recepción y archivo de novedades de nómina",
+        benefit: "Reducir en 40% el tiempo de respuesta a colaboradores CUN",
+        points: "5"
+      },
+      academic: {
+        role: "Director de Programa Académico",
+        action: "Recopilar rúbricas de evaluación docente en el módulo central",
+        benefit: "Cumplir a tiempo con los requerimientos de acreditación de alta calidad",
+        points: "3"
+      }
+    };
+
+    function loadStoryPreset(key) {
+      const p = storyPresets[key];
+      if (!p) return;
+      document.getElementById('gen-role').value = p.role;
+      document.getElementById('gen-action').value = p.action;
+      document.getElementById('gen-benefit').value = p.benefit;
+      document.getElementById('gen-points').value = p.points;
+      SoundFX.playTick();
+    }
+
+    function copyGeneratedStory() {
+      const role = document.getElementById('gen-role')?.value.trim() || 'Colaborador CUN';
+      const action = document.getElementById('gen-action')?.value.trim() || 'Acción solicitada';
+      const benefit = document.getElementById('gen-benefit')?.value.trim() || 'Beneficio institucional';
+      const points = document.getElementById('gen-points')?.value || '3';
+
+      const markdown = `### 🎯 Historia de Usuario (Requerimiento Ágil CUN)
+**Como:** ${role}
+**Quiero:** ${action}
+**Para:** ${benefit}
+
+#### ✅ Criterios de Aceptación (DoD)
+- [ ] Validado con los lineamientos y políticas institucionales de la CUN.
+- [ ] Entregable revisado y probado sin errores operativos.
+- [ ] Documentación cargada y trazable en Plane.
+- [ ] Aprobación formal del Product Owner o Líder del frente de trabajo.
+
+**Estimación:** ${points} Story Points
+**Espacio Plane:** Entorno Oficial CUN (proyectos.cunapp.pro)`;
+
+      navigator.clipboard.writeText(markdown).then(() => {
+        SoundFX.playSuccess();
+        const btnText = document.getElementById('copy-btn-text');
+        if (btnText) {
+          btnText.textContent = '¡Copiado al Portapapeles! ✓';
+          setTimeout(() => { btnText.textContent = 'Copiar para Plane (Markdown)'; }, 2500);
+        }
+      });
+    }
+
+    /* --- GAMIFIED TRIVIA LOGIC --- */
+    let triviaScore = 0;
+    const answeredQuestions = new Set();
+
+    function checkTriviaAnswer(btn, isCorrect, explanation) {
+      const parentCard = btn.closest('.glass-card');
+      const questionId = parentCard.querySelector('span:first-child').textContent;
+      const feedback = parentCard.querySelector('.trivia-feedback');
+
+      if (answeredQuestions.has(questionId)) return;
+      answeredQuestions.add(questionId);
+
+      parentCard.querySelectorAll('button').forEach(b => b.classList.add('opacity-60', 'pointer-events-none'));
+
+      feedback.classList.remove('hidden');
+      if (isCorrect) {
+        btn.classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-300');
+        feedback.className = 'trivia-feedback text-[11px] font-mono p-2 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 mt-2';
+        feedback.textContent = `✓ ${explanation}`;
+        triviaScore++;
+        SoundFX.playSuccess();
+        triggerMiniConfetti(btn);
+      } else {
+        btn.classList.add('bg-rose-950', 'border-rose-500', 'text-rose-300');
+        feedback.className = 'trivia-feedback text-[11px] font-mono p-2 rounded bg-rose-950/80 border border-rose-500/40 text-rose-300 mt-2';
+        feedback.textContent = `✗ ${explanation}`;
+        SoundFX.playTick();
+      }
+
+      const scoreDisplay = document.getElementById('trivia-score');
+      if (scoreDisplay) scoreDisplay.textContent = `${triviaScore} / 4 Aciertos`;
+    }
+
+    function triggerMiniConfetti(elem) {
+      const rect = elem.getBoundingClientRect();
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'fixed rounded-full pointer-events-none z-50';
+        p.style.width = `${Math.random() * 8 + 4}px`;
+        p.style.height = p.style.width;
+        p.style.backgroundColor = ['#10b981', '#38bdf8', '#fbbf24', '#a855f7'][Math.floor(Math.random() * 4)];
+        p.style.left = `${rect.left + rect.width / 2}px`;
+        p.style.top = `${rect.top + rect.height / 2}px`;
+        document.body.appendChild(p);
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 80 + 40;
+        const dx = Math.cos(angle) * velocity;
+        const dy = Math.sin(angle) * velocity - 30;
+
+        p.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 }
+        ], { duration: 700, easing: 'cubic-bezier(0.1, 1, 0.1, 1)' }).onfinish = () => p.remove();
+      }
+    }
+
+    /* --- PARTICLES CONSTELLATION ENGINE --- */
+    function initParticles() {
+      const canvas = document.getElementById('bg-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const particles = [];
+      const particleCount = Math.min(Math.floor((width * height) / 26000), 50);
+      let mouse = { x: null, y: null, maxDist: 140 };
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.radius = Math.random() * 1.6 + 0.8;
+          this.color = Math.random() > 0.4 ? 'rgba(16, 185, 129, ' : 'rgba(56, 189, 248, ';
+          this.alpha = Math.random() * 0.5 + 0.2;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+
+          if (mouse.x !== null) {
+            let dx = mouse.x - this.x;
+            let dy = mouse.y - this.y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.maxDist) {
+              let force = (mouse.maxDist - dist) / mouse.maxDist;
+              this.x -= (dx / dist) * force * 1.5;
+              this.y -= (dy / dist) * force * 1.5;
+            }
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color + this.alpha + ')';
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+          for (let j = i + 1; j < particles.length; j++) {
+            let dx = particles[i].x - particles[j].x;
+            let dy = particles[i].y - particles[j].y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 110) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 110)})`;
+              ctx.lineWidth = 0.7;
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /* --- 3D TILT EFFECT FOR CARDS --- */
+    function initTiltEffect() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+          const rotX = ((y - cy) / cy) * -5;
+          const rotY = ((x - cx) / cx) * 5;
+          card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.012, 1.012, 1.012)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        };
+      });
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      initPresentation();
+      updateSimCounters();
+    });
+  </script>
+    <a id="back-to-presentation-fab" href="../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body>
+</html>

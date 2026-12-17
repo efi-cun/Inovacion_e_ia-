@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+    <meta name="author" content="Yeison Oyola Triviño">
+    <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+    <title>CUN Talent Matcher - Analizador de Candidatos</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <!-- CSS Estilos Premium Vanilla -->
+    <style>
+        :root {
+            --primary: #008f39; /* Verde CUN */
+            --primary-dark: #005f24;
+            --primary-light: #e6f4ea;
+            --accent: #8dc63f; /* Verde Lima CUN */
+            --bg-gray: #f8faf9;
+            --text-dark: #1f2937;
+            --text-light: #4b5563;
+            --text-muted: #9ca3af;
+            --white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        aside {
+            background-color: var(--white);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 143, 57, 0.2);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .config-card {
+            background-color: var(--bg-gray);
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .config-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.35rem;
+            letter-spacing: 0.5px;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 0.65rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 143, 57, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            overflow-y: auto;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .header-main h1 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .header-main p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Drag & Drop Grid */
+        .drop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .drop-zone {
+            background-color: var(--white);
+            border: 2px dashed var(--border-color);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            min-height: 180px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .drop-zone i {
+            font-size: 2.25rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .drop-zone:hover i {
+            transform: scale(1.1);
+        }
+
+        .drop-zone h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .drop-zone p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            background-color: #f3f4f6;
+            color: #4b5563;
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .file-status.loaded {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        /* Action Buttons Area */
+        .actions-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 143, 57, 0.2);
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 143, 57, 0.3);
+            filter: brightness(1.05);
+        }
+
+        .btn-primary:disabled {
+            background: var(--text-muted);
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            display: none;
+            margin-top: 1rem;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background-color: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary);
+            transition: width 0.4s ease;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            border: 2px solid var(--white);
+            box-shadow: 0 0 0 1px var(--text-muted);
+            margin-bottom: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .step-item.active .step-dot {
+            background-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 143, 57, 0.2);
+        }
+
+        .step-item.completed .step-dot {
+            background-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        /* Results Panel */
+        .results-panel {
+            display: none;
+            background-color: var(--white);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background-color: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background-color: var(--accent);
+            color: var(--primary-dark);
+        }
+
+        .btn-secondary:hover {
+            filter: brightness(1.05);
+        }
+
+        /* Tab Layout */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1.25rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-family: inherit;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 0.5rem 0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Match Gauge Visual */
+        .match-score-card {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background-color: var(--primary-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 143, 57, 0.15);
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-svg {
+            transform: rotate(-90deg);
+            width: 100px;
+            height: 100px;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: var(--white);
+            stroke-width: 8px;
+        }
+
+        .gauge-val {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 8px;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 251.2;
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+
+        .gauge-text {
+            position: absolute;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .match-meta h3 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .match-meta p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Formatted Report Preview Styles */
+        .report-preview {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            background-color: #fafbfc;
+            max-height: 600px;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .report-preview h1, .report-preview h2, .report-preview h3 {
+            color: var(--primary-dark);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 0.25rem;
+        }
+
+        .report-preview h1 { font-size: 1.6rem; }
+        .report-preview h2 { font-size: 1.3rem; }
+        .report-preview h3 { font-size: 1.1rem; }
+
+        .report-preview p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .report-preview ul, .report-preview ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .report-preview li {
+            margin-bottom: 0.35rem;
+        }
+
+        .report-preview strong {
+            color: #000;
+        }
+
+        .report-preview blockquote {
+            padding: 0 1rem;
+            color: #6a737d;
+            border-left: 0.25em solid var(--accent);
+            margin: 1rem 0;
+            background-color: var(--bg-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .report-preview table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .report-preview th, .report-preview td {
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        .report-preview th {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        /* Configurable Prompts Tab in main area */
+        .prompt-editor-card {
+            background-color: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .prompt-editor-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .textarea-control {
+            width: 100%;
+            height: 180px;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            line-height: 1.4;
+        }
+
+        /* Alert notifications */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .alert-info {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border: 1px solid rgba(0, 143, 57, 0.2);
+        }
+
+        .alert-warning {
+            background-color: #fffbeb;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .alert-error {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Markdown display */
+        .md-raw {
+            width: 100%;
+            height: 400px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #fafbfc;
+            resize: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+
+        /* Modal custom API instructions */
+        .help-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .help-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation Tabs for Main Sections */
+        .main-nav-tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.1rem;
+        }
+
+        .main-nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-nav-btn:hover {
+            color: var(--primary);
+        }
+
+        .main-nav-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .main-tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .main-tab-content.active {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Active Candidate Card styling */
+        .active-candidate-card {
+            background-color: var(--primary-light);
+            border: 1px solid rgba(0, 143, 57, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .active-candidate-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .active-candidate-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        /* Admin Configuration specific styles */
+        .admin-gate-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 480px;
+            margin: 4rem auto;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .admin-gate-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-form-group {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 1.25rem;
+        }
+
+        .admin-config-panel {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .admin-config-header {
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .admin-config-header h2 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra Lateral de Configuración -->
+        <aside>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/CUN.svg/3840px-CUN.svg.png"
+     alt="CUN"
+     width="220"
+     height="auto">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text">
+                    Talent Matcher
+                    <span>CUN Automatización</span>
+                </div>
+            </div>
+
+
+
+            <!-- Información del Cargo Actual -->
+            <div class="config-card">
+                <h3><i class="fa-solid fa-briefcase"></i> Perfil Evaluado</h3>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label for="inputEmpresa" style="font-size: 0.7rem; font-weight: 600;">Empresa</label>
+                    <input type="text" id="inputEmpresa" class="input-control" style="padding: 0.45rem 0.6rem; font-size: 0.85rem;" value="CUN" placeholder="Empresa...">
+                </div>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label for="inputCargo" style="font-size: 0.7rem; font-weight: 600;">Cargo</label>
+                    <input type="text" id="inputCargo" class="input-control" style="padding: 0.45rem 0.6rem; font-size: 0.85rem;" value="Director de Relacionamiento Externo" placeholder="Cargo...">
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-light); background-color: var(--white); padding: 0.5rem; border-radius: 6px; border: 1px solid var(--border-color);">
+                    <p style="margin-bottom: 0.25rem;"><strong>Requisitos:</strong> 5+ años en cargos de liderazgo, relaciones internacionales, fundraising y convenios.</p>
+                </div>
+            </div>
+
+            <!-- Configuración rápida de API en la Barra Lateral (Oculta por defecto) -->
+            <div class="config-card" style="margin-top: 1rem; border: 1.5px solid rgba(0, 143, 57, 0.3); background-color: #fafbfc; display: none;">
+                <h3 style="color: var(--primary-dark); font-size: 0.95rem; margin-bottom: 0.75rem;"><i class="fa-solid fa-key" style="color: var(--primary);"></i> Configuración de API</h3>
+                <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label for="sidebarModel" style="font-size: 0.7rem; font-weight: 600;">Modelo de IA</label>
+                    <select id="sidebarModel" class="input-control" style="padding: 0.45rem 0.6rem; font-size: 0.85rem;" onchange="syncModel(this.value)">
+                        <optgroup label="Google Gemini">
+                            <option value="gemini-3.5-flash" selected>Gemini 3.5 Flash (Recomendado)</option>
+                            <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Estándar)</option>
+                            <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                        </optgroup>
+                        <optgroup label="OpenAI ChatGPT">
+                            <option value="gpt-4o">ChatGPT GPT-4o</option>
+                            <option value="gpt-4o-mini">ChatGPT GPT-4o-mini</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group" id="sidebarGeminiKeyGroup" style="margin-bottom: 0.75rem;">
+                    <label for="sidebarGeminiKey" style="font-size: 0.7rem; font-weight: 600;">Gemini API Key</label>
+                    <input type="password" id="sidebarGeminiKey" class="input-control" style="padding: 0.45rem 0.6rem; font-size: 0.85rem;" placeholder="AIzaSy...">
+                </div>
+                <div class="form-group" id="sidebarOpenaiKeyGroup" style="margin-bottom: 0.75rem; display: none;">
+                    <label for="sidebarOpenaiKey" style="font-size: 0.7rem; font-weight: 600;">OpenAI API Key</label>
+                    <input type="password" id="sidebarOpenaiKey" class="input-control" style="padding: 0.45rem 0.6rem; font-size: 0.85rem;" placeholder="sk-proj-...">
+                </div>
+                <button class="btn btn-primary" style="padding: 0.5rem; font-size: 0.85rem; width: 100%; margin-top: 0.5rem;" onclick="saveSidebarKeys()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Claves
+                </button>
+            </div>
+            
+            <div style="margin-top: auto; font-size: 0.7rem; color: var(--text-muted); text-align: center;">
+                <p>Versión 1.0 (Local)</p>
+                <p>Procesamiento Local del Cliente</p>
+            </div>
+        </aside>
+
+        <!-- Contenedor Principal -->
+        <main>
+            <div class="header-main">
+                <div>
+                    <h1>Analizador de Fit Cultural y Competencial</h1>
+                    <p>Carga el CV y PDA de un candidato para generar el reporte de idoneidad y desarrollo.</p>
+                </div>
+                <div class="logo-container" style="opacity: 0.4;">
+                    <i class="fa-solid fa-leaf" style="color: var(--primary); font-size: 1.5rem;"></i>
+                </div>
+            </div>
+
+            <!-- Navegación Principal por Pestañas -->
+            <div class="main-nav-tabs">
+                <button id="mainAnalysisTabBtn" class="main-nav-btn active" onclick="switchMainTab('individual')">
+                    <i class="fa-solid fa-user-tie"></i> Análisis de Candidato
+                </button>
+                <button id="interviewTabBtn" class="main-nav-btn" onclick="switchMainTab('interview')">
+                    <i class="fa-solid fa-comments"></i> Análisis de Entrevista
+                </button>
+                <button id="compatibilityMatchTabBtn" class="main-nav-btn" onclick="switchMainTab('match')">
+                    <i class="fa-solid fa-people-arrows"></i> Compatibilidad (Match)
+                </button>
+                <button id="compatibilityConfigTabBtn" class="main-nav-btn" onclick="switchMainTab('config')">
+                    <i class="fa-solid fa-gears"></i> Configuración (Admin)
+                </button>
+            </div>
+
+            <!-- PESTAÑA 1: ANALIZADOR INDIVIDUAL -->
+            <div id="tabIndividualContent" class="main-tab-content active">
+                <!-- Alertas e Instructivos de inicio -->
+                <div id="welcomeAlert" class="alert alert-info">
+                <i class="fa-solid fa-circle-info" style="font-size: 1.25rem; margin-top: 0.1rem;"></i>
+                <div>
+                    <strong>¡Bienvenido!</strong> Para realizar un análisis, sigue estos pasos:
+                    <ol style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <li>Arrastra o selecciona el archivo del <strong>CV</strong> y/o del <strong>PDA</strong> del candidato en las zonas correspondientes (no es obligatorio subir ambos).</li>
+                        <li>(Opcional) Edita el Perfil del Cargo o las instrucciones del prompt si deseas adaptar el análisis.</li>
+                        <li>Haz clic en <strong>Generar Análisis</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="errorAlert" class="alert alert-error" style="display: none;">
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 1.25rem;"></i>
+                <div id="errorText">Error desconocido.</div>
+            </div>
+
+            <!-- Grilla de Carga de Archivos -->
+            <div class="drop-grid">
+                <!-- Drop Zone CV -->
+                <div class="drop-zone" id="dropZoneCV">
+                    <input type="file" id="fileCV" class="file-input" accept=".pdf">
+                    <i class="fa-regular fa-file-pdf"></i>
+                    <h4>Currículum Vitae (CV)</h4>
+                    <p>Arrastra el PDF del CV o haz clic para buscarlo</p>
+                    <div id="statusCV" class="file-status"><i class="fa-solid fa-spinner fa-spin" style="display: none; font-size: 0.75rem;"></i> Sin cargar</div>
+                </div>
+
+                <!-- Drop Zone PDA -->
+                <div class="drop-zone" id="dropZonePDA">
+                    <input type="file" id="filePDA" class="file-input" accept=".pdf">
+                    <i class="fa-regular fa-id-card"></i>
+                    <h4>Prueba PDA (Conductual)</h4>
+                    <p>Arrastra el PDF del PDA o haz clic para buscarlo</p>
+                    <div id="statusPDA" class="file-status"><i class="fa-solid fa-spinner fa-spin" style="display: none; font-size: 0.75rem;"></i> Sin cargar</div>
+                </div>
+
+                <!-- Drop Zone Cargo / Adicional -->
+                <div class="drop-zone" id="dropZoneExtra">
+                    <input type="file" id="fileExtra" class="file-input" accept=".pdf">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <h4>Perfil del Cargo (Opcional)</h4>
+                    <p>Arrastra el perfil o usa el predeterminado (Director)</p>
+                    <div id="statusExtra" class="file-status">Usando predeterminado</div>
+                </div>
+            </div>
+
+            <!-- Pestaña de edición del Prompt / Perfil -->
+            <div class="prompt-editor-card">
+                <h3>
+                    <span><i class="fa-solid fa-pen-nib"></i> Instrucciones del Prompt & Criterios</span>
+                    <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="resetPrompt()">Restaurar Original</button>
+                </h3>
+                <textarea id="promptTemplate" class="textarea-control"></textarea>
+            </div>
+
+            <!-- Acciones y Progreso -->
+            <div class="actions-area">
+                <button id="generateBtn" class="btn btn-primary" onclick="startAnalysis()" disabled>
+                    <i class="fa-solid fa-circle-play"></i> Generar Análisis de Candidato
+                </button>
+
+                <!-- Barra de Progreso Interna -->
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progressBarFill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="step-item active" id="step1">
+                            <div class="step-dot"></div>
+                            <span>1. Leer PDFs</span>
+                        </div>
+                        <div class="step-item" id="step2">
+                            <div class="step-dot"></div>
+                            <span>2. Extraer Texto</span>
+                        </div>
+                        <div class="step-item" id="step3">
+                            <div class="step-dot"></div>
+                            <span>3. Analizar (IA)</span>
+                        </div>
+                        <div class="step-item" id="step4">
+                            <div class="step-dot"></div>
+                            <span>4. Reporte listo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Resultados -->
+            <div class="results-panel" id="resultsPanel">
+                <div class="results-header">
+                    <h2><i class="fa-solid fa-square-poll-vertical"></i> Informe de Desarrollo Generado</h2>
+                    <div class="results-actions">
+                        <button class="btn btn-outline" onclick="copyReport()">
+                            <i class="fa-regular fa-clipboard"></i> Copiar al Portapapeles
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadWordDoc()">
+                            <i class="fa-regular fa-file-word"></i> Descargar Word (.doc)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta del Score de Match -->
+                <div class="match-score-card">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg">
+                            <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                            <circle class="gauge-val" id="gaugeVal" cx="50" cy="50" r="40"></circle>
+                        </svg>
+                        <div class="gauge-text" id="gaugeText">0%</div>
+                    </div>
+                    <div class="match-meta">
+                        <h3 id="candidatoNombre">Paula Andrea Osorio</h3>
+                        <p><span id="cargoSubtext">Director de Relacionamiento Externo</span> • Match General del Candidato</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.25rem;"><span style="color: var(--primary); font-weight: 600;" id="matchSubtext">Evaluación completada con éxito.</span></p>
+                    </div>
+                </div>
+
+                <!-- Tabs de Navegación -->
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(event, 'previewTab')">Vista Formateada</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'markdownTab')">Texto Raw (Markdown)</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'inputsPreviewTab')">Textos Extraídos (Depuración)</button>
+                </div>
+
+                <!-- Contenido Vista Formateada -->
+                <div class="tab-content active" id="previewTab">
+                    <div class="report-preview" id="htmlReportContent">
+                        <!-- El HTML del reporte se inyectará aquí -->
+                    </div>
+                </div>
+
+                <!-- Contenido Markdown Raw -->
+                <div class="tab-content" id="markdownTab">
+                    <textarea class="md-raw" id="markdownReportContent" readonly></textarea>
+                </div>
+
+                <!-- Contenido Insumos Extraídos -->
+                <div class="tab-content" id="inputsPreviewTab">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label>Texto Extraído del CV</label>
+                            <textarea class="md-raw" style="height: 250px;" id="extractedCVText" readonly></textarea>
+                        </div>
+                        <div>
+                            <label>Texto Extraído del PDA</label>
+                            <textarea class="md-raw" style="height: 250px;" id="extractedPDAText" readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- Fin de resultsPanel -->
+            </div> <!-- Fin de tabIndividualContent -->
+
+            <!-- PESTAÑA 2: COMPATIBILIDAD (MATCH) -->
+            <div id="tabMatchContent" class="main-tab-content">
+                <!-- Alerta si no hay candidato principal -->
+                <div id="matchAlertNoCandidate" class="alert alert-warning">
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.25rem; margin-top: 0.1rem;"></i>
+                    <div>
+                        <strong>Candidato Principal Requerido</strong><br>
+                        Para poder realizar un análisis de compatibilidad (Match), primero debes cargar el CV y PDA de un candidato y completar su análisis en la pestaña de <strong>Análisis de Candidato</strong>.
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Candidato Activo si ya fue analizado -->
+                <div id="matchCandidateActiveCard" class="active-candidate-card" style="display: none;">
+                    <div class="active-candidate-info">
+                        <div class="active-candidate-avatar" id="matchActiveAvatar">C</div>
+                        <div>
+                            <h3 id="matchActiveCandidateName" style="color: var(--primary-dark); font-size: 1.15rem;">Nombre del Candidato</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-light);">Candidato Principal Cargado • Listo para cruce de compatibilidad</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span id="matchActiveScore" class="file-status loaded"><i class="fa-solid fa-award"></i> Match Inicial: --%</span>
+                    </div>
+                </div>
+
+                <div id="matchInterface" style="display: none; flex-direction: column; gap: 2rem;">
+                    <!-- Alerta e Instrucciones de inicio Match -->
+                    <div class="alert alert-info" style="margin-bottom: 0;">
+                        <i class="fa-solid fa-circle-info" style="font-size: 1.25rem; margin-top: 0.1rem;"></i>
+                        <div>
+                            <strong>Análisis de Compatibilidad (Match)</strong><br>
+                            Sube el PDA de uno o dos colaboradores, pares o líderes con los que interactuará el candidato para evaluar el ajuste conductual y la sinergia de trabajo.
+                        </div>
+                    </div>
+
+                    <!-- Grilla de Carga de Archivos Comparativos -->
+                    <div class="drop-grid">
+                        <!-- Drop Zone PDA Comparativo 1 -->
+                        <div class="drop-zone" id="dropZoneMatchPDA1">
+                            <input type="file" id="fileMatchPDA1" class="file-input" accept=".pdf">
+                            <i class="fa-regular fa-id-card" style="color: var(--primary);"></i>
+                            <h4>PDA Colaborador / Líder 1</h4>
+                            <p>Arrastra el PDF del PDA o haz clic para buscarlo</p>
+                            <div id="statusMatchPDA1" class="file-status">Sin cargar</div>
+                        </div>
+
+                        <!-- Drop Zone PDA Comparativo 2 -->
+                        <div class="drop-zone" id="dropZoneMatchPDA2">
+                            <input type="file" id="fileMatchPDA2" class="file-input" accept=".pdf">
+                            <i class="fa-regular fa-id-card" style="color: var(--accent);"></i>
+                            <h4>PDA Colaborador / Líder 2 (Opcional)</h4>
+                            <p>Arrastra el PDF del PDA o haz clic para buscarlo</p>
+                            <div id="statusMatchPDA2" class="file-status">Sin cargar</div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña de edición del Prompt de Match -->
+                    <div class="prompt-editor-card">
+                        <h3>
+                            <span><i class="fa-solid fa-pen-nib"></i> Instrucciones del Prompt de Sinergia</span>
+                            <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="resetMatchPrompt()">Restaurar Original</button>
+                        </h3>
+                        <textarea id="promptTemplateMatch" class="textarea-control"></textarea>
+                    </div>
+
+                    <!-- Alerta de error Match -->
+                    <div id="errorMatchAlert" class="alert alert-error" style="display: none;">
+                        <i class="fa-solid fa-circle-exclamation" style="font-size: 1.25rem;"></i>
+                        <div id="errorMatchText">Error desconocido.</div>
+                    </div>
+
+                    <!-- Acciones y Progreso Match -->
+                    <div class="actions-area">
+                        <button id="generateMatchBtn" class="btn btn-primary" onclick="startMatchAnalysis()" disabled>
+                            <i class="fa-solid fa-people-arrows"></i> Analizar Sinergia y Compatibilidad
+                        </button>
+
+                        <!-- Barra de Progreso Interna Match -->
+                        <div class="progress-container" id="progressContainerMatch">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progressBarFillMatch"></div>
+                            </div>
+                            <div class="progress-steps">
+                                <div class="step-item active" id="stepMatch1">
+                                    <div class="step-dot"></div>
+                                    <span>1. Leer PDFs</span>
+                                </div>
+                                <div class="step-item" id="stepMatch2">
+                                    <div class="step-dot"></div>
+                                    <span>2. Extraer Texto</span>
+                                </div>
+                                <div class="step-item" id="stepMatch3">
+                                    <div class="step-dot"></div>
+                                    <span>3. Evaluar Compatibilidad</span>
+                                </div>
+                                <div class="step-item" id="stepMatch4">
+                                    <div class="step-dot"></div>
+                                    <span>4. Reporte listo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Resultados de Match -->
+                    <div class="results-panel" id="resultsPanelMatch">
+                        <div class="results-header">
+                            <h2><i class="fa-solid fa-people-group"></i> Reporte de Sinergia y Compatibilidad</h2>
+                            <div class="results-actions">
+                                <button class="btn btn-outline" onclick="copyMatchReport()">
+                                    <i class="fa-regular fa-clipboard"></i> Copiar al Portapapeles
+                                </button>
+                                <button class="btn btn-secondary" onclick="downloadMatchWordDoc()">
+                                    <i class="fa-regular fa-file-word"></i> Descargar Word (.doc)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta del Score de Sinergia -->
+                        <div class="match-score-card">
+                            <div class="gauge-container">
+                                <svg class="gauge-svg">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                                    <circle class="gauge-val" id="gaugeValMatch" cx="50" cy="50" r="40"></circle>
+                                </svg>
+                                <div class="gauge-text" id="gaugeTextMatch">0%</div>
+                            </div>
+                            <div class="match-meta">
+                                <h3 id="matchTargetNames">Nombre del Equipo</h3>
+                                <p>Evaluación de Sinergia Grupal • Compatibilidad Conductual</p>
+                                <p style="font-size: 0.8rem; margin-top: 0.25rem;"><span style="color: var(--primary); font-weight: 600;" id="matchSubtextMatch">Sinergia calculada con éxito.</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Tabs de Navegación del Match -->
+                        <div class="tabs">
+                            <button class="tab-btn active" onclick="switchMatchTab(event, 'previewTabMatch')">Vista Formateada</button>
+                            <button class="tab-btn" onclick="switchMatchTab(event, 'markdownTabMatch')">Texto Raw (Markdown)</button>
+                            <button class="tab-btn" onclick="switchMatchTab(event, 'inputsPreviewTabMatch')">Textos Extraídos</button>
+                        </div>
+
+                        <!-- Contenido Vista Formateada Match -->
+                        <div class="tab-content active" id="previewTabMatch">
+                            <div class="report-preview" id="htmlReportContentMatch">
+                                <!-- El HTML del reporte se inyectará aquí -->
+                            </div>
+                        </div>
+
+                        <!-- Contenido Markdown Raw Match -->
+                        <div class="tab-content" id="markdownTabMatch">
+                            <textarea class="md-raw" id="markdownReportContentMatch" readonly></textarea>
+                        </div>
+
+                        <!-- Contenido Insumos Extraídos Match -->
+                        <div class="tab-content" id="inputsPreviewTabMatch">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <label>Texto Extraído de PDA Comparativo 1</label>
+                                    <textarea class="md-raw" style="height: 250px;" id="extractedMatchPDA1Text" readonly></textarea>
+                                </div>
+                                <div>
+                                    <label>Texto Extraído de PDA Comparativo 2</label>
+                                    <textarea class="md-raw" style="height: 250px;" id="extractedMatchPDA2Text" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 3: ANALIZADOR DE ENTREVISTA -->
+            <div id="tabInterviewContent" class="main-tab-content">
+                <!-- Alertas e Instructivos de inicio Entrevista -->
+                <div id="welcomeInterviewAlert" class="alert alert-info">
+                    <i class="fa-solid fa-circle-info" style="font-size: 1.25rem; margin-top: 0.1rem;"></i>
+                    <div>
+                        <strong>Análisis de Transcripción de Entrevista</strong><br>
+                        Sube el archivo PDF de la entrevista o escribe/pega el texto directamente en el cuadro a continuación. 
+                        Este texto se utilizará para generar un informe detallado de alineación verbal y se cruzará en el <strong>Análisis de Candidato</strong> final si completas esa pestaña más tarde.
+                    </div>
+                </div>
+
+                <div id="errorInterviewAlert" class="alert alert-error" style="display: none;">
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 1.25rem;"></i>
+                    <div id="errorInterviewText">Error desconocido.</div>
+                </div>
+
+                <!-- Grilla de Entrada de Entrevista -->
+                <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                    <!-- Carga de Archivo o Pegado de Texto -->
+                    <div class="prompt-editor-card" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <h3 style="margin-bottom: 0;"><i class="fa-solid fa-file-arrow-up"></i> Insumos de la Entrevista</h3>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem;">
+                            <!-- Dropzone PDF -->
+                            <div class="drop-zone" id="dropZoneInterview" style="min-height: 180px; height: 100%;">
+                                <input type="file" id="fileInterview" class="file-input" accept=".pdf">
+                                <i class="fa-regular fa-file-pdf"></i>
+                                <h4>Subir Transcripción (PDF)</h4>
+                                <p>Arrastra el PDF de la entrevista o haz clic para buscar</p>
+                                <div id="statusInterview" class="file-status">Sin cargar</div>
+                            </div>
+                            
+                            <!-- Textarea Pegar -->
+                            <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                                <label for="interviewTextarea">O pega el texto de la entrevista directamente:</label>
+                                <textarea id="interviewTextarea" class="textarea-control" style="height: 100%; min-height: 150px; font-family: inherit; font-size: 0.9rem;" placeholder="Pega aquí la transcripción de la entrevista (Zoom, Teams, Otter.ai o transcripción manual)..." oninput="state.texts.interview = this.value; checkInterviewReadyState(); checkReadyState();"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña de edición del Prompt de Entrevista -->
+                <div class="prompt-editor-card">
+                    <h3>
+                        <span><i class="fa-solid fa-pen-nib"></i> Instrucciones del Super Prompt de Entrevista</span>
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="resetInterviewPrompt()">Restaurar Original</button>
+                    </h3>
+                    <textarea id="promptTemplateInterview" class="textarea-control" style="height: 220px;"></textarea>
+                </div>
+
+                <!-- Acciones y Progreso de Entrevista -->
+                <div class="actions-area">
+                    <button id="generateInterviewBtn" class="btn btn-primary" onclick="startInterviewAnalysis()" disabled>
+                        <i class="fa-solid fa-comments"></i> Analizar Transcripción de Entrevista
+                    </button>
+
+                    <!-- Barra de Progreso Interna Entrevista -->
+                    <div class="progress-container" id="progressContainerInterview">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progressBarFillInterview"></div>
+                        </div>
+                        <div class="progress-steps">
+                            <div class="step-item active" id="stepInterview1">
+                                <div class="step-dot"></div>
+                                <span>1. Leer Insumos</span>
+                            </div>
+                            <div class="step-item" id="stepInterview2">
+                                <div class="step-dot"></div>
+                                <span>2. Extraer / Procesar</span>
+                            </div>
+                            <div class="step-item" id="stepInterview3">
+                                <div class="step-dot"></div>
+                                <span>3. Analizar (IA)</span>
+                            </div>
+                            <div class="step-item" id="stepInterview4">
+                                <div class="step-dot"></div>
+                                <span>4. Reporte listo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de Resultados de Entrevista -->
+                <div class="results-panel" id="resultsPanelInterview">
+                    <div class="results-header">
+                        <h2><i class="fa-solid fa-comments"></i> Reporte de Análisis de Entrevista</h2>
+                        <div class="results-actions">
+                            <button class="btn btn-outline" onclick="copyInterviewReport()">
+                                <i class="fa-regular fa-clipboard"></i> Copiar al Portapapeles
+                            </button>
+                            <button class="btn btn-secondary" onclick="downloadInterviewWordDoc()">
+                                <i class="fa-regular fa-file-word"></i> Descargar Word (.doc)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta del Score de Alineación Verbal -->
+                    <div class="match-score-card">
+                        <div class="gauge-container">
+                            <svg class="gauge-svg">
+                                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="gauge-val" id="gaugeValInterview" cx="50" cy="50" r="40"></circle>
+                            </svg>
+                            <div class="gauge-text" id="gaugeTextInterview">0%</div>
+                        </div>
+                        <div class="match-meta">
+                            <h3 id="interviewCandidateName">Candidato Evaluado</h3>
+                            <p>Análisis de Desempeño Verbal • Ajuste al Ikigai CUN</p>
+                            <p style="font-size: 0.8rem; margin-top: 0.25rem;"><span style="color: var(--primary); font-weight: 600;" id="matchSubtextInterview">Alineación calculada con éxito.</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Tabs de Navegación del Interview -->
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchInterviewTab(event, 'previewTabInterview')">Vista Formateada</button>
+                        <button class="tab-btn" onclick="switchInterviewTab(event, 'markdownTabInterview')">Texto Raw (Markdown)</button>
+                        <button class="tab-btn" onclick="switchInterviewTab(event, 'inputsPreviewTabInterview')">Textos Extraídos</button>
+                    </div>
+
+                    <!-- Contenido Vista Formateada Interview -->
+                    <div class="tab-content active" id="previewTabInterview">
+                        <div class="report-preview" id="htmlReportContentInterview">
+                            <!-- El HTML del reporte se inyectará aquí -->
+                        </div>
+                    </div>
+
+                    <!-- Contenido Markdown Raw Interview -->
+                    <div class="tab-content" id="markdownTabInterview">
+                        <textarea class="md-raw" id="markdownReportContentInterview" readonly></textarea>
+                    </div>
+
+                    <!-- Contenido Insumos Extraídos Interview -->
+                    <div class="tab-content" id="inputsPreviewTabInterview">
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+                            <div>
+                                <label>Texto de la Transcripción de la Entrevista</label>
+                                <textarea class="md-raw" style="height: 350px;" id="extractedInterviewText" readonly></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 4: CONFIGURACIÓN (ADMIN) -->
+            <div id="tabConfigContent" class="main-tab-content">
+                <!-- Puerta de Acceso Admin -->
+                <div id="adminGate" class="admin-gate-card">
+                    <div class="admin-gate-icon"><i class="fa-solid fa-lock"></i></div>
+                    <div>
+                        <h2 style="color: var(--primary-dark); margin-bottom: 0.5rem;">Panel de Administrador</h2>
+                        <p style="font-size: 0.9rem; color: var(--text-light);">Por favor, introduce la contraseña de administrador para configurar las credenciales de API.</p>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="adminPassword" style="margin-bottom: 0.5rem;">Contraseña de Acceso</label>
+                        <input type="password" id="adminPassword" class="input-control" placeholder="Contraseña..." onkeydown="if(event.key === 'Enter') unlockAdmin()">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.25rem;"></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="unlockAdmin()" style="width: 100%;">
+                        <i class="fa-solid fa-lock-open"></i> Desbloquear Panel
+                    </button>
+                    <div id="adminGateError" class="alert alert-error" style="display: none; width: 100%; margin-top: 1rem; padding: 0.75rem;">
+                        <i class="fa-solid fa-circle-exclamation"></i> Contraseña incorrecta.
+                    </div>
+                </div>
+
+                <!-- Panel de Configuración Desbloqueado -->
+                <div id="adminConfigPanel" class="admin-config-panel" style="display: none;">
+                    <div class="admin-config-header">
+                        <div class="logo-icon" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-solid fa-gears"></i></div>
+                        <h2>Credenciales e Integraciones de IA</h2>
+                    </div>
+                    
+                    <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem;">
+                        Configura aquí tus claves privadas de API de forma segura. Estos valores se guardan localmente en el almacenamiento de tu navegador (localStorage) y nunca se envían a servidores de terceros, excepto directamente a las APIs de Google y OpenAI.
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                        <!-- Google Gemini API Config -->
+                        <div class="config-card" style="background-color: var(--bg-gray); padding: 1.5rem;">
+                            <h3 style="margin-bottom: 0.75rem; font-size: 1.1rem; color: var(--primary-dark);">
+                                <i class="fa-solid fa-brain" style="color: var(--primary);"></i> Google Gemini API
+                            </h3>
+                            <div class="form-group">
+                                <label for="geminiApiKeyInput">Gemini API Key</label>
+                                <input type="password" id="geminiApiKeyInput" class="input-control" placeholder="AIzaSy...">
+                                <span class="help-link" onclick="toggleHelpModal()" style="margin-top: 0.35rem; display: inline-block;">
+                                    <i class="fa-solid fa-circle-question"></i> ¿Cómo obtener una clave de Gemini gratis?
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- OpenAI ChatGPT API Config -->
+                        <div class="config-card" style="background-color: var(--bg-gray); padding: 1.5rem;">
+                            <h3 style="margin-bottom: 0.75rem; font-size: 1.1rem; color: #10a37f;">
+                                <i class="fa-solid fa-message" style="color: #10a37f;"></i> OpenAI ChatGPT API (Opcional)
+                            </h3>
+                            <div class="form-group">
+                                <label for="openaiApiKeyInput">OpenAI API Key (ChatGPT)</label>
+                                <input type="password" id="openaiApiKeyInput" class="input-control" placeholder="sk-proj-...">
+                                <span class="help-link" style="margin-top: 0.35rem; display: inline-block;" onclick="window.open('https://platform.openai.com/api-keys', '_blank')">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Obtener API Key de OpenAI
+                                </span>
+                            </div>
+                            <div class="form-group" style="margin-top: 1rem;">
+                                <label for="openaiBaseUrlInput">URL Base de OpenAI (Opcional)</label>
+                                <input type="text" id="openaiBaseUrlInput" class="input-control" placeholder="https://api.openai.com/v1">
+                                <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">
+                                    Dejar vacío para usar el valor por defecto. Si usas el proxy local, pon <code>http://localhost:3000/api/openai/v1</code>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+            <!-- Configuración API -->
+            <div class="config-card">
+                <h3><i class="fa-solid fa-gears"></i> Configuración</h3>
+                <div class="form-group">
+                    <label for="geminiModel">Modelo de Inteligencia Artificial</label>
+                    <select id="geminiModel" class="input-control" onchange="document.getElementById('sidebarModel').value = this.value; syncModel(this.value)">
+                        <optgroup label="Google Gemini">
+                            <option value="gemini-3.5-flash" selected>Gemini 3.5 Flash (Recomendado - Máxima Velocidad)</option>
+                            <option value="gemini-2.0-flash">Gemini 2.0 Flash (Veloz y Efectivo)</option>
+                            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Estándar)</option>
+                            <option value="gemini-1.5-pro">Gemini 1.5 Pro (Razonamiento Profundo)</option>
+                        </optgroup>
+                        <optgroup label="OpenAI ChatGPT">
+                            <option value="gpt-4o">ChatGPT GPT-4o (Alta Calidad)</option>
+                            <option value="gpt-4o-mini">ChatGPT GPT-4o-mini (Rápido y Económico)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">
+                    <i class="fa-solid fa-key"></i> Claves API en pestaña Configuración
+                </p>
+            </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: flex-end;">
+                        <button class="btn btn-outline" onclick="lockAdmin()">
+                            <i class="fa-solid fa-lock"></i> Cerrar Sesión Admin
+                        </button>
+                        <button class="btn btn-primary" style="width: auto; padding: 0.75rem 2rem;" onclick="saveApiKeys()">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Configuración
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <p>Corporación Unificada Nacional de Educación Superior (CUN) - Consultoría de Talento Humano © 2026</p>
+                <p style="margin-top: 0.25rem; font-size: 0.75rem;">Esta herramienta corre localmente en tu navegador. Tus datos no se transfieren a servidores externos excepto a la API oficial de Google Gemini.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal de ayuda sobre API Keys -->
+    <div id="helpModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 500px; width: 90%; box-shadow: var(--shadow-lg);">
+            <h3 style="color: var(--primary-dark); margin-bottom: 1rem;"><i class="fa-solid fa-circle-question"></i> Cómo obtener tu API Key de Gemini</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 0.75rem; text-align: justify;">La API Key es un código único y personal que permite a esta página web comunicarse de forma segura con la inteligencia artificial de Google (Gemini) para procesar el reporte.</p>
+            <ol style="font-size: 0.9rem; margin-bottom: 1.25rem; padding-left: 1.2rem; line-height: 1.45;">
+                <li>Visita el portal de desarrolladores de Google: <a href="https://aistudio.google.com/" target="_blank" style="color: var(--primary); font-weight: bold;">Google AI Studio</a>.</li>
+                <li>Inicia sesión con tu cuenta de Google (Gmail).</li>
+                <li>Haz clic en el botón azul de la izquierda que dice <strong>"Get API key"</strong> (Obtener API Key).</li>
+                <li>Haz clic en <strong>"Create API Key"</strong> y selecciona un proyecto (o crea uno nuevo).</li>
+                <li>Copia la clave generada (empieza por "AIzaSy...") y pégala en el campo de configuración lateral de esta aplicación.</li>
+            </ol>
+            <p style="font-size: 0.8rem; color: var(--text-light); margin-bottom: 1.5rem; background-color: var(--bg-gray); padding: 0.5rem; border-radius: 6px;">💡 La API Key de Gemini ofrece un nivel gratuito muy generoso, suficiente para analizar decenas de candidatos al día sin costo alguno.</p>
+            <button class="btn btn-outline" style="width: 100%;" onclick="toggleHelpModal()">Entendido, cerrar</button>
+        </div>
+    </div>
+
+    <!-- Lógica de Negocio y JavaScript -->
+    <script>
+        // Inicializar PDF.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+
+        // Estructuras de datos
+        const state = {
+            apiKey: '', // Gemini API Key
+            openaiApiKey: '', // OpenAI API Key
+            openaiBaseUrl: '', // OpenAI API Base URL
+            texts: {
+                cv: '',
+                pda: '',
+                extra: '',
+                interview: ''
+            },
+            files: {
+                cv: null,
+                pda: null,
+                extra: null,
+                interview: null
+            },
+            report: '',
+            interviewReport: '',
+            interviewScore: '',
+            // Nuevas variables para compatibilidad Match
+            matchActive: false,
+            mainCandidateName: '',
+            mainCandidateScore: '',
+            matchTexts: {
+                pda1: '',
+                pda2: ''
+            },
+            matchFiles: {
+                pda1: null,
+                pda2: null
+            },
+            matchReport: '',
+            // Nueva variable para proteger configuración
+            adminUnlocked: false
+        };
+
+        // Prompt Predeterminado CUN
+        const defaultPrompt = `Contexto y Rol: Actúa como un Consultor Senior experto en talento humano y desarrollo organizacional, con experiencia en diseño organizacional, experto en la interpretación de pruebas PDA (Personal Development Analysis), cultura, formación y desarrollo de equipos de alto desempeño. Tu objetivo es realizar un Análisis de Fit Cultural y Competencial para el cargo de [INSERTAR NOMBRE DEL CARGO] en la organización [INSERTAR NOMBRE DE LA EMPRESA].
+
+Insumos para el análisis (Proporcionados por el usuario):
+1. PDA del Candidato: (Adjunto al final de esta instrucción)
+2. CV del Candidato: (Adjunto al final de esta instrucción)
+3. Perfil del Cargo y Cultura Organizacional: (Adjunto al final de esta instrucción)
+
+Criterios Específicos de Evaluación:
+1. Mentalidad de Innovación y Tecnología: Evalúa el dominio, apertura o adaptabilidad del candidato hacia las herramientas tecnológicas y la automatización según el contexto del cargo y la empresa.
+2. Agilidad y Adaptabilidad: Mide la capacidad de respuesta ante cambios constantes, ambigüedad y entornos de alta presión (VICA) requeridos para la posición.
+3. Pensamiento Crítico: Analiza profundamente la capacidad de síntesis, cuestionamiento, toma de decisiones y resolución de problemas complejos según su perfil conductual.
+4. Soft & Hard Skills: Determina la brecha (gap) entre el perfil actual del candidato (CV + PDA) y el perfil ideal del cargo.
+
+*Nota Especial sobre la Entrevista:* Si se adjunta la Transcripción de la Entrevista, evalúa la consistencia entre sus respuestas verbales, su trayectoria en el CV y su perfil conductual PDA. Cruza la evidencia empírica de la entrevista para enriquecer las secciones de Resumen, Pensamiento Crítico y Plan de Crecimiento.
+
+Estructura del Output Requerido (DEBES incluir exactamente este formato estructurado):
+
+# INFORME DE FIT COMPETENCIAL Y CULTURAL - [Nombre del Candidato]
+
+## 1. Resumen Ejecutivo
+[Escribe aquí una visión de alto nivel muy objetiva y profesional sobre la idoneidad general del candidato para el rol, destacando fortalezas y principales riesgos de contratación]
+
+## 2. Porcentaje de Match
+[Calcula un porcentaje consolidado de compatibilidad en un rango del 1 al 100% basado en el cruce de perfil vs. cargo. Desglosa en sub-porcentajes]
+**Match General:** [Indicar %]
+**Hard Skills:** [Indicar %]
+**Soft Skills:** [Indicar %]
+
+## 3. Evaluación de Alineación con la Filosofía Organizacional
+[Cómo conecta el perfil del candidato con los conceptos de cultura, valores y pilares estratégicos de la empresa]
+
+## 4. Diagnóstico de Pensamiento Crítico y Toma de Decisiones
+[Análisis profundo del pensamiento crítico basado en el cruce conductual del PDA (ejes de riesgo, toma de decisiones, ritmo) y la trayectoria técnica del CV]
+
+## 5. Análisis Detallado de Criterios Clave
+- **Mentalidad Tecnológica / Digital:** [Diagnóstico y Brecha]
+- **Agilidad y Adaptabilidad:** [Diagnóstico y Brecha]
+- **Pensamiento Crítico y Resolutivo:** [Diagnóstico y Brecha]
+
+## 6. Plan de Crecimiento (Roadmap de 180 días)
+[Estructura un roadmap para acortar brechas de desarrollo en 3 fases organizadas por la metodología 70-20-10:
+- Fase 1 (Días 1-60): [Aprendizaje en la experiencia (70%), Social/Mentoring (20%), Teórico (10%) con entregables específicos]
+- Fase 2 (Días 61-120): [Aprendizaje en la experiencia (70%), Social/Mentoring (20%), Teórico (10%) con entregables específicos]
+- Fase 3 (Días 121-180): [Aprendizaje en la experiencia (70%), Social/Mentoring (20%), Teórico (10%) con entregables específicos]
+]`;
+
+        // Prompt Predeterminado para Match de Sinergia CUN
+        const defaultMatchPrompt = `Contexto y Rol: Actúa como un Consultor Senior de Talento Humano y Desarrollo Organizacional de la CUN. Tu objetivo es analizar la compatibilidad conductual, estilo de comunicación, adaptabilidad y sinergia de trabajo entre un Candidato Principal (evaluado previamente) y 1 o 2 colaboradores/líderes (basado en sus reportes PDA).
+
+Insumos del análisis:
+- Reporte/Datos del Candidato Principal: {CANDIDATO_PRINCIPAL_NOMBRE}
+- Reporte de Fit Competencial del Candidato Principal:
+{CANDIDATO_PRINCIPAL_REPORTE}
+
+{COLABORADOR_PDA_1_SECCION}
+
+{COLABORADOR_PDA_2_SECCION}
+
+Estructura del Output Requerido (DEBES incluir exactamente este formato estructurado):
+# REPORTE DE COMPATIBILIDAD Y SINERGIA - {CANDIDATO_PRINCIPAL_NOMBRE} vs Equipo/Líder
+
+## 1. Resumen de Sinergia y Ajuste del Equipo
+[Diagnóstico general de cómo interactuarán estas personas en el día a día. ¿Hay complementariedad o redundancia en los estilos conductuales?]
+
+## 2. Índice de Sinergia
+[Calcula un porcentaje consolidado de compatibilidad en un rango del 1 al 100%. Desglosa en sub-porcentajes: Alineación de Comunicación y Complementariedad de Estilos]
+**Sinergia General:** [Indicar %]
+**Alineación de Comunicación:** [Indicar %]
+**Complementariedad de Estilos:** [Indicar %]
+
+## 3. Dinámica de Trabajo y Fortalezas del Equipo
+- **Toma de decisiones conjunta:** [Cómo deciden juntos, quién lidera y quién ejecuta]
+- **Resolución de conflictos:** [Cómo afrontan tensiones o desacuerdos basados en sus perfiles conductuales]
+- **Ritmo y ejecución:** [Cómo coordinan tareas, velocidad y orientación a resultados]
+
+## 4. Áreas de Fricción Potencial e Impacto
+- **Punto de tensión 1:** [Descripción de la fricción potencial y sugerencia de mitigación]
+- **Punto de tensión 2:** [Descripción de la fricción potencial y sugerencia de mitigación]
+
+## 5. Recomendaciones de Gestión y Liderazgo
+[Recomendaciones clave para el líder u organización sobre cómo gestionar esta relación laboral para maximizar la efectividad y bienestar de las partes]
+
+Mantén un tono profesional, consultivo, objetivo y directo.`;
+
+        // Super Prompt Predeterminado para Análisis de Entrevista CUN
+        const defaultInterviewPrompt = `Contexto y Rol: Actúa como un Consultor Senior de Selección y Desarrollo Organizacional de la CUN. Tu objetivo es realizar un análisis semántico, lingüístico y conductual a partir de la transcripción de una entrevista laboral de un candidato. Debes identificar la alineación con la filosofía CUN, competencias demostradas, habilidades comunicativas, áreas de oportunidad y coherencia discursiva.
+
+Insumos del análisis:
+- Transcripción de la Entrevista (Texto con las preguntas y respuestas reales del candidato).
+- CV del Candidato (Si está disponible) para validar coherencia.
+- PDA del Candidato (Si está disponible) para cruzar con el estilo conductual mostrado en la entrevista.
+
+Criterios de Evaluación y Foco en la CUN:
+1. Alineación con Valores CUN: Evalúa el compromiso con la educación inclusiva, innovación, emprendimiento por naturaleza y mentalidad de servicio.
+2. Mentalidad Digital e Inteligencia Artificial (IA): Identifica si el candidato menciona de forma natural el uso de tecnologías, herramientas digitales, IA o muestra apertura hacia el aprendizaje continuo en estos ámbitos.
+3. Pensamiento Crítico y Resolutivo: Analiza la profundidad de sus respuestas, si usa lógica estructurada para explicar sus logros (ej. describe Situación, Tarea, Acción y Resultado - Método STAR) y cómo aborda los desafíos planteados.
+4. Habilidades de Comunicación y Estilo: Determina su claridad, empatía, asertividad, capacidad de escucha y si muestra coherencia entre lo que dice, su CV y su PDA (si están cargados).
+
+Estructura del Output Requerido (DEBES mantener exactamente este formato estructurado en Markdown):
+# INFORME DE ANÁLISIS DE ENTREVISTA - [Nombre del Candidato]
+
+## 1. Resumen de la Entrevista e Impresiones Generales
+[Visión de alto nivel sobre el desempeño del candidato en la entrevista, su actitud, impacto profesional y consistencia en sus respuestas]
+
+## 2. Indicadores de Desempeño Verbal
+[Calcula un porcentaje consolidado de desempeño en la entrevista en un rango del 1 al 100% y desglosa en:]
+**Score de Alineación Cultural:** [Indicar %]
+**Score de Pensamiento Crítico Verbal:** [Indicar %]
+**Score de Mentalidad Digital & IA:** [Indicar %]
+
+## 3. Análisis de Competencias (Basado en Respuestas)
+- **Mentalidad Digital e IA:** [Evaluación detallada de cómo aborda la tecnología y la IA en sus respuestas]
+- **Agilidad y Adaptabilidad:** [Cómo describe su respuesta al cambio y a la incertidumbre]
+- **Pensamiento Crítico y Resolución de Problemas:** [Evidencia de estructuración mental, análisis lógico y uso de datos en sus respuestas]
+- **Liderazgo e Influencia:** [Estilo de dirección y relacionamiento reflejado en sus palabras]
+
+## 4. Alineación Cultural e "Ikigai CUN"
+- **Emprendimiento por Naturaleza:** [Evidencias de iniciativa, asunción de riesgos calculados e innovación]
+- **Propósito y Vocación de Servicio:** [Cómo conecta su propósito personal con la misión educativa de la CUN]
+
+## 5. Alertas, Inconsistencias o Gaps Detectados
+- **Alertas Conductuales:** [Si se perciben contradicciones entre sus respuestas y su trayectoria, o tendencias a la evasión, sobre-venta o rigidez]
+- **Diferencia Discursiva:** [Contrasta con su CV/PDA si aplica, señalando si lo que dice en la entrevista se alinea con lo reportado en su perfil escrito]
+
+## 6. Preguntas Clave para Profundizar (Si aplica)
+- [Pregunta 1 para futuras referencias o entrevistas de seguimiento]
+- [Pregunta 2 para futuras referencias o entrevistas de seguimiento]
+
+## 7. Citas Destacadas (Quotes)
+- *"Cita literal 1 significativa de la entrevista"*
+- *"Cita literal 2 significativa de la entrevista"*
+
+Mantén un tono profesional, consultivo, objetivo y directo.`;
+
+        // Sincronizar el selector de modelos y mostrar/ocultar inputs correspondientes en la barra lateral
+        function syncModel(val) {
+            document.getElementById('geminiModel').value = val;
+            document.getElementById('sidebarModel').value = val;
+            const geminiGroup = document.getElementById('sidebarGeminiKeyGroup');
+            const openaiGroup = document.getElementById('sidebarOpenaiKeyGroup');
+            if (val.startsWith('gpt-')) {
+                geminiGroup.style.display = 'none';
+                openaiGroup.style.display = 'block';
+            } else {
+                geminiGroup.style.display = 'block';
+                openaiGroup.style.display = 'none';
+            }
+            checkReadyState();
+            checkMatchReadyState();
+            checkInterviewReadyState();
+        }
+
+        // Guardar las claves ingresadas desde la barra lateral
+        function saveSidebarKeys() {
+            const geminiKey = document.getElementById('sidebarGeminiKey').value.trim();
+            const openaiKey = document.getElementById('sidebarOpenaiKey').value.trim();
+            const modelVal = document.getElementById('sidebarModel').value;
+            
+            state.apiKey = geminiKey;
+            state.openaiApiKey = openaiKey;
+            
+            localStorage.setItem('cun_gemini_api_key', geminiKey);
+            localStorage.setItem('cun_openai_api_key', openaiKey);
+            localStorage.setItem('cun_selected_model', modelVal);
+            
+            // Sincronizar con el panel admin
+            document.getElementById('geminiApiKeyInput').value = geminiKey;
+            document.getElementById('openaiApiKeyInput').value = openaiKey;
+            
+            alert('Configuración guardada correctamente.');
+            checkReadyState();
+            checkMatchReadyState();
+        }
+
+        // Al iniciar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            // Cargar API Keys guardadas
+            const savedKey = localStorage.getItem('cun_gemini_api_key');
+            if (savedKey) {
+                state.apiKey = savedKey;
+                document.getElementById('sidebarGeminiKey').value = savedKey;
+            }
+            const savedOpenAIKey = localStorage.getItem('cun_openai_api_key');
+            if (savedOpenAIKey) {
+                state.openaiApiKey = savedOpenAIKey;
+                document.getElementById('sidebarOpenaiKey').value = savedOpenAIKey;
+            }
+            const savedOpenAIBaseUrl = localStorage.getItem('cun_openai_base_url');
+            if (savedOpenAIBaseUrl) {
+                state.openaiBaseUrl = savedOpenAIBaseUrl;
+            }
+            
+            const savedModel = localStorage.getItem('cun_selected_model') || 'gemini-3.5-flash';
+            syncModel(savedModel);
+
+            // Cargar prompt predeterminado
+            document.getElementById('promptTemplate').value = defaultPrompt;
+            document.getElementById('promptTemplateMatch').value = defaultMatchPrompt;
+            document.getElementById('promptTemplateInterview').value = defaultInterviewPrompt;
+
+            // Configurar Listeners de Archivos
+            setupFileHandlers('fileCV', 'dropZoneCV', 'cv', 'statusCV', 'CV');
+            setupFileHandlers('filePDA', 'dropZonePDA', 'pda', 'statusPDA', 'PDA');
+            setupFileHandlers('fileExtra', 'dropZoneExtra', 'extra', 'statusExtra', 'Perfil');
+            setupFileHandlers('fileInterview', 'dropZoneInterview', 'interview', 'statusInterview', 'Entrevista');
+
+            setupMatchFileHandlers('fileMatchPDA1', 'dropZoneMatchPDA1', 'pda1', 'statusMatchPDA1', 'PDA 1');
+            setupMatchFileHandlers('fileMatchPDA2', 'dropZoneMatchPDA2', 'pda2', 'statusMatchPDA2', 'PDA 2');
+
+            // Escuchar cambios en selector de modelos
+            document.getElementById('geminiModel').addEventListener('change', () => {
+                checkReadyState();
+                checkMatchReadyState();
+                checkInterviewReadyState();
+            });
+
+            // Validar estado inicial de ejecución
+            checkReadyState();
+            checkMatchReadyState();
+            checkInterviewReadyState();
+        });
+
+        // Configuración de eventos drag and drop y carga
+        function setupFileHandlers(inputId, zoneId, stateKey, statusId, label) {
+            const input = document.getElementById(inputId);
+            const zone = document.getElementById(zoneId);
+            const statusEl = document.getElementById(statusId);
+
+            // Click para buscar archivo
+            zone.addEventListener('click', () => input.click());
+
+            // Efectos de arrastre
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('dragover');
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('dragover');
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files;
+                    processFile(input.files[0], stateKey, statusEl, label);
+                }
+            });
+
+            input.addEventListener('change', () => {
+                if (input.files.length > 0) {
+                    processFile(input.files[0], stateKey, statusEl, label);
+                }
+            });
+        }
+
+        // Procesar y extraer texto del PDF
+        async function processFile(file, stateKey, statusEl, label) {
+            if (!file) return;
+
+            if (file.type !== "application/pdf") {
+                if (stateKey === 'interview') {
+                    showInterviewError(`El archivo de ${label} debe ser un formato PDF válido.`);
+                } else {
+                    showError(`El archivo de ${label} debe ser un formato PDF válido.`);
+                }
+                return;
+            }
+
+            // Mostrar cargando
+            statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size: 0.75rem;"></i> Procesando...`;
+            statusEl.className = "file-status";
+            if (stateKey === 'interview') {
+                hideInterviewError();
+            } else {
+                hideError();
+            }
+
+            try {
+                const text = await extractTextFromPDF(file);
+                state.texts[stateKey] = text;
+                state.files[stateKey] = file;
+                
+                // Mostrar palabra contadas
+                const wordsCount = text.trim().split(/\s+/).length;
+                statusEl.innerHTML = `<i class="fa-solid fa-check"></i> ${file.name.substring(0, 15)}... (${wordsCount} palabras)`;
+                statusEl.classList.add('loaded');
+
+                // Poner el texto en el área de depuración/entrada correspondiente
+                if (stateKey === 'cv') document.getElementById('extractedCVText').value = text;
+                if (stateKey === 'pda') document.getElementById('extractedPDAText').value = text;
+                if (stateKey === 'interview') {
+                    document.getElementById('interviewTextarea').value = text;
+                    document.getElementById('extractedInterviewText').value = text;
+                    checkInterviewReadyState();
+                }
+
+                checkReadyState();
+            } catch (err) {
+                console.error("Error al procesar PDF:", err);
+                statusEl.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
+                statusEl.className = "file-status";
+                if (stateKey === 'interview') {
+                    showInterviewError(`No se pudo leer el archivo PDF de ${label}. Asegúrate de que no esté protegido con contraseña.`);
+                } else {
+                    showError(`No se pudo leer el archivo PDF de ${label}. Asegúrate de que no esté protegido con contraseña.`);
+                }
+            }
+        }
+
+        // Extractor de PDF.js
+        async function extractTextFromPDF(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let extractedText = "";
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const content = await page.getTextContent();
+                const strings = content.items.map(item => item.str);
+                extractedText += strings.join(" ") + "\n";
+            }
+            
+            return extractedText;
+        }
+
+        // Validar si el botón de ejecutar debe habilitarse
+        function checkReadyState() {
+            const generateBtn = document.getElementById('generateBtn');
+            const model = document.getElementById('geminiModel').value;
+            const hasCV = state.texts.cv.trim().length > 0;
+            const hasPDA = state.texts.pda.trim().length > 0;
+
+            let hasKey = false;
+            if (model.startsWith('gpt-')) {
+                hasKey = state.openaiApiKey && state.openaiApiKey.trim().length > 0;
+            } else {
+                hasKey = state.apiKey && state.apiKey.trim().length > 0;
+            }
+
+            // Habilitar si al menos uno de los dos archivos (CV o PDA) está cargado y la API Key está configurada
+            if ((hasCV || hasPDA) && hasKey) {
+                generateBtn.removeAttribute('disabled');
+                document.getElementById('welcomeAlert').style.display = 'none';
+            } else {
+                generateBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Reiniciar Prompt
+        function resetPrompt() {
+            if (confirm("¿Estás seguro de que deseas restaurar las instrucciones originales del prompt?")) {
+                document.getElementById('promptTemplate').value = defaultPrompt;
+            }
+        }
+
+        // Funciones de Alertas
+        function showError(msg) {
+            const errorAlert = document.getElementById('errorAlert');
+            document.getElementById('errorText').innerHTML = msg;
+            errorAlert.style.display = 'flex';
+            // Scroll a la alerta
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Ocultar alerta de error
+        function hideError() {
+            document.getElementById('errorAlert').style.display = 'none';
+        }
+
+        // Toggle Ayuda Modal
+        function toggleHelpModal() {
+            const modal = document.getElementById('helpModal');
+            modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Iniciar Análisis de Candidato
+        async function startAnalysis() {
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const generateBtn = document.getElementById('generateBtn');
+            const resultsPanel = document.getElementById('resultsPanel');
+
+            hideError();
+            resultsPanel.style.display = 'none';
+            progressContainer.style.display = 'block';
+            generateBtn.setAttribute('disabled', 'true');
+
+            // Resetear pasos de progreso visual
+            resetProgressSteps();
+
+            try {
+                // Paso 1: Lectura de PDFs completada
+                updateProgress(25, 'step1', 'step2');
+                await sleep(50); // Pausa mínima para fluidez de UI
+
+                // Paso 2: Extracción de textos
+                updateProgress(50, 'step2', 'step3');
+                await sleep(50);
+
+                // Paso 3: Consultando a Gemini
+                updateProgress(75, 'step3');
+                
+                // Preparar payload para API
+                const customPrompt = document.getElementById('promptTemplate').value;
+                const model = document.getElementById('geminiModel').value;
+                
+                // Reemplazar marcadores dinámicos del prompt si existen
+                const empresaVal = document.getElementById('inputEmpresa').value.trim() || 'CUN';
+                const cargoVal = document.getElementById('inputCargo').value.trim() || 'Director de Relacionamiento Externo';
+                
+                let processedPrompt = customPrompt
+                    .replace(/\[INSERTAR NOMBRE DEL CARGO\]/g, cargoVal)
+                    .replace(/\[INSERTAR NOMBRE DE LA EMPRESA\]/g, empresaVal);
+                
+                let insumosText = "";
+                let index = 1;
+                if (state.texts.pda && state.texts.pda.trim().length > 0) {
+                    insumosText += `${index}. TEXTO DEL PDA (PERFIL CONDUCTUAL Y ENERGÍA):\n${state.texts.pda}\n\n`;
+                    index++;
+                }
+                if (state.texts.cv && state.texts.cv.trim().length > 0) {
+                    insumosText += `${index}. TEXTO DEL CV (TRAYECTORIA Y HABILIDADES):\n${state.texts.cv}\n\n`;
+                    index++;
+                }
+                if (state.texts.interview && state.texts.interview.trim().length > 0) {
+                    insumosText += `${index}. TRANSCRIPCIÓN DE LA ENTREVISTA (ALINEACIÓN VERBAL):\n${state.texts.interview}\n\n`;
+                    index++;
+                }
+                if (state.texts.extra && state.texts.extra.trim().length > 0) {
+                    insumosText += `${index}. TEXTO ADICIONAL / PERFIL DE CARGO COMPLEMENTARIO:\n${state.texts.extra}\n\n`;
+                    index++;
+                }
+
+                const finalPrompt = `
+${processedPrompt}
+
+---
+INSUMOS DEL CANDIDATO ADJUNTOS:
+${insumosText}
+`;
+
+                let reportContent = '';
+                if (model.startsWith('gpt-')) {
+                    if (!state.openaiApiKey) {
+                        throw new Error("API Key de OpenAI no configurada. Ve a la pestaña de Configuración para desbloquear y configurarla.");
+                    }
+                    reportContent = await callOpenAIAPI(state.openaiApiKey, model, finalPrompt);
+                } else {
+                    if (!state.apiKey) {
+                        throw new Error("API Key de Gemini no configurada. Ve a la pestaña de Configuración para desbloquear y configurarla.");
+                    }
+                    reportContent = await callGeminiAPI(state.apiKey, model, finalPrompt);
+                }
+                
+                state.report = reportContent;
+                document.getElementById('markdownReportContent').value = reportContent;
+
+                // Paso 4: Finalizado
+                updateProgress(100, 'step4');
+                document.getElementById('step3').classList.add('completed');
+                document.getElementById('step3').classList.remove('active');
+                document.getElementById('step4').classList.add('completed');
+
+                // Renderizar reporte en HTML
+                renderMarkdownToHTML(reportContent);
+
+                // Intentar extraer el Nombre del Candidato y el % de match del markdown generado
+                extractMetadataFromReport(reportContent);
+
+                // Mostrar Panel de Resultados
+                await sleep(500);
+                resultsPanel.style.display = 'block';
+                resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (err) {
+                console.error(err);
+                let displayError = err.message || 'Error de comunicación con la API.';
+                
+                // Detectar posible error de CORS/Red con OpenAI
+                if (model.startsWith('gpt-') && 
+                    (err.name === 'TypeError' || 
+                     displayError.includes('fetch') || 
+                     displayError.includes('NetworkError') || 
+                     displayError.includes('failed') ||
+                     displayError.includes('Failed to fetch'))) {
+                    displayError = `
+                        <strong>Error de Red / CORS con OpenAI (ChatGPT):</strong><br>
+                        El navegador bloqueó la petición a la API de OpenAI. Por motivos de seguridad (evitar filtración de claves API), OpenAI no permite llamadas directas desde páginas web locales en modo archivo (CORS).<br><br>
+                        <strong>Soluciones alternativas para solucionar esto:</strong>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem; text-align: left;">
+                            <li><strong>1. Usar Google Gemini (Recomendado):</strong> Gemini permite llamadas directas desde el navegador local. Selecciona un modelo de Gemini en la barra de configuración y funcionará de inmediato.</li>
+                            <li><strong>2. Ejecutar el Servidor Proxy Local:</strong> Abre una consola en la carpeta de este proyecto y ejecuta <code>node server.js</code>. Luego abre tu navegador en <a href="http://localhost:3000" target="_blank" style="color: var(--primary); font-weight: bold;">http://localhost:3000</a> para usarlo de forma segura con ChatGPT.</li>
+                            <li><strong>3. Usar una extensión de CORS:</strong> Instala en tu navegador una extensión de bypass CORS (ej. <em>"Allow CORS: Access-Control-Allow-Origin"</em>) y actívala temporalmente para esta pestaña.</li>
+                        </ul>
+                    `;
+                } else {
+                    displayError = `<b>Error durante la generación:</b> ${displayError}<br>Valida que tu API Key sea correcta, tengas saldo en tu cuenta o conexión a internet.`;
+                }
+                
+                showError(displayError);
+                progressContainer.style.display = 'none';
+            } finally {
+                generateBtn.removeAttribute('disabled');
+            }
+        }
+
+        // Llamado a API de Gemini
+        async function callGeminiAPI(apiKey, model, prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.2,
+                        topP: 0.95
+                    }
+                })
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                const errMsg = errorData.error?.message || response.statusText;
+                throw new Error(`API Gemini respondió con error: ${errMsg}`);
+            }
+
+            const data = await response.json();
+            const textResult = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            
+            if (!textResult) {
+                throw new Error("No se recibió respuesta o texto del modelo Gemini.");
+            }
+
+            return textResult;
+        }
+
+        // Parseador simple de Markdown a HTML para previsualización bonita
+        function renderMarkdownToHTML(md) {
+            let html = md;
+            
+            // Reemplazar saltos de línea y formatear
+            // Encabezados
+            html = html.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
+            html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
+            html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+            
+            // Negritas
+            html = html.replace(/\*\*(.*?)\*\"/g, '<strong>$1</strong>');
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            
+            // Citas / Blockquotes
+            html = html.replace(/^> (.*?)$/gm, '<blockquote>$1</blockquote>');
+            
+            // Listas (tanto con asterisco como con guion)
+            html = html.replace(/^[\-\*]\s+(.*?)$/gm, '<li>$1</li>');
+            // Agrupar li en ul, ignorando saltos de línea intermedios
+            html = html.replace(/(<li>[\s\S]*?<\/li>)(?:\s*(<li>[\s\S]*?<\/li>))*/g, '<ul>$&</ul>');
+            
+            // Tablas (formatear si existen tablas markdown simples)
+            html = html.replace(/\|(.+)\|/g, (match, content) => {
+                const cells = content.split('|').map(c => `<td>${c.trim()}</td>`).join('');
+                return `<tr>${cells}</tr>`;
+            });
+            // Limpiar separadores de tabla markdown (|---|---|)
+            html = html.replace(/<tr>(?:<td>-+\s*<\/td>)+<\/tr>/g, '');
+            // Agrupar tr en table
+            html = html.replace(/(<tr>[\s\S]*?<\/tr>)(?:\s*(<tr>[\s\S]*?<\/tr>))*/g, '<table>$&</table>');
+
+            // Párrafos simples (donde no hay etiquetas html en la línea)
+            html = html.split('\n').map(line => {
+                if (line.trim() === '') return '';
+                if (line.startsWith('<h') || line.startsWith('<ul') || line.startsWith('<ol') || line.startsWith('<li') || line.startsWith('<block') || line.startsWith('<tab') || line.startsWith('<tr') || line.startsWith('<table') || line.startsWith('</table')) {
+                    return line;
+                }
+                return `<p>${line}</p>`;
+            }).join('\n');
+
+            document.getElementById('htmlReportContent').innerHTML = html;
+        }
+
+        // Extraer Nombre del Candidato y Match % para animar el Gauge superior
+        function extractMetadataFromReport(md) {
+            // Extraer nombre del candidato (habitualmente en el título H1: # INFORME o en **Candidato:** Paula Andrea Osorio)
+            let name = "Candidato Evaluado";
+            const nameMatch = md.match(/Candidato:\s*\*\*?([^\n\*]+)\*\*?/i) || md.match(/#\s*INFORME[^-]*-\s*([^\n]+)/i) || md.match(/Informe de.*-\s*([^\n]+)/i);
+            if (nameMatch && nameMatch[1]) {
+                name = nameMatch[1].trim();
+            } else {
+                // Alternativa: buscar el primer nombre que aparezca en el CV
+                const firstLines = (state.texts.cv || "").substring(0, 100).replace(/\n/g, ' ');
+                // Intentar extraer el primer nombre destacado
+                const words = firstLines.trim().split(/\s+/).slice(0, 4).join(' ');
+                if (words.length > 3) name = words;
+            }
+            document.getElementById('candidatoNombre').innerText = name;
+            
+            // Actualizar cargo en la tarjeta de resultados
+            const cargoVal = document.getElementById('inputCargo').value.trim() || 'Director de Relacionamiento Externo';
+            const cargoSubtextEl = document.getElementById('cargoSubtext');
+            if (cargoSubtextEl) {
+                cargoSubtextEl.innerText = cargoVal;
+            }
+
+            // Extraer porcentaje de match
+            let percentage = 85; // Valor predeterminado en caso de fallo de regex
+            
+            // Buscar patrones como "Match Consolidado General", "Match Consolidado", "Match General", etc.
+            const pctMatch = md.match(/Match Consolidado General:?\*\*?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/Match Consolidado:?\*\*?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/Match General:?\*\*?\s*\[?(\d+)%?\]?/i) || 
+                             md.match(/Match General:?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/Porcentaje de Match:?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/(\d+)%\s*de match/i) ||
+                             md.match(/match general del\s*(\d+)%/i);
+
+            if (pctMatch && pctMatch[1]) {
+                percentage = parseInt(pctMatch[1]);
+            }
+
+            // Guardar para el módulo de Match
+            state.matchActive = true;
+            state.mainCandidateName = name;
+            state.mainCandidateScore = percentage;
+            
+            animateGauge(percentage);
+        }
+
+        // Animación del Gauge circular de Match %
+        function animateGauge(val) {
+            const circle = document.getElementById('gaugeVal');
+            const text = document.getElementById('gaugeText');
+            
+            // El perímetro del círculo con r=40 es 2 * PI * 40 ≈ 251.2
+            const maxDash = 251.2;
+            const offset = maxDash - (val / 100) * maxDash;
+            
+            // Animar el trazo
+            circle.style.strokeDashoffset = offset;
+            
+            // Animar el número en texto
+            let current = 0;
+            const duration = 1000; // 1 segundo
+            const stepTime = 15;
+            const steps = duration / stepTime;
+            const increment = val / steps;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= val) {
+                    current = val;
+                    clearInterval(timer);
+                }
+                text.innerText = `${Math.round(current)}%`;
+            }, stepTime);
+
+            // Cambiar colores dinámicamente según el match
+            const subtext = document.getElementById('matchSubtext');
+            if (val >= 85) {
+                circle.style.stroke = "var(--primary)";
+                subtext.innerHTML = `<span style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Compatibilidad Sobresaliente (${val}%)</span> - Recomendado para contratación directa.`;
+            } else if (val >= 70) {
+                circle.style.stroke = "var(--accent)";
+                subtext.innerHTML = `<span style="color: #6b8e23; font-weight: 600;"><i class="fa-solid fa-circle-exclamation"></i> Compatibilidad Aceptable (${val}%)</span> - Requiere plan de desarrollo a corto plazo.`;
+            } else {
+                circle.style.stroke = "#d97706";
+                subtext.innerHTML = `<span style="color: #d97706; font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Compatibilidad Baja (${val}%)</span> - Brechas significativas identificadas.`;
+            }
+        }
+
+        // Navegación de pestañas (Tabs)
+        function switchTab(evt, tabName) {
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            const btns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
+            }
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Progreso UI
+        function updateProgress(percentage, activeStepId, nextStepId) {
+            const bar = document.getElementById('progressBarFill');
+            bar.style.width = `${percentage}%`;
+            
+            if (activeStepId) {
+                const currentEl = document.getElementById(activeStepId);
+                currentEl.classList.add('completed');
+                currentEl.classList.remove('active');
+            }
+            if (nextStepId) {
+                document.getElementById(nextStepId).classList.add('active');
+            }
+        }
+
+        function resetProgressSteps() {
+            document.getElementById('progressBarFill').style.width = '0%';
+            const items = document.getElementsByClassName('step-item');
+            for (let i = 0; i < items.length; i++) {
+                items[i].classList.remove('active', 'completed');
+            }
+            document.getElementById('step1').classList.add('active');
+        }
+
+        // Copiar reporte al portapapeles
+        function copyReport() {
+            const content = document.getElementById('markdownReportContent').value;
+            navigator.clipboard.writeText(content)
+                .then(() => {
+                    alert("Reporte copiado en formato Markdown. Listo para pegar.");
+                })
+                .catch(err => {
+                    alert("No se pudo copiar el reporte: " + err);
+                });
+        }
+
+        // Descarga de archivo de Microsoft Word (.doc compatible)
+        function downloadWordDoc() {
+            const rawHtml = document.getElementById('htmlReportContent').innerHTML;
+            const candidateName = document.getElementById('candidatoNombre').innerText.replace(/\s+/g, '_');
+            
+            const documentHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>Informe de Fit Competencial</title>
+                <style>
+                    body {
+                        font-family: 'Arial', sans-serif;
+                        color: #1f2937;
+                        line-height: 1.5;
+                        padding: 1.5in 1in 1in 1in;
+                    }
+                    h1 {
+                        color: #005f24;
+                        font-size: 20pt;
+                        border-bottom: 2px solid #008f39;
+                        padding-bottom: 5px;
+                        margin-top: 24pt;
+                        margin-bottom: 12pt;
+                        font-family: 'Arial Black', sans-serif;
+                    }
+                    h2 {
+                        color: #005f24;
+                        font-size: 14pt;
+                        border-bottom: 1px solid #e5e7eb;
+                        padding-bottom: 3px;
+                        margin-top: 18pt;
+                        margin-bottom: 8pt;
+                    }
+                    h3 {
+                        color: #1f2937;
+                        font-size: 12pt;
+                        margin-top: 12pt;
+                        margin-bottom: 6pt;
+                    }
+                    p {
+                        margin-bottom: 8pt;
+                        text-align: justify;
+                        font-size: 11pt;
+                    }
+                    ul, ol {
+                        margin-bottom: 10pt;
+                        margin-left: 20px;
+                    }
+                    li {
+                        margin-bottom: 4pt;
+                        font-size: 11pt;
+                    }
+                    blockquote {
+                        margin: 10pt 0;
+                        padding: 6pt 12pt;
+                        background-color: #f3f4f6;
+                        border-left: 4px solid #8dc63f;
+                        color: #4b5563;
+                        font-style: italic;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 15pt;
+                    }
+                    th, td {
+                        border: 1px solid #d1d5db;
+                        padding: 8px;
+                        font-size: 10pt;
+                        text-align: left;
+                    }
+                    th {
+                        background-color: #e6f4ea;
+                        color: #005f24;
+                        font-weight: bold;
+                    }
+                </style>
+            </head>
+            <body>
+                ${rawHtml}
+                <a id="back-to-presentation-fab" href="../../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+</body>
+            </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + documentHtml], {
+                type: 'application/msword;charset=utf-8'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Informe_Desarrollo_${candidateName}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ==========================================
+        // NUEVAS FUNCIONES PARA MÓDULO DE ENTREVISTA
+        // ==========================================
+
+        function checkInterviewReadyState() {
+            const generateInterviewBtn = document.getElementById('generateInterviewBtn');
+            const model = document.getElementById('geminiModel').value;
+            const hasInterview = state.texts.interview && state.texts.interview.trim().length > 0;
+
+            let hasKey = false;
+            if (model.startsWith('gpt-')) {
+                hasKey = state.openaiApiKey && state.openaiApiKey.trim().length > 0;
+            } else {
+                hasKey = state.apiKey && state.apiKey.trim().length > 0;
+            }
+
+            if (hasInterview && hasKey) {
+                generateInterviewBtn.removeAttribute('disabled');
+                const welcomeAlert = document.getElementById('welcomeInterviewAlert');
+                if (welcomeAlert) welcomeAlert.style.display = 'none';
+            } else {
+                generateInterviewBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Iniciar Análisis de Entrevista
+        async function startInterviewAnalysis() {
+            const progressContainer = document.getElementById('progressContainerInterview');
+            const progressBarFill = document.getElementById('progressBarFillInterview');
+            const generateInterviewBtn = document.getElementById('generateInterviewBtn');
+            const resultsPanel = document.getElementById('resultsPanelInterview');
+
+            hideInterviewError();
+            resultsPanel.style.display = 'none';
+            progressContainer.style.display = 'block';
+            generateInterviewBtn.setAttribute('disabled', 'true');
+
+            // Resetear pasos de progreso visual
+            resetInterviewProgressSteps();
+
+            try {
+                // Paso 1: Lectura de insumos completada
+                updateInterviewProgress(25, 'stepInterview1', 'stepInterview2');
+                await sleep(50); // Pausa mínima para fluidez de UI
+
+                // Paso 2: Extracción / Procesar
+                updateInterviewProgress(50, 'stepInterview2', 'stepInterview3');
+                await sleep(50);
+
+                // Paso 3: Consultando a IA
+                updateInterviewProgress(75, 'stepInterview3');
+                
+                // Preparar payload para API
+                const customPrompt = document.getElementById('promptTemplateInterview').value;
+                const model = document.getElementById('geminiModel').value;
+                
+                // Reemplazar marcadores dinámicos si existen
+                const finalPrompt = `
+${customPrompt}
+
+---
+INSUMOS ADJUNTOS:
+1. TRANSCRIPCIÓN DE LA ENTREVISTA:
+${state.texts.interview}
+
+${state.texts.cv ? `2. CV DEL CANDIDATO (TRAYECTORIA Y HABILIDADES):\n${state.texts.cv}` : ''}
+
+${state.texts.pda ? `3. PDA DEL CANDIDATO (PERFIL CONDUCTUAL Y ENERGÍA):\n${state.texts.pda}` : ''}
+`;
+
+                let reportContent = '';
+                if (model.startsWith('gpt-')) {
+                    if (!state.openaiApiKey) {
+                        throw new Error("API Key de OpenAI no configurada. Ve a la pestaña de Configuración para desbloquear y configurarla.");
+                    }
+                    reportContent = await callOpenAIAPI(state.openaiApiKey, model, finalPrompt);
+                } else {
+                    if (!state.apiKey) {
+                        throw new Error("API Key de Gemini no configurada. Ve a la pestaña de Configuración para desbloquear y configurarla.");
+                    }
+                    reportContent = await callGeminiAPI(state.apiKey, model, finalPrompt);
+                }
+                
+                state.interviewReport = reportContent;
+                document.getElementById('markdownReportContentInterview').value = reportContent;
+
+                // Paso 4: Finalizado
+                updateInterviewProgress(100, 'stepInterview4');
+                document.getElementById('stepInterview3').classList.add('completed');
+                document.getElementById('stepInterview3').classList.remove('active');
+                document.getElementById('stepInterview4').classList.add('completed');
+
+                // Renderizar reporte en HTML
+                renderInterviewMarkdownToHTML(reportContent);
+
+                // Extraer metadata del reporte
+                extractInterviewMetadata(reportContent);
+
+                // Mostrar Panel de Resultados
+                await sleep(500);
+                resultsPanel.style.display = 'block';
+                resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (err) {
+                console.error(err);
+                let displayError = err.message || 'Error de comunicación con la API.';
+                
+                if (model.startsWith('gpt-') && 
+                    (err.name === 'TypeError' || 
+                     displayError.includes('fetch') || 
+                     displayError.includes('NetworkError') || 
+                     displayError.includes('failed') ||
+                     displayError.includes('Failed to fetch'))) {
+                    displayError = `
+                        <strong>Error de Red / CORS con OpenAI (Entrevista):</strong><br>
+                        El navegador bloqueó la petición a la API de OpenAI. Por motivos de seguridad (evitar filtración de claves API), OpenAI no permite llamadas directas desde páginas web locales en modo archivo (CORS).<br><br>
+                        <strong>Soluciones alternativas para solucionar esto:</strong>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem; text-align: left;">
+                            <li><strong>1. Usar Google Gemini (Recomendado):</strong> Gemini permite llamadas directas desde el navegador local. Selecciona un modelo de Gemini en la barra de configuración y funcionará de inmediato.</li>
+                            <li><strong>2. Ejecutar el Servidor Proxy Local:</strong> Abre una consola en la carpeta de este proyecto y ejecuta <code>node server.js</code>. Luego abre tu navegador en <a href="http://localhost:3000" target="_blank" style="color: var(--primary); font-weight: bold;">http://localhost:3000</a> para usarlo de forma segura con ChatGPT.</li>
+                            <li><strong>3. Usar una extensión de CORS:</strong> Instala en tu navegador una extensión de bypass CORS (ej. <em>"Allow CORS: Access-Control-Allow-Origin"</em>) y actívala temporalmente para esta pestaña.</li>
+                        </ul>
+                    `;
+                } else {
+                    displayError = `<b>Error durante la generación:</b> ${displayError}<br>Valida que tu API Key sea correcta, tengas saldo en tu cuenta o conexión a internet.`;
+                }
+                
+                showInterviewError(displayError);
+                progressContainer.style.display = 'none';
+            } finally {
+                generateInterviewBtn.removeAttribute('disabled');
+            }
+        }
+
+        // Progreso UI para Entrevista
+        function updateInterviewProgress(percentage, activeStepId, nextStepId) {
+            const bar = document.getElementById('progressBarFillInterview');
+            bar.style.width = `${percentage}%`;
+            
+            if (activeStepId) {
+                const currentEl = document.getElementById(activeStepId);
+                currentEl.classList.add('completed');
+                currentEl.classList.remove('active');
+            }
+            if (nextStepId) {
+                document.getElementById(nextStepId).classList.add('active');
+            }
+        }
+
+        function resetInterviewProgressSteps() {
+            document.getElementById('progressBarFillInterview').style.width = '0%';
+            const items = document.querySelectorAll('#tabInterviewContent .step-item');
+            items.forEach(item => item.classList.remove('active', 'completed'));
+            document.getElementById('stepInterview1').classList.add('active');
+        }
+
+        // Renderizado Markdown a HTML para Entrevista
+        function renderInterviewMarkdownToHTML(md) {
+            let html = md;
+            
+            // Reemplazar saltos de línea y formatear
+            html = html.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
+            html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
+            html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+            
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^> (.*?)$/gm, '<blockquote>$1</blockquote>');
+            
+            // Listas (tanto con asterisco como con guion)
+            html = html.replace(/^[\-\*]\s+(.*?)$/gm, '<li>$1</li>');
+            // Agrupar li en ul, ignorando saltos de línea intermedios
+            html = html.replace(/(<li>[\s\S]*?<\/li>)(?:\s*(<li>[\s\S]*?<\/li>))*/g, '<ul>$&</ul>');
+            
+            // Tablas (formatear si existen tablas markdown simples)
+            html = html.replace(/\|(.+)\|/g, (match, content) => {
+                const cells = content.split('|').map(c => `<td>${c.trim()}</td>`).join('');
+                return `<tr>${cells}</tr>`;
+            });
+            // Limpiar separadores de tabla markdown (|---|---|)
+            html = html.replace(/<tr>(?:<td>-+\s*<\/td>)+<\/tr>/g, '');
+            // Agrupar tr en table
+            html = html.replace(/(<tr>[\s\S]*?<\/tr>)(?:\s*(<tr>[\s\S]*?<\/tr>))*/g, '<table>$&</table>');
+
+            html = html.split('\n').map(line => {
+                if (line.trim() === '') return '';
+                if (line.startsWith('<h') || line.startsWith('<ul') || line.startsWith('<ol') || line.startsWith('<li') || line.startsWith('<block') || line.startsWith('<tab') || line.startsWith('<tr') || line.startsWith('<table') || line.startsWith('</table')) {
+                    return line;
+                }
+                return `<p>${line}</p>`;
+            }).join('\n');
+
+            document.getElementById('htmlReportContentInterview').innerHTML = html;
+        }
+
+        // Extraer metadata del reporte de Entrevista
+        function extractInterviewMetadata(md) {
+            // Nombre del candidato
+            let name = "Candidato Evaluado";
+            const nameMatch = md.match(/Informe de.*-\s*([^\n]+)/i) || md.match(/INFORME DE ANÁLISIS DE ENTREVISTA\s*-\s*\*?([^\n\*]+)\*?/i) || md.match(/Candidato:\s*\*?([^\n\*]+)\*?/i);
+            if (nameMatch && nameMatch[1]) {
+                name = nameMatch[1].trim();
+            } else if (state.mainCandidateName) {
+                name = state.mainCandidateName;
+            }
+            document.getElementById('interviewCandidateName').innerText = name;
+
+            // Extraer porcentaje de alineación/desempeño verbal
+            let percentage = 80; // Default
+            const pctMatch = md.match(/Score de Alineación Cultural:?\*\*?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/Alineación Cultural:?\*\*?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/Score de Pensamiento Crítico Verbal:?\*\*?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/(\d+)%\s*de alineación/i) ||
+                             md.match(/(\d+)%\s*de score/i);
+
+            if (pctMatch && pctMatch[1]) {
+                percentage = parseInt(pctMatch[1]);
+            }
+            
+            animateInterviewGauge(percentage);
+        }
+
+        // Animación del Gauge circular de Entrevista
+        function animateInterviewGauge(val) {
+            const circle = document.getElementById('gaugeValInterview');
+            const text = document.getElementById('gaugeTextInterview');
+            
+            const maxDash = 251.2;
+            const offset = maxDash - (val / 100) * maxDash;
+            
+            circle.style.strokeDashoffset = offset;
+            
+            let current = 0;
+            const duration = 1000;
+            const stepTime = 15;
+            const steps = duration / stepTime;
+            const increment = val / steps;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= val) {
+                    current = val;
+                    clearInterval(timer);
+                }
+                text.innerText = `${Math.round(current)}%`;
+            }, stepTime);
+
+            const subtext = document.getElementById('matchSubtextInterview');
+            if (val >= 85) {
+                circle.style.stroke = "var(--primary)";
+                subtext.innerHTML = `<span style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Desempeño Sobresaliente (${val}%)</span> - Alineación excelente con la filosofía CUN.`;
+            } else if (val >= 70) {
+                circle.style.stroke = "var(--accent)";
+                subtext.innerHTML = `<span style="color: #6b8e23; font-weight: 600;"><i class="fa-solid fa-circle-exclamation"></i> Desempeño Favorable (${val}%)</span> - Buena comunicación, con brechas de mentalidad digital o alineación cultural a trabajar.`;
+            } else {
+                circle.style.stroke = "#d97706";
+                subtext.innerHTML = `<span style="color: #d97706; font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Desempeño Moderado/Bajo (${val}%)</span> - Se perciben brechas discursivas o falta de alineación cultural.`;
+            }
+        }
+
+        // Navegación de sub-pestañas de Entrevista
+        function switchInterviewTab(evt, tabName) {
+            const contents = document.querySelectorAll('#resultsPanelInterview .tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const btns = document.querySelectorAll('#resultsPanelInterview .tab-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Copiar reporte de Entrevista al portapapeles
+        function copyInterviewReport() {
+            const content = document.getElementById('markdownReportContentInterview').value;
+            if (!content) {
+                alert("No hay reporte generado para copiar.");
+                return;
+            }
+            navigator.clipboard.writeText(content)
+                .then(() => {
+                    alert("Reporte de Entrevista copiado en formato Markdown.");
+                })
+                .catch(err => {
+                    alert("No se pudo copiar el reporte: " + err);
+                });
+        }
+
+        // Descarga de archivo Word para Entrevista
+        function downloadInterviewWordDoc() {
+            const rawHtml = document.getElementById('htmlReportContentInterview').innerHTML;
+            const candidateName = document.getElementById('interviewCandidateName').innerText.replace(/\s+/g, '_');
+            
+            const documentHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>Informe de Análisis de Entrevista</title>
+                <style>
+                    body {
+                        font-family: 'Arial', sans-serif;
+                        color: #1f2937;
+                        line-height: 1.5;
+                        padding: 1.5in 1in 1in 1in;
+                    }
+                    h1 {
+                        color: #005f24;
+                        font-size: 20pt;
+                        border-bottom: 2px solid #008f39;
+                        padding-bottom: 5px;
+                        margin-top: 24pt;
+                        margin-bottom: 12pt;
+                        font-family: 'Arial Black', sans-serif;
+                    }
+                    h2 {
+                        color: #005f24;
+                        font-size: 14pt;
+                        border-bottom: 1px solid #e5e7eb;
+                        padding-bottom: 3px;
+                        margin-top: 18pt;
+                        margin-bottom: 8pt;
+                    }
+                    h3 {
+                        color: #1f2937;
+                        font-size: 12pt;
+                        margin-top: 12pt;
+                        margin-bottom: 6pt;
+                    }
+                    p {
+                        margin-bottom: 8pt;
+                        text-align: justify;
+                        font-size: 11pt;
+                    }
+                    ul, ol {
+                        margin-bottom: 10pt;
+                        margin-left: 20px;
+                    }
+                    li {
+                        margin-bottom: 4pt;
+                        font-size: 11pt;
+                    }
+                    blockquote {
+                        margin: 10pt 0;
+                        padding: 6pt 12pt;
+                        background-color: #f3f4f6;
+                        border-left: 4px solid #8dc63f;
+                        color: #4b5563;
+                        font-style: italic;
+                    }
+                </style>
+            </head>
+            <body>
+                ${rawHtml}
+                <a id="back-to-presentation-fab" href="../../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+</body>
+            </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + documentHtml], {
+                type: 'application/msword;charset=utf-8'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Informe_Entrevista_${candidateName}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Errores de Entrevista
+        function showInterviewError(msg) {
+            const errorAlert = document.getElementById('errorInterviewAlert');
+            document.getElementById('errorInterviewText').innerHTML = msg;
+            errorAlert.style.display = 'flex';
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideInterviewError() {
+            const errorAlert = document.getElementById('errorInterviewAlert');
+            if (errorAlert) errorAlert.style.display = 'none';
+        }
+
+        // Resetear prompt de entrevista
+        function resetInterviewPrompt() {
+            if (confirm("¿Estás seguro de que deseas restaurar las instrucciones originales del prompt de entrevista?")) {
+                document.getElementById('promptTemplateInterview').value = defaultInterviewPrompt;
+            }
+        }
+
+        // Función de utilidad Sleep
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // ==========================================
+        // NUEVAS FUNCIONES PARA MÓDULO DE MATCH
+        // ==========================================
+
+        // Configuración de eventos drag and drop y carga para Match
+        function setupMatchFileHandlers(inputId, zoneId, stateKey, statusId, label) {
+            const input = document.getElementById(inputId);
+            const zone = document.getElementById(zoneId);
+            const statusEl = document.getElementById(statusId);
+
+            // Click para buscar archivo
+            zone.addEventListener('click', () => input.click());
+
+            // Efectos de arrastre
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('dragover');
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('dragover');
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    input.files = e.dataTransfer.files;
+                    processMatchFile(input.files[0], stateKey, statusEl, label);
+                }
+            });
+
+            input.addEventListener('change', () => {
+                if (input.files.length > 0) {
+                    processMatchFile(input.files[0], stateKey, statusEl, label);
+                }
+            });
+        }
+
+        // Procesar y extraer texto del PDF para Match
+        async function processMatchFile(file, stateKey, statusEl, label) {
+            if (!file) return;
+
+            if (file.type !== "application/pdf") {
+                showMatchError(`El archivo de ${label} debe ser un formato PDF válido.`);
+                return;
+            }
+
+            // Mostrar cargando
+            statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size: 0.75rem;"></i> Procesando...`;
+            statusEl.className = "file-status";
+            hideMatchError();
+
+            try {
+                const text = await extractTextFromPDF(file);
+                state.matchTexts[stateKey] = text;
+                state.matchFiles[stateKey] = file;
+                
+                // Mostrar palabras contadas
+                const wordsCount = text.trim().split(/\s+/).length;
+                statusEl.innerHTML = `<i class="fa-solid fa-check"></i> ${file.name.substring(0, 15)}... (${wordsCount} palabras)`;
+                statusEl.classList.add('loaded');
+
+                // Poner el texto en el área de depuración
+                if (stateKey === 'pda1') document.getElementById('extractedMatchPDA1Text').value = text;
+                if (stateKey === 'pda2') document.getElementById('extractedMatchPDA2Text').value = text;
+
+                checkMatchReadyState();
+            } catch (err) {
+                console.error("Error al procesar PDF de Match:", err);
+                statusEl.innerHTML = `<i class="fa-solid fa-xmark"></i> Error`;
+                statusEl.className = "file-status";
+                showMatchError(`No se pudo leer el archivo PDF de ${label}. Asegúrate de que no esté protegido con contraseña.`);
+            }
+        }
+
+        // Alternar pestañas principales
+        function switchMainTab(tabId) {
+            // Desactivar todos los botones de tab
+            document.querySelectorAll('.main-nav-btn').forEach(btn => btn.classList.remove('active'));
+            // Desactivar todos los contenidos de tab
+            document.querySelectorAll('.main-tab-content').forEach(content => content.classList.remove('active'));
+
+            // Activar el seleccionado
+            if (tabId === 'individual') {
+                document.getElementById('mainAnalysisTabBtn').classList.add('active');
+                document.getElementById('tabIndividualContent').classList.add('active');
+            } else if (tabId === 'interview') {
+                document.getElementById('interviewTabBtn').classList.add('active');
+                document.getElementById('tabInterviewContent').classList.add('active');
+            } else if (tabId === 'match') {
+                document.getElementById('compatibilityMatchTabBtn').classList.add('active');
+                document.getElementById('tabMatchContent').classList.add('active');
+                
+                // Actualizar UI del match según el estado del candidato principal
+                updateMatchStatusUI();
+            } else if (tabId === 'config') {
+                document.getElementById('compatibilityConfigTabBtn').classList.add('active');
+                document.getElementById('tabConfigContent').classList.add('active');
+            }
+        }
+
+        // Actualizar la interfaz de Match basada en si el candidato principal está analizado
+        function updateMatchStatusUI() {
+            if (state.matchActive && state.report.trim().length > 0) {
+                document.getElementById('matchAlertNoCandidate').style.display = 'none';
+                document.getElementById('matchCandidateActiveCard').style.display = 'flex';
+                document.getElementById('matchInterface').style.display = 'flex';
+                
+                // Colocar datos del candidato principal
+                document.getElementById('matchActiveCandidateName').innerText = state.mainCandidateName;
+                document.getElementById('matchActiveAvatar').innerText = state.mainCandidateName.substring(0, 1).toUpperCase();
+                
+                const scoreText = state.mainCandidateScore ? `Match Inicial: ${state.mainCandidateScore}%` : 'Candidato Analizado';
+                document.getElementById('matchActiveScore').innerHTML = `<i class="fa-solid fa-award"></i> ${scoreText}`;
+                
+                checkMatchReadyState();
+            } else {
+                document.getElementById('matchAlertNoCandidate').style.display = 'block';
+                document.getElementById('matchCandidateActiveCard').style.display = 'none';
+                document.getElementById('matchInterface').style.display = 'none';
+            }
+        }
+
+        // Habilitar botón de ejecutar match
+        function checkMatchReadyState() {
+            const generateMatchBtn = document.getElementById('generateMatchBtn');
+            const model = document.getElementById('geminiModel').value;
+            const hasPDA1 = state.matchTexts.pda1.trim().length > 0;
+            const hasPDA2 = state.matchTexts.pda2.trim().length > 0;
+            const hasMainCandidate = state.matchActive;
+
+            let hasKey = false;
+            if (model.startsWith('gpt-')) {
+                hasKey = state.openaiApiKey && state.openaiApiKey.trim().length > 0;
+            } else {
+                hasKey = state.apiKey && state.apiKey.trim().length > 0;
+            }
+
+            // Habilitar si al menos uno de los dos PDA está cargado
+            if ((hasPDA1 || hasPDA2) && hasKey && hasMainCandidate) {
+                generateMatchBtn.removeAttribute('disabled');
+            } else {
+                generateMatchBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Resetear prompt de match
+        function resetMatchPrompt() {
+            if (confirm("¿Estás seguro de que deseas restaurar las instrucciones originales del prompt de sinergia?")) {
+                document.getElementById('promptTemplateMatch').value = defaultMatchPrompt;
+            }
+        }
+
+        // Errores de Match
+        function showMatchError(msg) {
+            const errorAlert = document.getElementById('errorMatchAlert');
+            document.getElementById('errorMatchText').innerHTML = msg;
+            errorAlert.style.display = 'flex';
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideMatchError() {
+            document.getElementById('errorMatchAlert').style.display = 'none';
+        }
+
+        // Iniciar Análisis de Sinergia (Match)
+        async function startMatchAnalysis() {
+            const progressContainer = document.getElementById('progressContainerMatch');
+            const progressBarFill = document.getElementById('progressBarFillMatch');
+            const generateMatchBtn = document.getElementById('generateMatchBtn');
+            const resultsPanel = document.getElementById('resultsPanelMatch');
+
+            hideMatchError();
+            resultsPanel.style.display = 'none';
+            progressContainer.style.display = 'block';
+            generateMatchBtn.setAttribute('disabled', 'true');
+
+            // Resetear pasos de progreso visual de match
+            resetMatchProgressSteps();
+
+            try {
+                // Paso 1: Lectura de PDFs
+                updateMatchProgress(25, 'stepMatch1', 'stepMatch2');
+                await sleep(50); // Pausa mínima para fluidez de UI
+
+                // Paso 2: Extracción de textos
+                updateMatchProgress(50, 'stepMatch2', 'stepMatch3');
+                await sleep(50);
+
+                // Paso 3: Consultando a Gemini
+                updateMatchProgress(75, 'stepMatch3');
+                
+                // Preparar prompt
+                const template = document.getElementById('promptTemplateMatch').value;
+                const model = document.getElementById('geminiModel').value; // Usar el mismo modelo configurado
+                
+                let colab1Section = '';
+                if (state.matchTexts.pda1.trim().length > 0) {
+                    colab1Section = `- PDA de Colaborador/Líder 1:\n${state.matchTexts.pda1}`;
+                }
+
+                let colab2Section = '';
+                if (state.matchTexts.pda2.trim().length > 0) {
+                    colab2Section = `- PDA de Colaborador/Líder 2:\n${state.matchTexts.pda2}`;
+                }
+                
+                // Reemplazar marcadores en el template
+                let finalPrompt = template
+                    .replaceAll('{CANDIDATO_PRINCIPAL_NOMBRE}', state.mainCandidateName)
+                    .replaceAll('{CANDIDATO_PRINCIPAL_REPORTE}', state.report)
+                    .replaceAll('{COLABORADOR_PDA_1}', state.matchTexts.pda1)
+                    .replaceAll('{COLABORADOR_PDA_1_SECCION}', colab1Section)
+                    .replaceAll('{COLABORADOR_PDA_2_SECCION}', colab2Section);
+
+                let matchReportContent = '';
+                if (model.startsWith('gpt-')) {
+                    if (!state.openaiApiKey) {
+                        throw new Error("API Key de OpenAI no configurada. Ve a la pestaña de Configuración para desbloquear y configurarla.");
+                    }
+                    matchReportContent = await callOpenAIAPI(state.openaiApiKey, model, finalPrompt);
+                } else {
+                    if (!state.apiKey) {
+                        throw new Error("API Key de Gemini no configurada. Ve a la pestaña de Configuración para desbloquear y configurarla.");
+                    }
+                    matchReportContent = await callGeminiAPI(state.apiKey, model, finalPrompt);
+                }
+                
+                state.matchReport = matchReportContent;
+                document.getElementById('markdownReportContentMatch').value = matchReportContent;
+
+                // Paso 4: Finalizado
+                updateMatchProgress(100, 'stepMatch4');
+                document.getElementById('stepMatch3').classList.add('completed');
+                document.getElementById('stepMatch3').classList.remove('active');
+                document.getElementById('stepMatch4').classList.add('completed');
+
+                // Renderizar reporte en HTML
+                renderMatchMarkdownToHTML(matchReportContent);
+
+                // Extraer score de sinergia
+                extractMatchMetadata(matchReportContent);
+
+                // Mostrar Panel de Resultados
+                await sleep(500);
+                resultsPanel.style.display = 'block';
+                resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } catch (err) {
+                console.error(err);
+                let displayError = err.message || 'Error de comunicación con la API.';
+                
+                // Detectar posible error de CORS/Red con OpenAI
+                if (model.startsWith('gpt-') && 
+                    (err.name === 'TypeError' || 
+                     displayError.includes('fetch') || 
+                     displayError.includes('NetworkError') || 
+                     displayError.includes('failed') ||
+                     displayError.includes('Failed to fetch'))) {
+                    displayError = `
+                        <strong>Error de Red / CORS con OpenAI (Match):</strong><br>
+                        El navegador bloqueó la petición a la API de OpenAI. Por motivos de seguridad (evitar filtración de claves API), OpenAI no permite llamadas directas desde páginas web locales en modo archivo (CORS).<br><br>
+                        <strong>Soluciones alternativas para solucionar esto:</strong>
+                        <ul style="margin-top: 0.5rem; padding-left: 1.2rem; text-align: left;">
+                            <li><strong>1. Usar Google Gemini (Recomendado):</strong> Gemini permite llamadas directas desde el navegador local. Selecciona un modelo de Gemini en la barra de configuración y funcionará de inmediato.</li>
+                            <li><strong>2. Ejecutar el Servidor Proxy Local:</strong> Abre una consola en la carpeta de este proyecto y ejecuta <code>node server.js</code>. Luego abre tu navegador en <a href="http://localhost:3000" target="_blank" style="color: var(--primary); font-weight: bold;">http://localhost:3000</a> para usarlo de forma segura con ChatGPT.</li>
+                            <li><strong>3. Usar una extensión de CORS:</strong> Instala en tu navegador una extensión de bypass CORS (ej. <em>"Allow CORS: Access-Control-Allow-Origin"</em>) y actívala temporalmente para esta pestaña.</li>
+                        </ul>
+                    `;
+                } else {
+                    displayError = `<b>Error durante la generación de Match:</b> ${displayError}`;
+                }
+                
+                showMatchError(displayError);
+                progressContainer.style.display = 'none';
+            } finally {
+                generateMatchBtn.removeAttribute('disabled');
+            }
+        }
+
+        // Progreso UI para Match
+        function updateMatchProgress(percentage, activeStepId, nextStepId) {
+            const bar = document.getElementById('progressBarFillMatch');
+            bar.style.width = `${percentage}%`;
+            
+            if (activeStepId) {
+                const currentEl = document.getElementById(activeStepId);
+                currentEl.classList.add('completed');
+                currentEl.classList.remove('active');
+            }
+            if (nextStepId) {
+                document.getElementById(nextStepId).classList.add('active');
+            }
+        }
+
+        function resetMatchProgressSteps() {
+            document.getElementById('progressBarFillMatch').style.width = '0%';
+            const items = document.querySelectorAll('#tabMatchContent .step-item');
+            items.forEach(item => item.classList.remove('active', 'completed'));
+            document.getElementById('stepMatch1').classList.add('active');
+        }
+
+        // Renderizado Markdown a HTML para Match
+        function renderMatchMarkdownToHTML(md) {
+            let html = md;
+            
+            // Reemplazar saltos de línea y formatear
+            html = html.replace(/^# (.*?)$/gm, '<h1>$1</h1>');
+            html = html.replace(/^## (.*?)$/gm, '<h2>$1</h2>');
+            html = html.replace(/^### (.*?)$/gm, '<h3>$1</h3>');
+            
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^> (.*?)$/gm, '<blockquote>$1</blockquote>');
+            
+            // Listas (tanto con asterisco como con guion)
+            html = html.replace(/^[\-\*]\s+(.*?)$/gm, '<li>$1</li>');
+            // Agrupar li en ul, ignorando saltos de línea intermedios
+            html = html.replace(/(<li>[\s\S]*?<\/li>)(?:\s*(<li>[\s\S]*?<\/li>))*/g, '<ul>$&</ul>');
+            
+            // Tablas (formatear si existen tablas markdown simples)
+            html = html.replace(/\|(.+)\|/g, (match, content) => {
+                const cells = content.split('|').map(c => `<td>${c.trim()}</td>`).join('');
+                return `<tr>${cells}</tr>`;
+            });
+            // Limpiar separadores de tabla markdown (|---|---|)
+            html = html.replace(/<tr>(?:<td>-+\s*<\/td>)+<\/tr>/g, '');
+            // Agrupar tr en table
+            html = html.replace(/(<tr>[\s\S]*?<\/tr>)(?:\s*(<tr>[\s\S]*?<\/tr>))*/g, '<table>$&</table>');
+
+            html = html.split('\n').map(line => {
+                if (line.trim() === '') return '';
+                if (line.startsWith('<h') || line.startsWith('<ul') || line.startsWith('<ol') || line.startsWith('<li') || line.startsWith('<block') || line.startsWith('<tab') || line.startsWith('<tr') || line.startsWith('<table') || line.startsWith('</table')) {
+                    return line;
+                }
+                return `<p>${line}</p>`;
+            }).join('\n');
+
+            document.getElementById('htmlReportContentMatch').innerHTML = html;
+        }
+
+        // Extraer metadata del reporte de Match
+        function extractMatchMetadata(md) {
+            // Nombres de personas comparadas
+            let names = `${state.mainCandidateName} vs Colaboradores`;
+            document.getElementById('matchTargetNames').innerText = names;
+
+            // Extraer porcentaje de sinergia
+            let percentage = 80; // Default
+            const pctMatch = md.match(/[IÍí]ndice de Sinergia Consolidado:?\*\*?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/Sinergia General:?\*\*?\s*\[?(\d+)%?\]?/i) || 
+                             md.match(/Sinergia General:?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/[IÍí]ndice de Sinergia:?\s*\[?(\d+)%?\]?/i) ||
+                             md.match(/(\d+)%\s*de sinergia/i) ||
+                             md.match(/sinergia general del\s*(\d+)%/i);
+
+            if (pctMatch && pctMatch[1]) {
+                percentage = parseInt(pctMatch[1]);
+            }
+            
+            animateMatchGauge(percentage);
+        }
+
+        // Animación del Gauge circular de Sinergia
+        function animateMatchGauge(val) {
+            const circle = document.getElementById('gaugeValMatch');
+            const text = document.getElementById('gaugeTextMatch');
+            
+            const maxDash = 251.2;
+            const offset = maxDash - (val / 100) * maxDash;
+            
+            circle.style.strokeDashoffset = offset;
+            
+            let current = 0;
+            const duration = 1000;
+            const stepTime = 15;
+            const steps = duration / stepTime;
+            const increment = val / steps;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= val) {
+                    current = val;
+                    clearInterval(timer);
+                }
+                text.innerText = `${Math.round(current)}%`;
+            }, stepTime);
+
+            const subtext = document.getElementById('matchSubtextMatch');
+            if (val >= 85) {
+                circle.style.stroke = "var(--primary)";
+                subtext.innerHTML = `<span style="color: var(--primary); font-weight: 600;"><i class="fa-solid fa-circle-check"></i> Sinergia Excelente (${val}%)</span> - Alta compatibilidad y complementariedad conductual.`;
+            } else if (val >= 70) {
+                circle.style.stroke = "var(--accent)";
+                subtext.innerHTML = `<span style="color: #6b8e23; font-weight: 600;"><i class="fa-solid fa-circle-exclamation"></i> Sinergia Favorable (${val}%)</span> - Buena dinámica de trabajo con ajustes menores.`;
+            } else {
+                circle.style.stroke = "#d97706";
+                subtext.innerHTML = `<span style="color: #d97706; font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Sinergia Moderada/Baja (${val}%)</span> - Riesgo de fricción. Requiere pautas de comunicación.`;
+            }
+        }
+
+        // Navegación de sub-pestañas de Match
+        function switchMatchTab(evt, tabName) {
+            const contents = document.querySelectorAll('#resultsPanelMatch .tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const btns = document.querySelectorAll('#resultsPanelMatch .tab-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Copiar reporte de Match al portapapeles
+        function copyMatchReport() {
+            const content = document.getElementById('markdownReportContentMatch').value;
+            navigator.clipboard.writeText(content)
+                .then(() => {
+                    alert("Reporte de Sinergia copiado en formato Markdown.");
+                })
+                .catch(err => {
+                    alert("No se pudo copiar el reporte: " + err);
+                });
+        }
+
+        function downloadMatchWordDoc() {
+            const rawHtml = document.getElementById('htmlReportContentMatch').innerHTML;
+            const candidateName = state.mainCandidateName.replace(/\s+/g, '_');
+            
+            const documentHtml = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>Reporte de Compatibilidad y Sinergia</title>
+                <style>
+                    body {
+                        font-family: 'Arial', sans-serif;
+                        color: #1f2937;
+                        line-height: 1.5;
+                        padding: 1.5in 1in 1in 1in;
+                    }
+                    h1 {
+                        color: #005f24;
+                        font-size: 20pt;
+                        border-bottom: 2px solid #008f39;
+                        padding-bottom: 5px;
+                        margin-top: 24pt;
+                        margin-bottom: 12pt;
+                        font-family: 'Arial Black', sans-serif;
+                    }
+                    h2 {
+                        color: #005f24;
+                        font-size: 14pt;
+                        border-bottom: 1px solid #e5e7eb;
+                        padding-bottom: 3px;
+                        margin-top: 18pt;
+                        margin-bottom: 8pt;
+                    }
+                    h3 {
+                        color: #1f2937;
+                        font-size: 12pt;
+                        margin-top: 12pt;
+                        margin-bottom: 6pt;
+                    }
+                    p {
+                        margin-bottom: 8pt;
+                        text-align: justify;
+                        font-size: 11pt;
+                    }
+                    ul, ol {
+                        margin-bottom: 10pt;
+                        margin-left: 20px;
+                    }
+                    li {
+                        margin-bottom: 4pt;
+                        font-size: 11pt;
+                    }
+                    blockquote {
+                        margin: 10pt 0;
+                        padding: 6pt 12pt;
+                        background-color: #f3f4f6;
+                        border-left: 4px solid #8dc63f;
+                        color: #4b5563;
+                        font-style: italic;
+                    }
+                </style>
+            </head>
+            <body>
+                ${rawHtml}
+                <a id="back-to-presentation-fab" href="../../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+</body>
+            </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + documentHtml], {
+                type: 'application/msword;charset=utf-8'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Reporte_Sinergia_${candidateName}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+
+        function unlockAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            const errorEl = document.getElementById('adminGateError');
+            
+            if (password === 'AdmiN_220625' || password === 'cUn2014') {
+                state.adminUnlocked = true;
+                errorEl.style.display = 'none';
+                document.getElementById('adminGate').style.display = 'none';
+                document.getElementById('adminConfigPanel').style.display = 'block';
+                
+                // Cargar valores actuales en inputs
+                document.getElementById('geminiApiKeyInput').value = state.apiKey || '';
+                document.getElementById('openaiApiKeyInput').value = state.openaiApiKey || '';
+                document.getElementById('openaiBaseUrlInput').value = state.openaiBaseUrl || '';
+            } else {
+                errorEl.style.display = 'flex';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        // Bloquear Panel Admin
+        function lockAdmin() {
+            state.adminUnlocked = false;
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminGateError').style.display = 'none';
+            document.getElementById('adminGate').style.display = 'flex';
+            document.getElementById('adminConfigPanel').style.display = 'none';
+        }
+
+        // Guardar API Keys en localStorage
+        function saveApiKeys() {
+            const geminiKey = document.getElementById('geminiApiKeyInput').value.trim();
+            const openaiKey = document.getElementById('openaiApiKeyInput').value.trim();
+            const openaiBaseUrl = document.getElementById('openaiBaseUrlInput').value.trim();
+            const modelVal = document.getElementById('geminiModel').value;
+            
+            state.apiKey = geminiKey;
+            state.openaiApiKey = openaiKey;
+            state.openaiBaseUrl = openaiBaseUrl;
+            
+            localStorage.setItem('cun_gemini_api_key', geminiKey);
+            localStorage.setItem('cun_openai_api_key', openaiKey);
+            localStorage.setItem('cun_openai_base_url', openaiBaseUrl);
+            localStorage.setItem('cun_selected_model', modelVal);
+            
+            // Sincronizar con la barra lateral
+            document.getElementById('sidebarGeminiKey').value = geminiKey;
+            document.getElementById('sidebarOpenaiKey').value = openaiKey;
+            document.getElementById('sidebarModel').value = modelVal;
+            syncModel(modelVal);
+            
+            alert('Configuración guardada correctamente.');
+            
+            checkReadyState();
+            checkMatchReadyState();
+            
+            // Volver a bloquear por seguridad
+            lockAdmin();
+            
+            // Redirigir a pestaña individual
+            switchMainTab('individual');
+        }
+
+        // Llamado a API de OpenAI (ChatGPT)
+        async function callOpenAIAPI(apiKey, model, prompt) {
+            let baseUrl = state.openaiBaseUrl ? state.openaiBaseUrl.trim() : '';
+            
+            // Si no hay base url configurada, pero estamos corriendo en localhost, usar el proxy local automáticamente
+            if (!baseUrl && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+                baseUrl = window.location.origin + '/api/openai/v1';
+            }
+            
+            // Si sigue vacía, usar la oficial de OpenAI
+            if (!baseUrl) {
+                baseUrl = 'https://api.openai.com/v1';
+            }
+            
+            // Asegurarnos de tener la ruta completa de completions
+            const url = baseUrl.endsWith('/chat/completions') ? baseUrl : `${baseUrl}/chat/completions`;
+            
+            console.log(`Realizando petición a: ${url}`);
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: model,
+                    messages: [
+                        {
+                            role: 'user',
+                            content: prompt
+                        }
+                    ],
+                    temperature: 0.2
+                })
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                const errMsg = errorData.error?.message || response.statusText;
+                throw new Error(`API ChatGPT/OpenAI respondió con error: ${errMsg}`);
+            }
+
+            const data = await response.json();
+            const textResult = data.choices?.[0]?.message?.content;
+            
+            if (!textResult) {
+                throw new Error("No se recibió respuesta o texto del modelo ChatGPT.");
+            }
+
+            return textResult;
+        }
+    </script>
+    <a id="back-to-presentation-fab" href="../../index.html" title="Volver a la Presentación Principal" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(10,17,32,0.88);color:#00f2fe;border:1.5px solid rgba(0,242,254,0.65);font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);backdrop-filter:blur(8px);">&#8592; Presentaci&oacute;n</a>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body>
+</html>

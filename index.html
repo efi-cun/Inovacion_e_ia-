@@ -1,0 +1,4470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Firmado digitalmente por: Yeison Oyola Triviño | yeison_oyolat@cun.edu.co | EFI - CUN -->
+    <meta name="author" content="Yeison Oyola Triviño">
+    <meta name="copyright" content="© 2026 Yeison Oyola Triviño - EFI CUN">
+    <title>EFI CUN - Transformación Digital &amp; Tecnología</title>
+    
+    <!-- Google Fonts: Outfit (Geometric tech headers) & Inter (Clean body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for futuristic line icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script type="text/javascript" src="https://ff.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=O0dA3RckGKIxPEYGViBriGnwQi09ZmgAcUX4O3VdL3lyFr3n3bdx60jjFEBtsNfX5Ai2GrWGXovU9E3k-guEdnXC_VnKIln4Zt60B1kHDSl9sQKLzeV8edCyNUUZa93KDnP85bJ4jD-F0_szSeCH9FFNlltw3MUuVc0ow6B8g1XCly0dHseiaPM4XaA_O4uXITtiN2qoC7QaCxkGMH4oAkZplI5onPWfKQTMXAE0lAMCCelSWMpzHrBZQovPHufVJ0x4kTswzP_pUf_0zQoseQ" charset="UTF-8"></script><script type="text/javascript" src="https://ff.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=keJwmaEfEVPqOxuKPhysJMoIFvHCfwf365iPi42-RvA5-okIFyaQxGrj6MA47a226YrE6sSbTxRJNBOVCW9TN6rW0RQYaFJFVzaFtONmNSQkLjaPyWY5H_4LU9oB81lyU1vUvK26Lv697xM9K2HeOBb9gd9suTI1d6imC_turQGt4q_Zyyk_44PdBSK-5aiHo_uyY3pNVME0FhKC5kwVXQAQ5Haj568nkdb31WvdRDCD_z-dsPYemytAzHAFDLibgpVhLj9XBHM57uc5r8QfVSsjrL3r9UIMCdY9QWw2hpL-mURj8govOdfamAWqqIbPw9QnmuH245l3ip_tySnCRw" charset="UTF-8"></script><style>
+        /* ==========================================================================
+           FUTURE-TECH DESIGN SYSTEM (CSS)
+           ========================================================================== */
+        
+        :root {
+            --color-bg: #030712;
+            --color-surface: rgba(10, 17, 32, 0.75);
+            --color-surface-hover: rgba(16, 28, 54, 0.85);
+            --color-border: rgba(126, 195, 68, 0.45);
+            --color-border-hover: rgba(0, 242, 254, 0.8);
+            
+            /* Neon Acent Colors */
+            --neon-green: #7ec344;
+            --neon-cyan: #00f2fe;
+            --neon-red: #ff3366;
+            
+            /* Text Colors */
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            /* Typography */
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Effects */
+            --glass-blur: 16px;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --glow-green: 0 0 20px rgba(126, 195, 68, 0.2);
+            --glow-cyan: 0 0 20px rgba(0, 242, 254, 0.25);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--color-bg);
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            user-select: none;
+        }
+
+        /* Interactive Fullscreen Canvas */
+        #interactive-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1; /* Under the slides */
+            pointer-events: none;
+        }
+
+        /* Presentation Deck Container */
+        .deck-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 10; /* Strictly on top of the background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Slide Shell */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.97) translateY(15px);
+            pointer-events: none;
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 40px;
+            overflow-y: auto;
+            box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: all;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: contentFadeIn 0.8s ease forwards;
+        }
+
+        @keyframes contentFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Glowing Texts */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .glow-text-green {
+            background: linear-gradient(135deg, #ffffff 40%, var(--neon-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(126, 195, 68, 0.3));
+        }
+
+        .glow-text-cyan {
+            background: linear-gradient(135deg, #ffffff 40%, var(--neon-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.3));
+        }
+
+        h2.slide-title {
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            margin-bottom: 40px;
+            text-align: center;
+            background: linear-gradient(90deg, #ffffff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        h2.slide-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--neon-cyan);
+            margin: 12px auto 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        h2.slide-title-left {
+            font-size: clamp(2rem, 3.2vw, 2.9rem);
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+            color: var(--neon-green);
+            font-weight: 500;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            align-self: flex-start;
+            padding: 8px 20px;
+            border-radius: 100px;
+            background: rgba(126, 195, 68, 0.1);
+            border: 2px solid var(--color-border);
+            color: var(--neon-green);
+            font-size: 1.0rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            box-shadow: var(--glow-green);
+        }
+
+        .meta {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Futuristic Glass Cards */
+        .card {
+            background: var(--color-surface);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 2px solid var(--color-border);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--glow-green);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-green);
+            opacity: 0.7;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--color-surface-hover);
+            border-color: var(--color-border-hover);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .card:hover::before {
+            background: var(--neon-cyan);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 8px var(--neon-green));
+            transition: var(--transition-smooth);
+        }
+
+        .card:hover .card-icon {
+            color: var(--neon-cyan);
+            filter: drop-shadow(0 0 8px var(--neon-cyan));
+        }
+
+        .card h3 {
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Horizontal Mini Cards */
+        .card-horizontal {
+            display: flex;
+            align-items: flex-start;
+            padding: 22px;
+            border-radius: var(--radius-md);
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .card-horizontal:hover {
+            transform: scale(1.02);
+            border-color: var(--color-border-hover);
+            background: var(--color-surface-hover);
+        }
+
+        .card-icon-small {
+            font-size: 1.6rem;
+            color: var(--neon-green);
+            margin-right: 18px;
+            filter: drop-shadow(0 0 6px var(--neon-green));
+        }
+
+        .card-horizontal:hover .card-icon-small {
+            color: var(--neon-cyan);
+            filter: drop-shadow(0 0 6px var(--neon-cyan));
+        }
+
+        .card-horizontal h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .card-horizontal p {
+            font-size: 1.0rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Layout Grids */
+        .grid-three {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .grid-two-unequal {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .grid-two, .grid-two-unequal {
+                grid-template-columns: 1fr;
+            }
+            .slide {
+                padding: 20px 20px 90px 20px;
+            }
+        }
+
+        /* Slide Layout: Split */
+        .split-slide {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 50px;
+        }
+
+        .split-left, .split-right {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .split-slide {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        .visual-deco {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+
+        .icon-dna-glow {
+            font-size: 8rem;
+            color: var(--neon-green);
+            filter: drop-shadow(0 0 25px rgba(126, 195, 68, 0.5));
+            animation: floatDNA 6s ease-in-out infinite, spinDNA 25s linear infinite;
+        }
+
+        @keyframes floatDNA {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes spinDNA {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .paragraph-highlight {
+            font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+            line-height: 1.8;
+            font-weight: 300;
+            color: var(--text-primary);
+        }
+
+        .paragraph-highlight strong {
+            color: var(--neon-green);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(126, 195, 68, 0.2);
+        }
+
+        /* Slide Layout: Centered Quote */
+        .quote-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .quote-text {
+            font-size: clamp(1.4rem, 2.2vw, 2rem);
+            line-height: 1.5;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .quote-mark {
+            font-size: 7rem;
+            position: absolute;
+            color: rgba(126, 195, 68, 0.12);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-mark.open {
+            top: -30px;
+            left: -10px;
+        }
+
+        .quote-mark.close {
+            bottom: -60px;
+            right: -10px;
+        }
+
+        /* Slide Layout: Timeline (Horizontal Steps) */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 30px;
+            gap: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(126,195,68,0) 0%, rgba(126,195,68,0.8) 50%, rgba(0,242,254,0.8) 75%, rgba(0,242,254,0) 100%);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .timeline::before {
+                display: none;
+            }
+        }
+
+        .timeline-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .step-num {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #0b1120;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            box-shadow: var(--glow-green);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-step:hover .step-num {
+            transform: scale(1.1);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .timeline-step h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .timeline-step p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            max-width: 250px;
+        }
+
+        /* Transition Slides (Module Openings) */
+        .module-number {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: var(--accent-module, var(--neon-green));
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px rgba(126,195,68,0.3);
+        }
+
+        .module-title {
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .module-desc {
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Lists for Modules */
+        .clean-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .clean-list li {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+        }
+
+        .clean-list li i {
+            color: var(--neon-green);
+            margin-right: 12px;
+            font-size: 1.15rem;
+            filter: drop-shadow(0 0 4px var(--neon-green));
+        }
+
+        /* Detailed Module Cards (Módulo 2 & 3) */
+        .card-detail {
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            background: var(--color-surface);
+            border-left: 6px solid var(--neon-green);
+            border-top: 2px solid rgba(255, 255, 255, 0.15);
+            border-right: 2px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-smooth);
+        }
+
+        .card-detail:hover {
+            transform: translateX(5px);
+            border-left-color: var(--neon-cyan);
+            background: var(--color-surface-hover);
+        }
+
+        .border-blue {
+            border-left-color: var(--color-accent-blue);
+        }
+
+        .border-blue:hover {
+            border-left-color: var(--neon-cyan);
+        }
+
+        .detail-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 100px;
+            background: rgba(126, 195, 68, 0.1);
+            border: 1px solid rgba(126, 195, 68, 0.2);
+            color: var(--neon-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: var(--color-accent-blue);
+        }
+
+        .card-detail p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Rules Container (Módulo 3) */
+        .rules-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px 25px;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(var(--glass-blur));
+            transition: var(--transition-smooth);
+        }
+
+        .rule-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--neon-cyan);
+            background: var(--color-surface-hover);
+        }
+
+        .rule-icon {
+            font-size: 1.5rem;
+            color: var(--neon-red);
+            margin-right: 20px;
+            margin-top: 2px;
+            filter: drop-shadow(0 0 5px var(--neon-red));
+        }
+
+        .rule-text h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .rule-text p {
+            font-size: 1.0rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Ecosistema Platform Headers */
+        .ecosystem-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ecosystem-header i {
+            font-size: 1.8rem;
+            margin-right: 12px;
+        }
+
+        .google-color i { color: #4285F4; filter: drop-shadow(0 0 5px rgba(66, 133, 244, 0.3)); }
+        .microsoft-color i { color: #00A4EF; filter: drop-shadow(0 0 5px rgba(0, 164, 239, 0.3)); }
+        .ai-color i { color: var(--neon-cyan); filter: drop-shadow(0 0 5px var(--neon-cyan)); }
+
+        /* Pure CSS Device Mockups */
+        .device-mockup {
+            position: relative;
+            margin: 0 auto;
+            background: #1e293b;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .device-mockup.mobile {
+            width: 220px;
+            height: 420px;
+            border: 3px solid #334155;
+        }
+
+        .device-screen {
+            width: 100%;
+            height: 100%;
+            background: #070b13;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .device-mockup.laptop {
+            width: 400px;
+            height: 250px;
+            border-radius: 12px;
+            border: 6px solid #475569;
+        }
+
+        .device-mockup.laptop::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: -30px;
+            width: calc(100% + 60px);
+            height: 8px;
+            background: #64748b;
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .device-mockup.laptop {
+                width: 280px;
+                height: 180px;
+            }
+            .device-mockup.laptop::after {
+                left: -15px;
+                width: calc(100% + 30px);
+            }
+        }
+
+        .mock-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            width: 85%;
+            text-align: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .mock-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            margin: 0 auto 12px;
+            box-shadow: var(--glow-green);
+        }
+
+        .mock-card h4 {
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .barcode {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 100px;
+            background: rgba(126, 195, 68, 0.15);
+            color: var(--neon-green);
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .mock-web {
+            width: 100%;
+            height: 100%;
+            background: #0a1120;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .web-bar {
+            height: 16px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            padding-left: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .web-bar span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #475569;
+            margin-right: 3px;
+        }
+
+        .web-body {
+            flex: 1;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .web-body h4 {
+            font-size: 0.85rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .mock-input {
+            height: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-bottom: 6px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            padding-left: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .mock-btn {
+            height: 22px;
+            background: var(--neon-green);
+            color: #000000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 2px;
+            box-shadow: var(--glow-green);
+        }
+
+        /* Call To Action Slide */
+        .simulator-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-icon {
+            font-size: 3.5rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px var(--neon-green));
+        }
+
+        .cta-desc {
+            font-size: clamp(1rem, 1.4vw, 1.25rem);
+            color: var(--text-secondary);
+            margin: 15px 0 35px;
+            max-width: 550px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 30px;
+            background: var(--neon-green);
+            color: #030712;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.1rem;
+            border-radius: 100px;
+            box-shadow: 0 5px 20px rgba(126, 195, 68, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background: var(--neon-cyan);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Navigation Overlays (z-index 100) */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+            box-shadow: 0 0 8px var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            background: rgba(10, 17, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 14px;
+            border-radius: 100px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--neon-cyan);
+        }
+
+        .slide-counter {
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 55px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .help-tooltip {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 100;
+            background: rgba(10, 17, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .help-tooltip kbd {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 0.7rem;
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .help-tooltip {
+                display: none;
+            }
+            .controls {
+                right: 50%;
+                transform: translateX(50%);
+                bottom: 20px;
+            }
+        }
+        /* Contenedor principal del split */
+.slide-layout-split {
+    display: flex;
+    align-items: center;      /* Centra verticalmente imagen y texto */
+    justify-content: center;  /* Distribuye el espacio en el centro */
+    gap: 5%;                 /* Espacio de separación entre las dos columnas */
+    width: 100%;
+    max-width: 1400px;        /* Ajusta según el ancho de tu presentación */
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Columna izquierda (Imagen) */
+.slide-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* Empuja la imagen hacia el centro */
+}
+
+.slide-left .mi-imagen {
+    max-height: 70vh;          /* Hace que la imagen escale bien según la pantalla */
+    width: auto;
+    object-fit: contain;
+}
+
+/* Columna derecha (Textos) */
+.slide-right {
+    flex: 1.2;                 /* Le da un poco más de espacio al texto que a la imagen */
+    text-align: left;          /* Alinea los títulos y textos a la izquierda */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;   /* Alinea los bloques internos a la izquierda */
+    justify-content: center;   /* Centra verticalmente */
+    gap: 20px;                 /* Espacio entre los elementos de la columna */
+    min-height: 60vh;          /* Amplía el espacio de la columna de texto para igualar la imagen */
+}
+
+/* Ajustes opcionales para mantener tu estilo actual */
+.slide-title {
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+/* Línea decorativa cian debajo del título */
+.underline-effect {
+    width: 60px;
+    height: 4px;
+    background-color: #00e5ff; /* Color cian aproximado de tu imagen */
+    margin-bottom: 25px;
+}
+
+.quote-container {
+    position: relative;
+    text-align: left;
+}
+
+/* --- Adaptación para pantallas móviles / Tablets --- */
+@media (max-width: 992px) {
+    .slide {
+        padding: 20px 20px 90px 20px;
+    }
+    .slide-layout-split {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 10px 0;
+    }
+    .slide-left {
+        justify-content: center;
+        width: 100%;
+    }
+    .slide-left .mi-imagen {
+        max-height: 25vh;
+        width: auto;
+    }
+    .slide-right {
+        min-height: auto;
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+    .slide-title-left {
+        text-align: center;
+        font-size: 1.8rem;
+    }
+    .subtitle {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    .clean-list {
+        align-self: center;
+        width: 100%;
+        max-width: 500px;
+    }
+    .clean-list li {
+        font-size: 1.05rem;
+        text-align: left;
+        align-items: flex-start;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+    .quote-container {
+        text-align: center;
+    }
+    .quote-text {
+        font-size: 1.3rem;
+    }
+    .underline-effect {
+        margin: 10px auto 25px auto;
+    }
+    .device-mockup.laptop {
+        width: 280px;
+        height: 170px;
+    }
+}
+
+
+        /* ==========================================================================
+           AJUSTE COMPACTO DE ESPACIADOS - versión estética
+           Reduce aire excesivo entre columnas, tarjetas y títulos sin cambiar estructura
+           ========================================================================== */
+        @media (min-width: 993px) {
+            .slide {
+                padding: 24px 32px 72px 32px;
+            }
+
+            .slide-content {
+                max-width: min(1120px, 90vw);
+            }
+
+            .slide-layout-split {
+                max-width: 1120px;
+                gap: clamp(18px, 2.6vw, 38px);
+                padding: 8px 14px;
+                justify-content: center;
+            }
+
+            .slide-left,
+            .slide-right {
+                min-width: 0;
+            }
+
+            .slide-left {
+                flex: 0 1 46%;
+            }
+
+            .slide-right {
+                flex: 0 1 42%;
+                max-width: 475px;
+                min-height: auto;
+                gap: 12px;
+            }
+
+            .slide-left .mi-imagen {
+                max-height: 64vh;
+                max-width: min(430px, 100%);
+            }
+
+            h1 {
+                margin-bottom: 12px;
+            }
+
+            h2.slide-title,
+            h2.slide-title-left {
+                margin-bottom: 14px !important;
+            }
+
+            h2.slide-title::after {
+                margin-top: 8px;
+            }
+
+            .subtitle {
+                margin-bottom: 14px !important;
+            }
+
+            .badge {
+                padding: 7px 16px;
+                margin-bottom: 14px;
+                font-size: 0.86rem;
+            }
+
+            .underline-effect {
+                margin-bottom: 14px !important;
+            }
+
+            .card,
+            .card-detail {
+                padding: 18px;
+            }
+
+            .card-horizontal {
+                padding: 14px 16px !important;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .card-icon-small {
+                margin-right: 10px !important;
+                font-size: 1.25rem !important;
+                line-height: 1;
+            }
+
+            .card-horizontal h3,
+            .card-detail h3,
+            .rule-text h3 {
+                font-size: 1rem !important;
+                line-height: 1.15;
+                margin-bottom: 4px !important;
+            }
+
+            .card-horizontal p,
+            .card-detail p,
+            .rule-text p,
+            .module-desc,
+            .cta-desc {
+                font-size: 0.86rem !important;
+                line-height: 1.45 !important;
+            }
+
+            .slide-right > div[style*="flex-direction: column"] {
+                gap: 10px !important;
+            }
+
+            .clean-list {
+                margin-top: 10px;
+            }
+
+            .clean-list li {
+                font-size: 1rem;
+                line-height: 1.45;
+                margin-bottom: 10px;
+            }
+
+            .paragraph-highlight {
+                font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+                line-height: 1.55;
+            }
+
+            .quote-container {
+                padding: 18px 22px;
+            }
+
+            .quote-text {
+                font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+                line-height: 1.42;
+            }
+
+            .module-number {
+                margin-bottom: 8px;
+            }
+
+            .module-title {
+                margin-bottom: 12px;
+            }
+
+            .rules-container {
+                gap: 10px !important;
+            }
+
+            .rule-item {
+                padding: 13px 16px !important;
+            }
+
+            .rule-icon {
+                margin-right: 12px !important;
+                font-size: 1.25rem !important;
+            }
+
+            .device-mockup.mobile {
+                width: 140px !important;
+                height: 265px !important;
+            }
+
+            .device-mockup.laptop {
+                width: 270px !important;
+                height: 162px !important;
+            }
+        }
+
+
+        /* Items clicables en la página 2 / Contenido del Programa */
+        .toc-link {
+            cursor: pointer;
+        }
+
+        .toc-link::after {
+            content: 'Ir →';
+            margin-left: auto;
+            align-self: center;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+
+        .toc-link:hover::after,
+        .toc-link:focus-visible::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toc-link:focus-visible {
+            outline: 2px solid var(--neon-cyan);
+            outline-offset: 4px;
+        }
+
+        /* Botón personalizado para volver al contenido/menú */
+        .btn-back-to-menu {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: rgba(0, 242, 254, 0.08);
+            border: 2px solid rgba(0, 242, 254, 0.4);
+            color: var(--neon-cyan);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+            align-self: flex-start;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+        }
+
+        .btn-back-to-menu:hover {
+            background: var(--neon-cyan);
+            color: #030712;
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+
+        .btn-back-to-menu i {
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 992px) {
+            .btn-back-to-menu {
+                align-self: center !important;
+                margin-top: 10px;
+            }
+        }
+
+
+
+        /* ==========================================================================
+           RESPONSIVE PATCH - Adaptación fluida para móvil, tablet y escritorio
+           ========================================================================== */
+        html {
+            height: 100%;
+            height: 100dvh;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            overscroll-behavior: none;
+        }
+
+        .deck-container {
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        .slide {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: clamp(16px, 3vw, 40px);
+        }
+
+        .slide-content {
+            max-width: min(1180px, 96vw);
+            min-width: 0;
+        }
+
+        .slide-layout-split,
+        .split-slide {
+            width: 100%;
+            max-width: min(1180px, 96vw);
+            gap: clamp(18px, 4vw, 56px);
+        }
+
+        .slide-left,
+        .slide-right,
+        .split-left,
+        .split-right {
+            min-width: 0;
+        }
+
+        img.mi-imagen,
+        .mi-imagen {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto !important;
+            max-height: min(68vh, 720px);
+            object-fit: contain;
+        }
+
+        .grid-three {
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+        }
+
+        .grid-two,
+        .grid-two-unequal {
+            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        }
+
+        .card,
+        .card-detail,
+        .card-horizontal,
+        .rule-item {
+            max-width: 100%;
+        }
+
+        .card-horizontal,
+        .rule-item {
+            min-width: 0;
+        }
+
+        .card-horizontal > div:last-child,
+        .rule-text {
+            min-width: 0;
+        }
+
+        .card-horizontal p,
+        .card-detail p,
+        .rule-text p,
+        .module-desc,
+        .cta-desc,
+        .paragraph-highlight,
+        .quote-text {
+            overflow-wrap: anywhere;
+        }
+
+        .device-mockup.mobile,
+        .device-mockup.laptop {
+            max-width: 88vw;
+        }
+
+        @media (max-width: 1100px) {
+            .slide-content {
+                max-width: 94vw;
+            }
+
+            .slide-layout-split,
+            .split-slide {
+                gap: clamp(16px, 3vw, 34px);
+            }
+
+            .slide-left .mi-imagen,
+            img.mi-imagen {
+                max-height: 58vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body,
+            html {
+                overflow: hidden;
+                min-height: 100dvh;
+            }
+
+            .slide {
+                align-items: flex-start;
+                justify-content: flex-start;
+                height: 100dvh;
+                min-height: 100dvh;
+                padding: 18px 14px 92px 14px !important;
+                overflow-y: auto;
+                overflow-x: hidden;
+                scroll-padding-bottom: 100px;
+            }
+
+            .slide-content {
+                justify-content: flex-start;
+                max-width: 100%;
+                min-height: calc(100dvh - 110px);
+            }
+
+            .slide-layout-split,
+            .split-slide {
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                gap: 18px !important;
+                width: 100%;
+                max-width: 100%;
+                padding: 0 !important;
+                text-align: center;
+            }
+
+            .slide-left,
+            .slide-right,
+            .split-left,
+            .split-right {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex: 0 1 auto !important;
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                min-height: auto !important;
+            }
+
+            .slide-right {
+                gap: 12px !important;
+            }
+
+            .slide-left .mi-imagen,
+            img.mi-imagen,
+            .mi-imagen {
+                max-width: min(78vw, 310px) !important;
+                max-height: 28vh !important;
+                margin-inline: auto;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 10vw, 3rem) !important;
+                line-height: 1.05;
+                text-align: center !important;
+            }
+
+            h2.slide-title,
+            h2.slide-title-left,
+            .module-title {
+                font-size: clamp(1.55rem, 8vw, 2.25rem) !important;
+                line-height: 1.12 !important;
+                text-align: center !important;
+                margin-bottom: 12px !important;
+            }
+
+            h2.slide-title::after {
+                margin-top: 8px;
+            }
+
+            .subtitle {
+                font-size: clamp(1.05rem, 5.2vw, 1.35rem) !important;
+                text-align: center !important;
+                margin-bottom: 12px !important;
+            }
+
+            .badge,
+            .meta,
+            .module-number,
+            .cta-icon,
+            .cta-desc,
+            .cta-btn,
+            .btn-back-to-menu,
+            .underline-effect {
+                align-self: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                text-align: center !important;
+            }
+
+            .badge {
+                max-width: 100%;
+                font-size: 0.72rem !important;
+                letter-spacing: 1px;
+                padding: 7px 13px;
+                white-space: normal;
+            }
+
+            .meta {
+                justify-content: center;
+                flex-wrap: wrap;
+                font-size: 0.9rem;
+            }
+
+            .module-desc,
+            .cta-desc,
+            .paragraph-highlight {
+                text-align: center !important;
+                font-size: 0.98rem !important;
+                line-height: 1.55 !important;
+            }
+
+            .quote-container {
+                padding: 16px 10px !important;
+                text-align: center !important;
+            }
+
+            .quote-text {
+                font-size: clamp(1.05rem, 5vw, 1.35rem) !important;
+                line-height: 1.45 !important;
+            }
+
+            .quote-mark {
+                font-size: 4.5rem;
+            }
+
+            .quote-mark.open {
+                top: -16px;
+                left: -2px;
+            }
+
+            .quote-mark.close {
+                bottom: -38px;
+                right: -2px;
+            }
+
+            .card,
+            .card-detail,
+            .card-horizontal,
+            .rule-item {
+                padding: 14px !important;
+                border-radius: 14px;
+            }
+
+            .card-horizontal,
+            .rule-item {
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .card-icon-small,
+            .rule-icon {
+                flex: 0 0 auto;
+                margin-right: 10px !important;
+                font-size: 1.15rem !important;
+            }
+
+            .card-horizontal h3,
+            .card-detail h3,
+            .rule-text h3 {
+                font-size: 0.98rem !important;
+                line-height: 1.2 !important;
+            }
+
+            .card-horizontal p,
+            .card-detail p,
+            .rule-text p {
+                font-size: 0.82rem !important;
+                line-height: 1.45 !important;
+            }
+
+            .clean-list {
+                width: 100%;
+                max-width: 560px;
+                margin-inline: auto;
+            }
+
+            .clean-list li {
+                font-size: 0.95rem !important;
+                line-height: 1.45 !important;
+                margin-bottom: 10px !important;
+                text-align: left;
+            }
+
+            .rules-container,
+            .slide-right > div[style*="flex-direction: column"] {
+                gap: 10px !important;
+            }
+
+            .toc-link::after {
+                opacity: 1;
+                transform: none;
+                font-size: 0.68rem;
+            }
+
+            .controls {
+                left: 50%;
+                right: auto !important;
+                bottom: max(14px, env(safe-area-inset-bottom));
+                transform: translateX(-50%);
+                gap: 10px;
+                padding: 6px 12px;
+            }
+
+            .control-btn {
+                width: 38px;
+                height: 38px;
+            }
+
+            .slide-counter {
+                min-width: 58px;
+            }
+
+            .progress-container {
+                height: 3px;
+            }
+
+            .help-tooltip {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 14px 12px 88px 12px !important;
+            }
+
+            .slide-layout-split,
+            .split-slide {
+                gap: 14px !important;
+            }
+
+            .slide-left .mi-imagen,
+            img.mi-imagen,
+            .mi-imagen {
+                max-width: min(82vw, 240px) !important;
+                max-height: 22vh !important;
+            }
+
+            .card-horizontal,
+            .rule-item {
+                padding: 12px !important;
+            }
+
+            .card-horizontal p,
+            .card-detail p,
+            .rule-text p {
+                font-size: 0.78rem !important;
+            }
+
+            .device-mockup.mobile {
+                width: 132px !important;
+                height: 250px !important;
+            }
+
+            .device-mockup.laptop {
+                width: 235px !important;
+                height: 145px !important;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 310px;
+                justify-content: center;
+                padding: 13px 18px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-height: 680px) and (max-width: 768px) {
+            .slide-left .mi-imagen,
+            img.mi-imagen,
+            .mi-imagen {
+                max-height: 18vh !important;
+            }
+
+            h1 {
+                font-size: clamp(1.75rem, 8vw, 2.35rem) !important;
+            }
+
+            h2.slide-title,
+            h2.slide-title-left,
+            .module-title {
+                font-size: clamp(1.35rem, 6.5vw, 1.9rem) !important;
+            }
+
+            .clean-list li {
+                margin-bottom: 7px !important;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 520px) {
+            .slide {
+                padding: 12px 18px 68px 18px !important;
+            }
+
+            .slide-layout-split,
+            .split-slide {
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 18px !important;
+            }
+
+            .slide-left,
+            .slide-right {
+                flex: 1 1 0 !important;
+            }
+
+            .slide-left .mi-imagen,
+            img.mi-imagen,
+            .mi-imagen {
+                max-height: 64vh !important;
+                max-width: 36vw !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* --- MODAL POPUP & INTERACTION STYLES (ADDED) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-box {
+            background: rgba(10, 20, 38, 0.95);
+            border: 2px solid var(--neon-cyan);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.25), inset 0 0 15px rgba(0, 242, 254, 0.1);
+            width: 95%;
+            max-width: 650px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            color: #ffffff;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--neon-red);
+            background: rgba(255, 51, 102, 0.1);
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.2);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ffffff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.2));
+        }
+
+        .modal-subtitle {
+            font-size: 1.05rem;
+            color: var(--neon-green);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .modal-instructions {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .modal-platforms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 580px) {
+            .modal-platforms {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        .platform-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .platform-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .platform-card.ios .platform-icon {
+            color: #ffffff;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+        }
+
+        .platform-card.android .platform-icon {
+            color: #a4c639;
+            filter: drop-shadow(0 0 8px rgba(164, 198, 57, 0.4));
+        }
+
+        .platform-name {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 6px;
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: var(--transition-smooth);
+        }
+
+        .qr-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .qr-image {
+            display: block;
+            width: 120px;
+            height: 120px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(126, 195, 68, 0.15));
+            border: 1px solid var(--neon-cyan);
+            border-radius: 30px;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+            color: #030712;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Trigger customizations for page 8 */
+        .device-mockup.mobile#mobile-trigger:hover {
+            transform: scale(1.05) translateY(-5px);
+            border-color: var(--neon-cyan) !important;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.35) !important;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.45);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(0, 242, 254, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
+            }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            pointer-events: none;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translate(-50%, 0);
+            }
+            40% {
+                transform: translate(-50%, -6px);
+            }
+            60% {
+                transform: translate(-50%, -3px);
+            }
+        }
+
+        /* Laptop Link Custom CSS */
+        .laptop-link-wrapper {
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        .laptop-link-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .laptop-link-wrapper:hover .device-mockup.laptop {
+            border-color: var(--neon-cyan) !important;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.35) !important;
+        }
+
+        .laptop-link-wrapper .mock-btn {
+            transition: var(--transition-smooth);
+        }
+
+        .laptop-link-wrapper:hover .mock-btn {
+            background: var(--neon-cyan) !important;
+            color: #030712 !important;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        /* Notebook Link Custom CSS */
+        .notebook-link-wrapper {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .notebook-link-wrapper:hover .card-horizontal {
+            border-color: var(--neon-cyan) !important;
+            background: var(--color-surface-hover) !important;
+            box-shadow: var(--glow-cyan) !important;
+            transform: scale(1.01);
+        }
+
+        /* --- TECH HUB & ZOHO CUSTOM CSS (ADDED) --- */
+        .workspace-cyber {
+            background: #0a0f1d !important;
+            border: 2px solid #00ff66;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.2), inset 0 0 15px rgba(0, 255, 102, 0.1);
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            width: 95%;
+            margin: 0 auto;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px #00ff66;
+            color: #00ff66;
+        }
+
+        .suite-title {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 25px 0 10px 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        .google-color { color: #00ff66; text-shadow: 0 0 5px rgba(0, 255, 102, 0.3); }
+        .microsoft-color { color: #00d2ff; text-shadow: 0 0 5px rgba(0, 210, 255, 0.3); }
+        .ai-color { color: #ff00ff; text-shadow: 0 0 5px rgba(255, 0, 255, 0.3); }
+
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 15px;
+            padding: 10px;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tech-card .card-icon img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-card .card-name {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tech-card:hover {
+            background: rgba(0, 255, 102, 0.05);
+            border-color: #00ff66;
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0, 255, 102, 0.25);
+        }
+
+        .tech-card.ms-card:hover {
+            background: rgba(0, 210, 255, 0.05);
+            border-color: #00d2ff;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.25);
+        }
+
+        .tech-card.ai-card:hover {
+            background: rgba(255, 0, 255, 0.05);
+            border-color: #ff00ff;
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.25);
+        }
+
+        .tech-card:hover .card-icon img {
+            transform: scale(1.1);
+        }
+
+        .tooltip-tech {
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: #111827;
+            border: 1px solid #00ff66;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            width: 170px;
+            text-align: center;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            transition: all 0.2s ease;
+            z-index: 100;
+            line-height: 1.2;
+        }
+
+        .tooltip-tech::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #111827 transparent transparent transparent;
+        }
+
+        .tech-card.ms-card .tooltip-tech { border-color: #00d2ff; }
+        .tech-card.ai-card .tooltip-tech { border-color: #ff00ff; }
+
+        .tech-card:hover .tooltip-tech {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .zoho-hub {
+            border-color: #ffaa00;
+            box-shadow: 0 0 25px rgba(255, 170, 0, 0.2), inset 0 0 15px rgba(255, 170, 0, 0.1);
+        }
+        .zoho-hub .text-glow {
+            text-shadow: 0 0 10px #ffaa00;
+            color: #ffaa00;
+        }
+        .tech-card.zoho-card {
+            border: 1px solid rgba(255, 170, 0, 0.2);
+        }
+        .tech-card.zoho-card:hover {
+            background: rgba(255, 170, 0, 0.05);
+            border-color: #ffaa00;
+            box-shadow: 0 5px 15px rgba(255, 170, 0, 0.25);
+        }
+        .zoho-card .tooltip-tech {
+            border-color: #ffaa00;
+            width: 200px;
+        }
+
+        /* Tech Trigger Button Style */
+        .tech-trigger-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: rgba(0, 255, 102, 0.08);
+            border: 2px solid rgba(0, 255, 102, 0.4);
+            color: #00ff66;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+            align-self: flex-start;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
+        }
+
+        .tech-trigger-btn:hover {
+            background: #00ff66;
+            color: #030712;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+            transform: translateY(-2px);
+        }
+
+        #btn-correo-inst-slide15:hover {
+            border-color: var(--neon-cyan) !important;
+            box-shadow: var(--glow-cyan) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Dynamic suite filtering in the console modal */
+        #cun360-tech-modal.show-google .suite-section:not(.suite-google) { display: none; }
+        #cun360-tech-modal.show-microsoft .suite-section:not(.suite-microsoft) { display: none; }
+        #cun360-tech-modal.show-ai .suite-section:not(.suite-ai) { display: none; }
+
+        /* Specific brand-colored hover glows for horizontal buttons on Page 10 */
+        #btn-open-google:hover {
+            border-color: #00ff66 !important;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3) !important;
+            transform: translateY(-2px);
+        }
+        #btn-open-google:hover .card-icon-small {
+            color: #00ff66 !important;
+            filter: drop-shadow(0 0 8px #00ff66) !important;
+        }
+
+        #btn-open-microsoft:hover {
+            border-color: #00d2ff !important;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3) !important;
+            transform: translateY(-2px);
+        }
+        #btn-open-microsoft:hover .card-icon-small {
+            color: #00d2ff !important;
+            filter: drop-shadow(0 0 8px #00d2ff) !important;
+        }
+
+        #btn-open-ai:hover {
+            border-color: #ff00ff !important;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3) !important;
+            transform: translateY(-2px);
+        }
+        #btn-open-ai:hover .card-icon-small {
+            color: #ff00ff !important;
+            filter: drop-shadow(0 0 8px #ff00ff) !important;
+        }
+
+        /* Modal header brand colors and drop shadows */
+        .workspace-cyber .modal-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        #cun360-tech-modal.show-google .modal-icon {
+            color: #00ff66 !important;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.6)) !important;
+        }
+        #cun360-tech-modal.show-microsoft .modal-icon {
+            color: #00d2ff !important;
+            filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.6)) !important;
+        }
+        #cun360-tech-modal.show-ai .modal-icon {
+            color: #ff00ff !important;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 255, 0.6)) !important;
+        }
+        #tutorial-firma-modal .modal-icon {
+            color: #00ff66 !important;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.6)) !important;
+        }
+
+        /* Inner logo/image card icon glowing on hover */
+        .tech-card:hover .card-icon img {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.6));
+        }
+        .tech-card.ms-card:hover .card-icon img {
+            filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.6)) !important;
+        }
+        .tech-card.ai-card:hover .card-icon img {
+            filter: drop-shadow(0 0 8px rgba(255, 0, 255, 0.6)) !important;
+        }
+        .tech-card.zoho-card:hover .card-icon img {
+            filter: drop-shadow(0 0 8px rgba(255, 170, 0, 0.6)) !important;
+        }
+
+        /* Floating Cyberpunk Audio Widget */
+        .audio-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10, 15, 29, 0.85);
+            border: 1px solid var(--neon-cyan);
+            padding: 8px 12px;
+            border-radius: 100px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .audio-widget:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+            border-color: #00ff66;
+        }
+
+        .audio-toggle {
+            background: transparent;
+            border: none;
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .audio-widget:hover .audio-toggle {
+            color: #00ff66;
+        }
+
+        .audio-toggle.playing {
+            animation: pulse-music 1.5s infinite alternate;
+            color: #00ff66;
+        }
+
+        @keyframes pulse-music {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px #00ff66); }
+            100% { transform: scale(1.15); filter: drop-shadow(0 0 8px #00ff66); }
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 0;
+            overflow: hidden;
+            transition: max-width 0.4s ease;
+            white-space: nowrap;
+        }
+
+        .audio-widget:hover .audio-controls {
+            max-width: 180px;
+        }
+
+        .audio-label {
+            font-size: 0.72rem;
+            color: #cbd5e1;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            width: 70px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            cursor: pointer;
+            box-shadow: 0 0 5px var(--neon-cyan);
+            transition: background 0.3s;
+        }
+
+        .audio-widget:hover .volume-slider::-webkit-slider-thumb {
+            background: #00ff66;
+            box-shadow: 0 0 5px #00ff66;
+        }
+
+        /* ==========================================================================
+           ECOSISTEMA DE PROYECTOS HTML (BOTONES & HUB MODAL)
+           ========================================================================== */
+        .modules-hub-fab {
+            position: fixed;
+            top: 18px;
+            right: 24px;
+            z-index: 150;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(10, 17, 32, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid var(--neon-cyan);
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.22);
+            transition: var(--transition-smooth);
+        }
+
+        .modules-hub-fab i {
+            color: var(--neon-green);
+            font-size: 1rem;
+        }
+
+        .modules-hub-fab:hover {
+            transform: translateY(-2px);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 24px rgba(126, 195, 68, 0.45);
+            background: rgba(16, 28, 54, 0.95);
+        }
+
+        .cover-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .cover-module-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: rgba(126, 195, 68, 0.14);
+            border: 1.5px solid var(--neon-green);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .cover-module-btn.secondary {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: var(--neon-cyan);
+        }
+
+        .cover-module-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+            background: rgba(0, 242, 254, 0.22);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 960px) {
+            .modules-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            .modules-hub-fab {
+                top: 12px;
+                right: 12px;
+                padding: 8px 14px;
+                font-size: 0.78rem;
+            }
+        }
+
+        .module-card-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(10, 17, 32, 0.82);
+            border: 1.5px solid rgba(126, 195, 68, 0.35);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .module-card-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-green);
+            transition: var(--transition-smooth);
+        }
+
+        .module-card-btn:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-cyan);
+            background: rgba(16, 28, 54, 0.94);
+            box-shadow: 0 10px 24px rgba(0, 242, 254, 0.18);
+        }
+
+        .module-card-btn:hover::before {
+            background: var(--neon-cyan);
+        }
+
+        .module-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .module-card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(126, 195, 68, 0.14);
+            color: var(--neon-green);
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .module-card-btn:hover .module-card-icon {
+            background: rgba(0, 242, 254, 0.16);
+            color: var(--neon-cyan);
+        }
+
+        .module-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--neon-cyan);
+            border: 1px solid rgba(0, 242, 254, 0.28);
+        }
+
+        .module-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .module-card-desc {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        .module-card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--neon-green);
+            margin-top: 2px;
+        }
+
+        .module-card-btn:hover .module-card-cta {
+            color: var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas drawing the cybernetic node structure and grid -->
+    <canvas id="interactive-bg"></canvas>
+
+    <!-- Top progress indicator -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Top-right quick launcher for all HTML modules -->
+    <button class="modules-hub-fab" id="btn-open-modules-hub" aria-label="Abrir proyectos HTML">
+        <i class="fa-solid fa-cubes"></i>
+        <span>Proyectos HTML (9)</span>
+    </button>
+
+    <!-- Presentation controls -->
+    <div class="controls">
+        <button class="control-btn" id="prev-btn" aria-label="Anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="slide-counter" id="slide-counter">1 / 20</div>
+        <button class="control-btn" id="next-btn" aria-label="Siguiente">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Container holding all slides -->
+    <main class="deck-container">
+
+        <!-- Slide 1: Cover -->
+        <section class="slide active" id="slide-1">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-right">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Logo_CUN_EXTERNOS_Logo_Corporacion_unificada_nacional_color.png/960px-Logo_CUN_EXTERNOS_Logo_Corporacion_unificada_nacional_color.png" alt="logo" class="cover-logo" style="max-height: 85px; width: auto; object-fit: contain; margin-bottom: 10px;" />
+                        <div class="badge">Escuela de Formación Y DESARROLLO (EFI)</div>
+                        <h1 class="glow-text-green" style="text-align: left; margin-bottom: 10px;">Transformación<br>Digital e IA</h1>
+                        <div class="underline-effect" style="background-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); margin-bottom: 20px;"></div>
+                        <p class="subtitle" style="margin-bottom: 15px;">Gestión de la Formación Tecnológica CUN</p>
+                        <div class="meta">
+                            <i class="fa-solid fa-calendar-days"></i> CUN &bull; Julio 2026
+                        </div>
+                        <div class="cover-actions">
+                            <button class="cover-module-btn" data-goto-slide="20" type="button">
+                                <i class="fa-solid fa-rocket"></i> Abrir Proyectos HTML
+                            </button>
+                            <button class="cover-module-btn secondary" id="btn-cover-modules-modal" type="button">
+                                <i class="fa-solid fa-layer-group"></i> Menú Rápido (9)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="slide-left" style="justify-content: flex-start;">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Portada Escuela de Formación" class="mi-imagen" height="720">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Main Objective -->
+        <section class="slide" id="slide-2">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=125BAjsReRQN8HenwAZ3m15_vqFzswwmJ&sz=w1000" alt="Ilustración competencias digitales" class="mi-imagen" height="720">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title">OBJETIVO GENERAL</h2>
+                        <div class="underline-effect"></div>
+                        <div class="quote-container">
+                            <span class="quote-mark open">“</span>
+                            <p class="quote-text">
+                                Fortalecer las competencias digitales de los colaboradores a través del aprendizaje activo y buenas prácticas operativas, alineadas con la cultura y el ADN CUN.
+                            </p>
+                            <span class="quote-mark close">”</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Scope -->
+        <section class="slide" id="slide-3">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=158_eOfYpZbkjOMqXJIAxJ2gi7NzB4tmn&sz=w1000" alt="Alcance del Programa" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Alcance del Programa</h2>
+                        <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                            <div class="card-horizontal" style="padding: 15px;">
+                                <div class="card-icon-small" style="font-size: 1.3rem; margin-right: 12px;"><i class="fa-solid fa-terminal"></i></div>
+                                <div>
+                                    <h3 style="font-size: 1rem;">Software Institucional</h3>
+                                    <p style="font-size: 0.8rem;">Procesos prácticos de formación y acompañamiento en los accesos de software.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal" style="padding: 15px;">
+                                <div class="card-icon-small" style="font-size: 1.3rem; margin-right: 12px;"><i class="fa-solid fa-cloud-nodes"></i></div>
+                                <div>
+                                    <h3 style="font-size: 1rem;">Herramientas de Productividad</h3>
+                                    <p style="font-size: 0.8rem;">Integración activa de los ecosistemas corporativos Google Workspace y Microsoft 365.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal" style="padding: 15px;">
+                                <div class="card-icon-small" style="font-size: 1.3rem; margin-right: 12px;"><i class="fa-solid fa-user-lock"></i></div>
+                                <div>
+                                    <h3 style="font-size: 1rem;">Guardianes Digitales</h3>
+                                    <p style="font-size: 0.8rem;">Protección y fomento de seguridad en flujos de información sensibles.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Methodology -->
+        <section class="slide" id="slide-4">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Metodología" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Nuestra Metodología</h2>
+                        <div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
+                            <div style="display: flex; align-items: flex-start; gap: 15px;">
+                                <div class="step-num" style="width: 45px; height: 45px; font-size: 1.1rem; flex-shrink: 0; margin-bottom: 0;">01</div>
+                                <div>
+                                    <h3 style="font-size: 1.1rem; color: #ffffff; margin-bottom: 4px;">Acompañamiento</h3>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Monitoreo personalizado y apoyo en tiempo real ante las dudas operativas de plataformas.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 15px;">
+                                <div class="step-num" style="width: 45px; height: 45px; font-size: 1.1rem; flex-shrink: 0; margin-bottom: 0;">02</div>
+                                <div>
+                                    <h3 style="font-size: 1.1rem; color: #ffffff; margin-bottom: 4px;">Interacciones</h3>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Dinámicas de refuerzo activo, evaluaciones y retroalimentación constante sobre flujos reales.</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 15px;">
+                                <div class="step-num" style="width: 45px; height: 45px; font-size: 1.1rem; flex-shrink: 0; margin-bottom: 0;">03</div>
+                                <div>
+                                    <h3 style="font-size: 1.1rem; color: #ffffff; margin-bottom: 4px;">Multitarea</h3>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Optimización y distribución del tráfico multitarea para un desempeño laboral altamente eficiente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: ADN CUN Value -->
+        <section class="slide" id="slide-5">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=125BAjsReRQN8HenwAZ3m15_vqFzswwmJ&sz=w1000" alt="Valor ADN CUN" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left glow-text-green">Valor ADN CUN</h2>
+                        <p class="paragraph-highlight">
+                            El programa de formación en tecnología representa una estrategia clave para fortalecer las competencias digitales de los colaboradores, al integrar el <strong>aprendizaje activo</strong> con la práctica directa sobre las herramientas operativas institucionales que forman parte de su labor diaria.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Table of Contents -->
+        <section class="slide" id="slide-6">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Contenido del Programa" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Contenido del Programa</h2>
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                            <div class="card-horizontal toc-link" data-goto-slide="7" role="button" tabindex="0" title="Ir a la página 7">
+                                <div class="card-icon-small"><i class="fa-solid fa-server"></i></div>
+                                <div>
+                                    <h3>01. Plataformas Internas</h3>
+                                    <p>Orientación sobre accesos institucionales clave, licenciamiento técnico y procedimientos indispensables.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal toc-link" data-goto-slide="11" role="button" tabindex="0" title="Ir a la página 11">
+                                <div class="card-icon-small"><i class="fa-solid fa-sliders"></i></div>
+                                <div>
+                                    <h3>02. Herramientas Operativas</h3>
+                                    <p>Manejo práctico de las plataformas de soporte y sistemas core que estructuran la operación diaria de la CUN.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal toc-link" data-goto-slide="16" role="button" tabindex="0" title="Ir a la página 16">
+                                <div class="card-icon-small"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div>
+                                    <h3>03. Seguridad Digital</h3>
+                                    <p>Fomento de buenas prácticas, resguardo estricto de accesos y mitigación de riesgos de información.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal toc-link" data-goto-slide="20" role="button" tabindex="0" title="Ir a la página 20">
+                                <div class="card-icon-small"><i class="fa-solid fa-cubes"></i></div>
+                                <div>
+                                    <h3>04. Proyectos &amp; Módulos HTML</h3>
+                                    <p>Acceso directo a los 9 aplicativos interactivos: Ágora, Space Bang, Scrum, IA, SST, Mouse Lab y Talent Matcher.</p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Module 1 Intro -->
+        <section class="slide" id="slide-7">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=158_eOfYpZbkjOMqXJIAxJ2gi7NzB4tmn&sz=w1000" alt="Módulo 1" class="mi-imagen" height="720">
+                    </div>
+                    <div class="slide-right">
+                        <div class="module-number">MÓDULO 01</div>
+                        <h2 class="module-title glow-text-green" style="text-align: left;">Plataformas Internas &amp; Licencias</h2>
+                        <div class="underline-effect" style="background-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); margin-bottom: 20px;"></div>
+                        <p class="module-desc" style="text-align: left; margin: 0;">Capacitar a los colaboradores en el manejo de las plataformas institucionales core de la CUN, asegurando su correcto logueo, licenciamiento corporativo y accesos de seguridad obligatorios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Carnet CUN -->
+        <section class="slide" id="slide-8">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=125BAjsReRQN8HenwAZ3m15_vqFzswwmJ&sz=w1000" alt="Trámites Indispensables - Carnet CUN" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left">Trámites Indispensables</h2>
+                        <h3 class="subtitle">Carnet CUN</h3>
+                        <ul class="clean-list" style="margin-bottom: 20px;">
+                            <li><i class="fa-solid fa-circle-notch"></i> Credencial de identificación corporativa oficial.</li>
+                            <li><i class="fa-solid fa-circle-notch"></i> Control e ingreso de seguridad a las sedes físicas.</li>
+                            <li><i class="fa-solid fa-circle-notch"></i> Autogestión automatizada de trámites institucionales.</li>
+                        </ul>
+                        <div class="device-mockup mobile" id="mobile-trigger" style="width: 160px; height: 300px; padding: 6px; border-radius: 20px; cursor: pointer; position: relative;">
+                            <div class="pulse-ring"></div>
+                            <div class="device-screen" style="border-radius: 14px;">
+                                <div class="mock-card" style="padding: 10px; width: 90%;">
+                                    <div class="mock-avatar" style="width: 35px; height: 35px; font-size: 1rem; margin-bottom: 6px;"><i class="fa-solid fa-user-shield"></i></div>
+                                    <h4 style="font-size: 0.8rem; margin-bottom: 3px;">Carnet CUN</h4>
+                                    <div class="barcode" style="font-size: 0.8rem; margin: 5px 0; letter-spacing: 1px;">|||| | |||</div>
+                                    <span class="status-badge" style="font-size: 0.6rem; padding: 2px 6px;">ACTIVO</span>
+                                </div>
+                            </div>
+                            <div class="tap-hint" style="position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: var(--neon-cyan); white-space: nowrap; animation: bounce 2s infinite; font-weight: 600;">
+                                <i class="fa-solid fa-mobile-screen-button" style="margin-right: 3px;"></i> Descargar CUN 360
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Registration -->
+        <section class="slide" id="slide-9">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=158_eOfYpZbkjOMqXJIAxJ2gi7NzB4tmn&sz=w1000" alt="Registro de Colaboradores" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left">Trámites Indispensables</h2>
+                        <h3 class="subtitle">Registro de Colaboradores</h3>
+                        <ul class="clean-list" style="margin-bottom: 20px;">
+                            <li><i class="fa-solid fa-circle-notch"></i> Carga de información obligatoria en la intranet oficial.</li>
+                            <li><i class="fa-solid fa-circle-notch"></i> Validación y asignación de correos institucionales.</li>
+                            <li><i class="fa-solid fa-circle-notch"></i> Vinculación a licencias oficiales según el rol desempeñado.</li>
+                        </ul>
+                        <a href="https://peoplecore.cunapp.pro/#/login" target="_blank" rel="noopener noreferrer" class="laptop-link-wrapper">
+                            <div class="device-mockup laptop" style="width: 300px; height: 180px; padding: 6px; border-radius: 12px; cursor: pointer;">
+                                <div class="device-screen" style="border-radius: 8px;">
+                                    <div class="mock-web">
+                                        <div class="web-bar"><span></span><span></span><span></span></div>
+                                        <div class="web-body" style="padding: 5px;">
+                                            <h4 style="font-size: 0.72rem; margin-bottom: 4px; color: var(--neon-cyan); display: flex; align-items: center; justify-content: center; gap: 4px;">
+                                                PeopleCore Login 
+                                                <i class="fa-solid fa-external-link" style="font-size: 0.6rem; opacity: 0.7;"></i>
+                                            </h4>
+                                            <div class="mock-input" style="height: 16px; font-size: 0.55rem; margin-bottom: 4px; padding-left: 4px; color: var(--text-muted);">Usuario CUN</div>
+                                            <div class="mock-input" style="height: 16px; font-size: 0.55rem; margin-bottom: 4px; padding-left: 4px; color: var(--text-muted);">Contraseña</div>
+                                            <div class="mock-btn" style="height: 18px; font-size: 0.6rem; margin-top: 2px; background: rgba(0, 242, 254, 0.2); border: 1px solid var(--neon-cyan); color: #fff;">Ingresar aquí</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Ecosistema Módulo 1 -->
+        <section class="slide" id="slide-10">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Licencias y Ecosistemas" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Licencias &amp; Ecosistemas</h2>
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                            <div class="card-horizontal" id="btn-open-google" style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                                <div class="card-icon-small google-color" style="font-size: 1.5rem; margin-right: 15px;"><i class="fa-brands fa-google"></i></div>
+                                <div>
+                                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                                        Google Workspace
+                                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: #00ff66; opacity: 0.8;"></i>
+                                    </h3>
+                                    <p>Suite colaborativa enfocada en nube (Drive), comunicación interna (Meet, Chat) y co-creación de archivos en tiempo real. Haz clic para abrir la consola.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal" id="btn-open-microsoft" style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                                <div class="card-icon-small microsoft-color" style="font-size: 1.5rem; margin-right: 15px;"><i class="fa-brands fa-microsoft"></i></div>
+                                <div>
+                                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                                        Microsoft 365
+                                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: #00d2ff; opacity: 0.8;"></i>
+                                    </h3>
+                                    <p>Ecosistema administrativo centrado en la productividad con planillas Excel, automatizaciones y almacenamiento formal. Haz clic para abrir la consola.</p>
+                                </div>
+                            </div>
+                            <div class="card-horizontal" id="btn-open-ai" style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                                <div class="card-icon-small ai-color" style="font-size: 1.5rem; margin-right: 15px;"><i class="fa-solid fa-microchip"></i></div>
+                                <div>
+                                    <h3 style="display: flex; align-items: center; gap: 8px;">
+                                        Licencias de IA
+                                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: #ff00ff; opacity: 0.8;"></i>
+                                    </h3>
+                                    <p>Acceso a motores de Inteligencia Artificial controlados y aprobados institucionalmente para optimizar tiempos laborales. Haz clic para abrir la consola.</p>
+                                </div>
+                            </div>
+                            <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" class="notebook-link-wrapper">
+                                <div class="card-horizontal" style="padding: 15px;">
+                                    <div class="card-icon-small" style="font-size: 1.3rem; margin-right: 12px;"><i class="fa-solid fa-book-bookmark"></i></div>
+                                    <div>
+                                        <h3 style="font-size: 1rem; display: flex; align-items: center; gap: 8px;">
+                                            Notebook 
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: var(--neon-cyan); opacity: 0.8;"></i>
+                                        </h3>
+                                        <p style="font-size: 0.8rem;">Instrucciones de soporte y control seguro para el uso del hardware institucional.</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <button class="btn-back-to-menu" data-goto-slide="6" aria-label="Volver al Contenido" style="margin-top: 15px;">
+                            <i class="fa-solid fa-arrow-left"></i> Volver al Contenido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Module 2 Intro -->
+        <section class="slide" id="slide-11">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-right">
+                        <div class="module-number" style="--accent-module: var(--neon-cyan);">MÓDULO 02</div>
+                        <h2 class="module-title glow-text-cyan" style="text-align: left;">Herramientas Operativas</h2>
+                        <div class="underline-effect" style="background-color: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); margin-bottom: 20px;"></div>
+                        <p class="module-desc" style="text-align: left; margin: 0;">Capacitar en el manejo operativo de las plataformas institucionales y administrativas core que sustentan las actividades académicas y flujos de servicio al cliente de la CUN.</p>
+                    </div>
+                    <div class="slide-left" style="justify-content: flex-start;">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Módulo 2" class="mi-imagen" height="720">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Zoho Desk & CRM -->
+        <section class="slide" id="slide-12">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=125BAjsReRQN8HenwAZ3m15_vqFzswwmJ&sz=w1000" alt="Soporte e Interacción Zoho" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <!-- Contenedor de Herramientas de Gestión - Página 12 -->
+                        <div class="modal-box workspace-cyber zoho-hub" style="width: 100%; max-width: 100%; box-sizing: border-box; margin: 0;">
+                            <div class="modal-header">
+                                <div class="modal-icon glitch-effect"><i class="fa-solid fa-headset"></i></div>
+                                <h2 class="modal-title text-glow">Módulo de Operaciones &amp; CRM</h2>
+                                <div class="modal-subtitle">Ecosistema Corporativo Zoho</div>
+                            </div>
+
+                            <div class="modal-instructions">
+                                Haz clic en las plataformas del sistema para inicializar la conexión y abrir las terminales de gestión en una pestaña nueva.
+                            </div>
+
+                            <!-- Contenedor Grid Tecnológico Zoho -->
+                            <div class="workspace-grid">
+                                
+                                <!-- Botón/Tarjeta Zoho CRM -->
+                                <div class="tech-card zoho-card" id="btn-zoho-crm">
+                                    <div class="card-icon">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/ZOHO_logo_2023.svg/3840px-ZOHO_logo_2023.svg.png" alt="Zoho CRM">
+                                    </div>
+                                    <div class="card-name">Zoho CRM</div>
+                                    <div class="tooltip-tech">Iniciar panel de control de relaciones, clientes y embudos comerciales de la organización.</div>
+                                </div>
+
+                                <!-- Botón/Tarjeta Zoho DESK -->
+                                <div class="tech-card zoho-card" id="btn-zoho-desk">
+                                    <div class="card-icon">
+                                        <img src="https://www.theworkflowacademy.com/wp-content/uploads/2024/03/zoho-CRM-1024x1024.png" alt="Zoho Desk">
+                                    </div>
+                                    <div class="card-name">Zoho DESK Tickets</div>
+                                    <div class="tooltip-tech">Acceder a la mesa de ayuda, gestión de tickets de soporte técnico y atención institucional.</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: SINU & Iceberg -->
+        <section class="slide" id="slide-13">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=158_eOfYpZbkjOMqXJIAxJ2gi7NzB4tmn&sz=w1000" alt="Sistemas Core CUN" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Sistemas Core: SINU &amp; Iceberg</h2>
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                            <!-- LINK DE ACCESO A SINU -->
+                            <a href="https://sigwt.cun.edu.co/sgacampus/#home" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block;">
+                                <div class="card-detail border-blue" style="padding: 20px; cursor: pointer;">
+                                    <div class="detail-badge badge-blue" style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                        <i class="fa-solid fa-graduation-cap"></i> SINU
+                                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; opacity: 0.8;"></i>
+                                    </div>
+                                    <p>Sistema oficial académico. Coordina la carga académica del docente, el registro histórico de notas, matrículas de alumnos y horarios. Haz clic para acceder.</p>
+                                </div>
+                            </a>
+
+                            <!-- LINK PERSONALIZABLE PARA ICEBERG -->
+                            <a href="https://example.com/iceberg" target="_blank" rel="noopener noreferrer" id="link-iceberg" style="text-decoration: none; color: inherit; display: block;">
+                                <div class="card-detail border-blue" style="padding: 20px; cursor: pointer;">
+                                    <div class="detail-badge badge-blue" style="margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                                        <i class="fa-solid fa-snowflake"></i> Iceberg
+                                        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; opacity: 0.8;"></i>
+                                    </div>
+                                    <p>Mapeo de flujos, procesos de negocio internos y solicitudes administrativas de colaboradores. Permite auditar la operatividad interna. [Haz clic para acceder - Link configurable]</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Portales CUN -->
+        <section class="slide" id="slide-14">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Portales CUN" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Portales de Ayuda e Integración</h2>
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                            <!-- LINK PERSONALIZABLE PARA CUN 360 -->
+                            <a href="https://example.com/cun360" target="_blank" rel="noopener noreferrer" id="link-cun360" style="text-decoration: none; color: inherit; display: block;">
+                                <div class="card-horizontal" style="cursor: pointer; padding: 22px;">
+                                    <div class="card-icon-small" style="font-size: 1.5rem; margin-right: 15px;"><i class="fa-solid fa-cubes"></i></div>
+                                    <div>
+                                        <h3 style="display: flex; align-items: center; gap: 8px;">
+                                            CUN 360
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: var(--neon-cyan); opacity: 0.8;"></i>
+                                        </h3>
+                                        <p>Portal web institucional unificado que agrupa servicios, novedades de la comunidad y herramientas de trabajo diario. [Haz clic para acceder - Link configurable]</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- LINK PERSONALIZABLE PARA CT-AYUDA -->
+                            <a href="https://example.com/ctayuda" target="_blank" rel="noopener noreferrer" id="link-ctayuda" style="text-decoration: none; color: inherit; display: block;">
+                                <div class="card-horizontal" style="cursor: pointer; padding: 22px;">
+                                    <div class="card-icon-small" style="font-size: 1.5rem; margin-right: 15px;"><i class="fa-solid fa-headset"></i></div>
+                                    <div>
+                                        <h3 style="display: flex; align-items: center; gap: 8px;">
+                                            CT-Ayuda
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: var(--neon-cyan); opacity: 0.8;"></i>
+                                        </h3>
+                                        <p>Mesa de ayuda enfocada al soporte de solicitudes de tecnología, accesos de red e incidencias operativas internas. [Haz clic para acceder - Link configurable]</p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- LINK OFICIAL PARA C-DIGITAL -->
+                            <a href="https://cdigital.cun.edu.co/" target="_blank" rel="noopener noreferrer" id="link-cdigital" style="text-decoration: none; color: inherit; display: block;">
+                                <div class="card-horizontal" style="cursor: pointer; padding: 22px;">
+                                    <div class="card-icon-small" style="font-size: 1.5rem; margin-right: 15px;"><i class="fa-solid fa-compass-drafting"></i></div>
+                                    <div>
+                                        <h3 style="display: flex; align-items: center; gap: 8px;">
+                                            C-Digital
+                                            <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: var(--neon-cyan); opacity: 0.8;"></i>
+                                        </h3>
+                                        <p>Recursos informativos y de autoaprendizaje en competencias y herramientas digitales institucionales. Haz clic para acceder.</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Finanzas y Correo -->
+        <section class="slide" id="slide-15">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=125BAjsReRQN8HenwAZ3m15_vqFzswwmJ&sz=w1000" alt="Finanzas y Comunicación" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Finanzas &amp; Comunicación</h2>
+                        <div style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                            <div class="card-detail border-blue" style="padding: 20px;">
+                                <div class="detail-badge badge-blue" style="margin-bottom: 8px;"><i class="fa-solid fa-file-invoice-dollar"></i> Estado de Cuenta</div>
+                                <p>Módulo de consulta, análisis de saldos y validación del estado financiero académico e institucional del estudiante.</p>
+                            </div>
+                            <div class="card-detail border-blue" id="btn-correo-inst-slide15" style="padding: 20px; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                <div class="detail-badge badge-blue" style="margin-bottom: 8px;"><i class="fa-solid fa-envelope-open-text"></i> Correos Institucionales</div>
+                                <p>Vía de comunicación oficial y formal para la tramitación, respuesta y seguimiento de requerimientos corporativos. Haz clic aquí para ver el tutorial de firma.</p>
+                            </div>
+                        </div>
+                        <button class="btn-back-to-menu" data-goto-slide="6" aria-label="Volver al Contenido">
+                            <i class="fa-solid fa-arrow-left"></i> Volver al Contenido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Module 3 Intro -->
+        <section class="slide" id="slide-16">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=125BAjsReRQN8HenwAZ3m15_vqFzswwmJ&sz=w1000" alt="Módulo 3" class="mi-imagen" height="720">
+                    </div>
+                    <div class="slide-right">
+                        <div class="module-number" style="--accent-module: var(--neon-red);">MÓDULO 03</div>
+                        <h2 class="module-title" style="text-align: left; background: linear-gradient(90deg, #ffffff, var(--neon-red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(255, 51, 102, 0.3));">Seguridad Digital &amp; Buenas Prácticas</h2>
+                        <div class="underline-effect" style="background-color: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); margin-bottom: 20px;"></div>
+                        <p class="module-desc" style="text-align: left; margin: 0;">Promover la seguridad de la información corporativa, resguardo estricto de claves y prevención activa de fugas de datos en el entorno laboral.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Security Part 1 -->
+        <section class="slide" id="slide-17">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=158_eOfYpZbkjOMqXJIAxJ2gi7NzB4tmn&sz=w1000" alt="Compromisos de Seguridad" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Compromisos de Seguridad Digital</h2>
+                        <div class="rules-container" style="gap: 12px;">
+                            <div class="rule-item" style="padding: 15px 20px;">
+                                <div class="rule-icon" style="margin-right: 15px;"><i class="fa-solid fa-circle-exclamation"></i></div>
+                                <div class="rule-text">
+                                    <h3 style="font-size: 1rem;">No Almacenamiento Local</h3>
+                                    <p style="font-size: 0.8rem;">Evitar estrictamente almacenar información de la CUN en dispositivos móviles personales o en almacenamiento no autorizado en la nube.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item" style="padding: 15px 20px;">
+                                <div class="rule-icon" style="margin-right: 15px;"><i class="fa-solid fa-lock"></i></div>
+                                <div class="rule-text">
+                                    <h3 style="font-size: 1rem;">Credenciales Protegidas</h3>
+                                    <p style="font-size: 0.8rem;">Resguardar las claves de acceso del sistema institucional. No compartir contraseñas con terceros ni anotarlas en lugares vulnerables.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item" style="padding: 15px 20px;">
+                                <div class="rule-icon" style="margin-right: 15px;"><i class="fa-solid fa-laptop-medical"></i></div>
+                                <div class="rule-text">
+                                    <h3 style="font-size: 1rem;">Registro de Equipos</h3>
+                                    <p style="font-size: 0.8rem;">Registrar de manera correspondiente y obligatoria la entrada y salida de equipos de cómputo y dispositivos móviles en el inventario.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 18: Security Part 2 -->
+        <section class="slide" id="slide-18">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-left">
+                        <img src="https://drive.google.com/thumbnail?id=10C4byYX28DSSKMtXOM7r-YqW127s7lvi&sz=w1000" alt="Responsabilidad y Confidencialidad" class="mi-imagen">
+                    </div>
+                    <div class="slide-right">
+                        <h2 class="slide-title-left" style="margin-bottom: 20px;">Responsabilidad y Confidencialidad</h2>
+                        <div class="rules-container" style="gap: 12px;">
+                            <div class="rule-item" style="padding: 15px 20px;">
+                                <div class="rule-icon" style="margin-right: 15px;"><i class="fa-solid fa-bug"></i></div>
+                                <div class="rule-text">
+                                    <h3 style="font-size: 1rem;">Reporte de Anomalías</h3>
+                                    <p style="font-size: 0.8rem;">Reportar de inmediato cualquier incidencia digital, sospecha de robo de credenciales, o correos electrónicos sospechosos (Phishing).</p>
+                                </div>
+                            </div>
+                            <div class="rule-item" style="padding: 15px 20px;">
+                                <div class="rule-icon" style="margin-right: 15px;"><i class="fa-solid fa-folder-open"></i></div>
+                                <div class="rule-text">
+                                    <h3 style="font-size: 1rem;">Limpieza y Organización Digital</h3>
+                                    <p style="font-size: 0.8rem;">Mantener organizados y clasificados los repositorios institucionales de acuerdo con los estándares de la corporación.</p>
+                                </div>
+                            </div>
+                            <div class="rule-item" style="padding: 15px 20px;">
+                                <div class="rule-icon" style="margin-right: 15px;"><i class="fa-solid fa-user-shield"></i></div>
+                                <div class="rule-text">
+                                    <h3 style="font-size: 1rem;">Políticas de Confidencialidad</h3>
+                                    <p style="font-size: 0.8rem;">Respetar rigurosamente los acuerdos, términos legales y cláusulas de confidencialidad de la información de la CUN.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 19: Simulator (CTA) -->
+        <section class="slide" id="slide-19">
+            <div class="slide-content">
+                <div class="slide-layout-split">
+                    <div class="slide-right">
+                        <div class="cta-icon" style="margin-bottom: 10px;"><i class="fa-solid fa-terminal"></i></div>
+                        <h1 class="glow-text-green" style="text-align: left; font-size: clamp(2rem, 4vw, 3.5rem);">¡Es hora de practicar!</h1>
+                        <div class="underline-effect" style="background-color: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); margin-bottom: 20px;"></div>
+                        <p class="cta-desc" style="text-align: left; margin: 0 0 25px 0;">Ingresa al simulador del programa EFI y evalúa tu conocimiento práctico sobre los sistemas institucionales y reglas de seguridad de la CUN.</p>
+                        <a href="https://chatgpt.com/g/g-68f64fa7b31481919f1050df6d9db8cb-simulacion-tecnologia-y-transformacion-digital-1" target="_blank" rel="noopener noreferrer" class="cta-btn">
+                            <span>Entrar al Simulador</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <div style="margin-top: 15px;">
+                            <button class="btn-back-to-menu" data-goto-slide="6" aria-label="Volver al Contenido">
+                                <i class="fa-solid fa-arrow-left"></i> Volver al Contenido
+                            </button>
+                        </div>
+                    </div>
+                    <div class="slide-left" style="justify-content: flex-start;">
+                        <img src="https://drive.google.com/thumbnail?id=158_eOfYpZbkjOMqXJIAxJ2gi7NzB4tmn&sz=w1000" alt="Simulador" class="mi-imagen" height="720">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 20: Ecosistema de Proyectos HTML -->
+        <section class="slide" id="slide-20">
+            <div class="slide-content">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <div class="badge" style="margin: 0 auto 10px auto; display: inline-block;">Ecosistema Interactivo EFI</div>
+                    <h2 class="slide-title" style="margin-bottom: 14px;">Proyectos &amp; Módulos HTML</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 760px; margin: 0 auto;">
+                        Selecciona cualquier módulo para abrir el proyecto HTML correspondiente en una nueva pestaña con todos sus recursos integrados.
+                    </p>
+                </div>
+
+                <div class="modules-grid">
+                    <a href="modulos/agorac/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-train"></i></div>
+                                <span class="module-tag">Formación</span>
+                            </div>
+                            <div class="module-card-title">Ágora C-Digital (Estudiantes)</div>
+                            <div class="module-card-desc">Instructivo interactivo paso a paso con el Tren Ágora y simulador de quiz.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/agorac-docentes/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                                <span class="module-tag">Docentes</span>
+                            </div>
+                            <div class="module-card-title">Ágora C-Digital (Docentes)</div>
+                            <div class="module-card-desc">Guía interactiva para docentes con videos tutoriales integrados y estación de logros.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/bangspace.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-shuttle-space"></i></div>
+                                <span class="module-tag">Gamificación</span>
+                            </div>
+                            <div class="module-card-title">Space Bang CUN</div>
+                            <div class="module-card-desc">Misión estelar interactiva de onboarding y evaluación gamificada para colaboradores.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/metodologia-scrum.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                                <span class="module-tag">Agilidad</span>
+                            </div>
+                            <div class="module-card-title">Scrum &amp; Plane CUN</div>
+                            <div class="module-card-desc">Guía práctica de Scrum, roles, eventos, tablero Kanban y manejo de Plane.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/ingenieria-de-prompts.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-brain"></i></div>
+                                <span class="module-tag">IA Generativa</span>
+                            </div>
+                            <div class="module-card-title">Ingeniería de Prompts</div>
+                            <div class="module-card-desc">Masterclass NEURAL_PROMPT v4.0 con compilador R-T-C-F-R y simulador LLM.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/prompt-hacking.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                                <span class="module-tag">Ciberseguridad IA</span>
+                            </div>
+                            <div class="module-card-title">Taller Gemini AI &amp; Prompt Hacking</div>
+                            <div class="module-card-desc">Seguridad en IA, inyección de prompts, Google SynthID, agentes y debate ético.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/sst/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                                <span class="module-tag">Reinducción</span>
+                            </div>
+                            <div class="module-card-title">Misión SST: Aventura CUN</div>
+                            <div class="module-card-desc">Curso interactivo de Seguridad y Salud en el Trabajo con videos y minijuegos.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/fondos-interactivos.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                <span class="module-tag">Visual Lab</span>
+                            </div>
+                            <div class="module-card-title">Laboratorio Interacción Mouse</div>
+                            <div class="module-card-desc">Lienzo interactivo con efectos de Red Neuronal, Estela de Plasma y Gravedad Cuántica.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="modulos/talent-matcher/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                        <div>
+                            <div class="module-card-top">
+                                <div class="module-card-icon"><i class="fa-solid fa-user-check"></i></div>
+                                <span class="module-tag">Talento IA</span>
+                            </div>
+                            <div class="module-card-title">CUN Talent Matcher</div>
+                            <div class="module-card-desc">Analizador de candidatos, CV y PDA con evaluación de fit cultural y competencial.</div>
+                        </div>
+                        <span class="module-card-cta">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 16px;">
+                    <button class="btn-back-to-menu" data-goto-slide="6" aria-label="Volver al Contenido">
+                        <i class="fa-solid fa-arrow-left"></i> Volver al Contenido
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Hub de Proyectos HTML (Accesible desde cualquier diapositiva) -->
+    <div class="modal-overlay" id="modules-hub-modal">
+        <div class="modal-box workspace-cyber" style="max-width: 980px; width: 95%; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close-btn" id="modules-hub-close" aria-label="Cerrar menú de proyectos"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon glitch-effect"><i class="fa-solid fa-cubes"></i></div>
+                <h2 class="modal-title text-glow">Ecosistema de Proyectos HTML</h2>
+                <div class="modal-subtitle">Centro de Lanzamiento Rápido &bull; EFI CUN</div>
+            </div>
+            <div class="modal-instructions">
+                Haz clic en cualquier botón para abrir el proyecto HTML correspondiente.
+            </div>
+            <div class="modules-grid" style="margin-top: 12px;">
+                <a href="modulos/agorac/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-train"></i></div>
+                            <span class="module-tag">Formación</span>
+                        </div>
+                        <div class="module-card-title">Ágora C-Digital (Estudiantes)</div>
+                        <div class="module-card-desc">Tren Ágora interactivo paso a paso.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/agorac-docentes/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                            <span class="module-tag">Docentes</span>
+                        </div>
+                        <div class="module-card-title">Ágora C-Digital (Docentes)</div>
+                        <div class="module-card-desc">Versión docentes con videos tutoriales.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/bangspace.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-shuttle-space"></i></div>
+                            <span class="module-tag">Gamificación</span>
+                        </div>
+                        <div class="module-card-title">Space Bang CUN</div>
+                        <div class="module-card-desc">Instructivo interactivo y quiz estelar.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/metodologia-scrum.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                            <span class="module-tag">Agilidad</span>
+                        </div>
+                        <div class="module-card-title">Scrum &amp; Plane CUN</div>
+                        <div class="module-card-desc">Metodología ágil, Kanban y Plane.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/ingenieria-de-prompts.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-brain"></i></div>
+                            <span class="module-tag">IA</span>
+                        </div>
+                        <div class="module-card-title">Ingeniería de Prompts</div>
+                        <div class="module-card-desc">Masterclass NEURAL_PROMPT v4.0.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/prompt-hacking.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                            <span class="module-tag">Seguridad IA</span>
+                        </div>
+                        <div class="module-card-title">Gemini AI &amp; Prompt Hacking</div>
+                        <div class="module-card-desc">Ciberseguridad, SynthID y agentes.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/sst/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                            <span class="module-tag">SST</span>
+                        </div>
+                        <div class="module-card-title">Misión SST: Aventura CUN</div>
+                        <div class="module-card-desc">Reinducción SST con arcade y videos.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/fondos-interactivos.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <span class="module-tag">Visual Lab</span>
+                        </div>
+                        <div class="module-card-title">Laboratorio Mouse</div>
+                        <div class="module-card-desc">Red neuronal, plasma y gravedad.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <a href="modulos/talent-matcher/index.html" target="_blank" rel="noopener noreferrer" class="module-card-btn">
+                    <div>
+                        <div class="module-card-top">
+                            <div class="module-card-icon"><i class="fa-solid fa-user-check"></i></div>
+                            <span class="module-tag">Talento IA</span>
+                        </div>
+                        <div class="module-card-title">CUN Talent Matcher</div>
+                        <div class="module-card-desc">Analizador de CV y PDA con IA.</div>
+                    </div>
+                    <span class="module-card-cta">Abrir <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+            </div>
+            <div style="display: flex; justify-content: center; margin-top: 18px;">
+                <button type="button" class="cover-module-btn" id="btn-go-slide-20">
+                    <i class="fa-solid fa-desktop"></i> Ir a la diapositiva de proyectos (#20)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for CUN 360 App Download (Page 8) -->
+    <div class="modal-overlay" id="cun360-modal">
+        <div class="modal-box">
+            <button class="modal-close-btn" id="modal-close" aria-label="Cerrar ventana"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon" style="font-size: 2.2rem; color: var(--neon-green); margin-bottom: 10px; filter: drop-shadow(0 0 8px var(--neon-green));"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h2 class="modal-title">Todo pasa a un solo lugar: CUN 360</h2>
+                <div class="modal-subtitle">Sin excepciones. Sin canales alternos.</div>
+            </div>
+            <div class="modal-instructions">
+                <strong>Lo que necesitas hacer ahora:</strong> Descargar, ingresar y usar CUN 360. Escanea el código QR correspondiente a tu dispositivo móvil o haz clic en el botón de descarga.
+            </div>
+            <div class="modal-platforms">
+                <!-- iOS Card -->
+                <div class="platform-card ios">
+                    <div class="platform-icon"><i class="fa-brands fa-apple"></i></div>
+                    <div class="platform-name">Para iPhone</div>
+                    <div class="qr-container" title="Escanear para descargar en iOS">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fapps.apple.com%2Fco%2Fapp%2Fpeoplecore%2Fid6754115187%3Fl%3Den-GB" alt="QR Code iOS" class="qr-image">
+                    </div>
+                    <a href="https://apps.apple.com/co/app/peoplecore/id6754115187?l=en-GB" target="_blank" rel="noopener noreferrer" class="download-btn">
+                        <i class="fa-brands fa-apple"></i> Descargar en App Store
+                    </a>
+                </div>
+                <!-- Android Card -->
+                <div class="platform-card android">
+                    <div class="platform-icon"><i class="fa-brands fa-android"></i></div>
+                    <div class="platform-name">Para Android</div>
+                    <div class="qr-container" title="Escanear para descargar en Android">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dco.edu.cun.peoplecore%26pcampaignid%3Dweb_share" alt="QR Code Android" class="qr-image">
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=co.edu.cun.peoplecore&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="download-btn">
+                        <i class="fa-brands fa-google-play"></i> Descargar en Play Store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Herramientas Tecnológicas (Página 10) -->
+    <div class="modal-overlay" id="cun360-tech-modal">
+        <div class="modal-box workspace-cyber" style="max-width: 800px; width: 95%;">
+            <button class="modal-close-btn" id="tech-modal-close" aria-label="Cerrar ventana"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="modal-header">
+                <div class="modal-icon glitch-effect"><i class="fa-solid fa-brain"></i></div>
+                <h2 class="modal-title text-glow">Consola Digital Centralizada</h2>
+                <div class="modal-subtitle">Workspace, Microsoft 365 &amp; Google AI Hub</div>
+            </div>
+
+            <div class="modal-instructions">
+                Pasa el cursor sobre cada infraestructura o aplicación para desplegar sus especificaciones de sistema.
+            </div>
+
+            <!-- SECCIÓN GOOGLE WORKSPACE -->
+            <div class="suite-section suite-google">
+                <h3 class="suite-title google-color">Google Workspace</h3>
+                <div class="workspace-grid">
+                    
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail"></div>
+                        <div class="card-name">Gmail</div>
+                        <div class="tooltip-tech">Gestión de correo electrónico profesional y seguro.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg" alt="Drive"></div>
+                        <div class="card-name">Drive</div>
+                        <div class="tooltip-tech">Almacenamiento en la nube y sincronización de archivos.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Google_Classroom_Logo.png" alt="Classroom"></div>
+                        <div class="card-name">Classroom</div>
+                        <div class="tooltip-tech">Plataforma educativa para gestionar clases y tareas.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Google_Docs_logo_%282014-2020%29.svg" alt="Docs"></div>
+                        <div class="card-name">Documentos</div>
+                        <div class="tooltip-tech">Procesador de textos en línea y colaborativo en tiempo real.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Google_Sheets_logo_%282014-2020%29.svg" alt="Sheets"></div>
+                        <div class="card-name">Hojas de Cálculo</div>
+                        <div class="tooltip-tech">Hojas de cálculo avanzadas con análisis de datos.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Google_Slides_logo_%282014-2020%29.svg" alt="Slides"></div>
+                        <div class="card-name">Presentaciones</div>
+                        <div class="tooltip-tech">Diseño de diapositivas y exposiciones dinámicas.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_%282020%29.svg" alt="Calendar"></div>
+                        <div class="card-name">Calendar</div>
+                        <div class="tooltip-tech">Agenda digital para programar eventos y reuniones.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/d/de/Google_Chat_icon_%282020%29.svg" alt="Chat"></div>
+                        <div class="card-name">Chat</div>
+                        <div class="tooltip-tech">Mensajería instantánea y canales para equipos de trabajo.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Meet_icon_%282020%29.svg" alt="Meet"></div>
+                        <div class="card-name">Meet</div>
+                        <div class="tooltip-tech">Videollamadas y reuniones virtuales en alta definición.</div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Google_Tasks_2021.svg" alt="Tasks"></div>
+                        <div class="card-name">Tasks</div>
+                        <div class="tooltip-tech">Lista de tareas integrada para organizar tu día a día.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN MICROSOFT 365 -->
+            <div class="suite-section suite-microsoft">
+                <h3 class="suite-title microsoft-color">Microsoft 365</h3>
+                <div class="workspace-grid">
+                    
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Microsoft_365_%282022%29.svg/960px-Microsoft_365_%282022%29.svg.png" alt="Microsoft 365"></div>
+                        <div class="card-name">M365</div>
+                        <div class="tooltip-tech">Panel central y gestión de licencias corporativas de Microsoft.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Microsoft_Office_Word_%282025%E2%80%93present%29.svg/3840px-Microsoft_Office_Word_%282025%E2%80%93present%29.svg.png" alt="Word"></div>
+                        <div class="card-name">Word</div>
+                        <div class="tooltip-tech">Procesador de textos estándar para documentación formal.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Microsoft_Office_Excel_%282019%E2%80%932025%29.svg/3840px-Microsoft_Office_Excel_%282019%E2%80%932025%29.svg.png" alt="Excel"></div>
+                        <div class="card-name">Excel</div>
+                        <div class="tooltip-tech">Gestión de hojas de cálculo complejas y macros financieras.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://cdn.pixabay.com/photo/2021/01/30/12/18/powerpoint-5963677_1280.png" alt="PowerPoint"></div>
+                        <div class="card-name">PowerPoint</div>
+                        <div class="tooltip-tech">Creación y ejecución de presentaciones corporativas.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://1000marcas.net/wp-content/uploads/2020/10/OneDrive-Logo.png" alt="OneDrive"></div>
+                        <div class="card-name">OneDrive</div>
+                        <div class="tooltip-tech">Nube institucional para el respaldo de archivos de usuario.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Microsoft_Office_Teams_%282025%E2%80%93present%29.svg/3840px-Microsoft_Office_Teams_%282025%E2%80%93present%29.svg.png" alt="Teams"></div>
+                        <div class="card-name">Teams</div>
+                        <div class="tooltip-tech">Centro neural de comunicación, chats grupales y videollamadas.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg/960px-Microsoft_Outlook_Icon_%282025%E2%80%93present%29.svg.png" alt="Outlook"></div>
+                        <div class="card-name">Outlook</div>
+                        <div class="tooltip-tech">Gestor de correo electrónico empresarial y calendarios.</div>
+                    </div>
+
+                    <div class="tech-card ms-card">
+                        <div class="card-icon"><img src="https://bsnswheel.com/wp-content/uploads/2025/02/Copilot-Logo-768x432-1-1200x675.png" alt="SharePoint"></div>
+                        <div class="card-name">Copilot</div>
+                        <div class="tooltip-tech">Microsoft Copilot es el asistente de inteligencia artificial de Microsoft, integrado en Windows y Microsoft 365</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN GOOGLE ARTIFICIAL INTELLIGENCE -->
+            <div class="suite-section suite-ai">
+                <h3 class="suite-title ai-color">Google AI Infrastructure</h3>
+                <div class="workspace-grid">
+                    
+                    <div class="tech-card ai-card">
+                        <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini"></div>
+                        <div class="card-name">Gemini</div>
+                        <div class="tooltip-tech">Modelo conversacional principal para asistencia avanzada y automatización.</div>
+                    </div>
+
+                    <div class="tech-card ai-card">
+                        <div class="card-icon"><img src="https://cdn.worldvectorlogo.com/logos/google-notebooklm-logo-icon.svg" alt="NotebookLM"></div>
+                        <div class="card-name">NotebookLM</div>
+                        <div class="tooltip-tech">Cuaderno de notas inteligente impulsado por IA para análisis de tus fuentes documentales.</div>
+                    </div>
+
+                    <!-- <div class="tech-card ai-card">
+                        <div class="card-icon" ><img src="https://img.icons8.com/fluency/48/artificial-intelligence.png" alt="AI Studio"></div>
+                        <div class="card-name">AI Studio</div>
+                        <div class="tooltip-tech">Entorno de desarrollo rápido para experimentar con modelos de la familia Gemini API.</div>
+                    </div>
+
+                    <div class="tech-card ai-card">
+                        <div class="card-icon"><img src="https://img.icons8.com/color/48/google-cloud-platform.png" alt="Vertex AI"></div>
+                        <div class="card-name">Vertex AI</div>
+                        <div class="tooltip-tech">Plataforma empresarial de Machine Learning para entrenar y desplegar modelos a gran escala.</div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Tutorial (Página 15) -->
+    <div class="modal-overlay" id="tutorial-firma-modal">
+        <div class="modal-box workspace-cyber tutorial-box" style="max-height: 90vh; overflow-y: auto; max-width: 700px;">
+            <button class="modal-close-btn" id="tutorial-close" aria-label="Cerrar tutorial"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="modal-header">
+                <div class="modal-icon glitch-effect"><i class="fa-solid fa-envelope-open-text"></i></div>
+                <h2 class="modal-title text-glow">Tutorial: Firma Institucional Gmail</h2>
+                <div class="modal-subtitle">Directrices de Identidad Visual Corporativa</div>
+            </div>
+
+            <div class="modal-instructions" style="margin-top: 15px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+                <ol style="padding-left: 20px; margin-bottom: 20px;">
+                    <li style="margin-bottom: 8px;">Haz clic en el icono de engranaje <strong style="color: #00ff66;">(Configuración)</strong> situado en la esquina superior derecha y selecciona <strong style="color: #00ff66;">"Ver toda la configuración"</strong>.</li>
+                    <li style="margin-bottom: 8px;">En la pestaña <strong style="color: #00ff66;">"General"</strong>, baja hasta la sección <strong style="color: #00ff66;">"Firma"</strong> y haz clic en <strong style="color: #00ff66;">"Crear nueva"</strong>.</li>
+                    <li style="margin-bottom: 8px;">Copia los elementos del bloque de abajo y configúralos en los valores predeterminados tanto para <strong style="color: #00ff66;">"Correos nuevos"</strong> como para <strong style="color: #00ff66;">"Respuestas/reenvíos"</strong>.</li>
+                    <li style="margin-bottom: 8px;">Desplázate al final de la página de Gmail y haz clic en <strong style="color: #00ff66;">"Guardar cambios"</strong>.</li>
+                </ol>
+            </div>
+
+            <h3 class="suite-title google-color">Estructura Oficial del Bloque</h3>
+            <div class="firma-preview-wrapper" style="background: #ffffff; padding: 15px; border-radius: 8px; margin-top: 15px; overflow-x: auto;">
+                <table style="font-family: 'Segoe UI', Roboto, sans-serif; color: #333333; width: 100%; border-collapse: collapse; min-width: 500px;">
+                    <tr>
+                        <td style="width: 45%; vertical-align: middle; padding-right: 15px; text-align: left;">
+                            <div style="display: flex; align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 5px;">
+                                <svg style="width: 65px; height: auto;" viewBox="0 0 100 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15 10 C 25 2, 40 15, 30 35 C 25 42, 10 35, 15 10" stroke="#00b050" stroke-width="4" fill="none"/>
+                                    <circle cx="23" cy="22" r="4" fill="#ffc000"/>
+                                </svg>
+                                <div style="line-height: 0.9; text-align: center;">
+                                    <span style="font-size: 2.2rem; font-weight: 800; color: #8cd600; font-family: 'Arial Black', sans-serif;">40</span>
+                                    <span style="font-size: 0.6rem; font-weight: bold; color: #8cd600; letter-spacing: 2px; display: block;">AÑOS</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.68rem; font-weight: 700; color: #007a33; line-height: 1.1; margin-top: 5px;">
+                                Corporación Unificada Nacional<br>de Educación Superior
+                            </div>
+                            <div style="font-size: 0.5rem; color: #666666; font-weight: 600; margin-top: 3px; letter-spacing: 0.5px;">VIGILADA MINEDUCACIÓN</div>
+                        </td>
+                        
+                        <td style="width: 2px; background-color: #8cd600; padding: 0;"></td>
+
+                        <td style="width: 55%; vertical-align: middle; padding-left: 20px; font-size: 0.85rem; line-height: 1.4; color: #222222; text-align: left;">
+                            <strong style="font-size: 0.95rem; color: #000000; display: block; margin-bottom: 2px;">Entorno de Formación Interna (EFI)</strong>
+                            <span style="font-weight: 700; display: block; color: #111111; margin-bottom: 2px;">Yeison Oyola Triviño</span>
+                            <span style="color: #444444; display: block; font-size: 0.8rem; font-weight: 500;">Aprendiz Análisis y desarrollo de Software</span>
+                            <span style="color: #666666; display: block; font-size: 0.78rem; font-style: italic; margin-bottom: 8px;">Vicerrectoría de Capital Social</span>
+                            
+                            <div style="font-size: 0.8rem; font-weight: 500;">
+                                <span style="display: block; color: #111111; margin-bottom: 2px;">3105752364</span>
+                                <a href="mailto:yeison_oyolat@cun.edu.co" style="color: #0056b3; text-decoration: underline; display: block;">yeison_oyolat@cun.edu.co</a>
+                                <a href="mailto:efi@cun.edu.co" style="color: #0056b3; text-decoration: underline; display: block;">efi@cun.edu.co</a>
+                                <a href="http://www.cun.edu.co" target="_blank" style="color: #0056b3; text-decoration: underline; display: block; margin-top: 1px;">www.cun.edu.co</a>
+                                <span style="display: block; margin-top: 5px; color: #444444; font-size: 0.75rem;">Calle 12B #4-79 Sede A</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" style="padding-top: 12px;">
+                            <table style="width: 100%; border-collapse: collapse; height: 16px; font-size: 0.55rem; font-weight: 700; color: #ffffff; text-align: center; border-radius: 0px 14px 0px 0px; overflow: hidden;">
+                                <tr>
+                                    <td style="background: #8a0b42; width: 15%; padding: 3px 0;">cun</td>
+                                    <td style="background: #5ac400; width: 30%;">Fans del buen SERVICIO</td>
+                                    <td style="background: #ffa000; width: 25%;">TELE CAMPUS</td>
+                                    <td style="background: #4a127a; width: 15%;">visum</td>
+                                    <td style="background: #176bef; width: 15%; border-top-right-radius: 10px;">be</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help overlay for navigation -->
+    <div class="help-tooltip">
+        <i class="fa-solid fa-keyboard"></i>
+        <span>Navegación:</span>
+        <kbd>←</kbd>
+        <kbd>→</kbd>
+        <span>o</span>
+        <kbd>Espacio</kbd>
+    </div>
+
+    <!-- ==========================================================================
+       FUTURE-TECH INTERACTION LOGIC (JS)
+       ========================================================================== */ -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- 1. SLIDE NAVIGATION LOGIC ---
+            const slides = document.querySelectorAll(".slide");
+            const prevBtn = document.getElementById("prev-btn");
+            const nextBtn = document.getElementById("next-btn");
+            const slideCounter = document.getElementById("slide-counter");
+            const progressBar = document.getElementById("progress-bar");
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                // Bounds enforcement
+                if (index < 0) index = 0;
+                if (index >= totalSlides) index = totalSlides - 1;
+                
+                currentSlide = index;
+
+                // Toggle visibility class
+                slides.forEach((slide, idx) => {
+                    if (idx === currentSlide) {
+                        slide.classList.add("active");
+                    } else {
+                        slide.classList.remove("active");
+                    }
+                });
+
+                // Update Counter
+                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+                // Update Progress Bar
+                const progressWidth = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progressWidth}%`;
+
+                // Handle navigation buttons styles
+                prevBtn.style.opacity = currentSlide === 0 ? "0.2" : "1";
+                prevBtn.style.pointerEvents = currentSlide === 0 ? "none" : "all";
+                nextBtn.style.opacity = currentSlide === totalSlides - 1 ? "0.2" : "1";
+                nextBtn.style.pointerEvents = currentSlide === totalSlides - 1 ? "none" : "all";
+            }
+
+            // Keyboard navigation
+            document.addEventListener("keydown", (e) => {
+                // Ignore slide change keys if any modal is open
+                if (document.querySelector('.modal-overlay.active') !== null) {
+                    return;
+                }
+                if (e.key === "ArrowRight" || e.key === " ") {
+                    e.preventDefault();
+                    if (currentSlide < totalSlides - 1) showSlide(currentSlide + 1);
+                } else if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    if (currentSlide > 0) showSlide(currentSlide - 1);
+                }
+            });
+
+            // Wheel navigation (debounced)
+            let lastScrollTime = 0;
+            document.addEventListener("wheel", (e) => {
+                // Ignore scroll transitions if any modal is open
+                if (document.querySelector('.modal-overlay.active') !== null) {
+                    return;
+                }
+                const now = Date.now();
+                if (now - lastScrollTime < 1000) return; // 1 second debounce
+                
+                if (e.deltaY > 50) {
+                    if (currentSlide < totalSlides - 1) {
+                        showSlide(currentSlide + 1);
+                        lastScrollTime = now;
+                    }
+                } else if (e.deltaY < -50) {
+                    if (currentSlide > 0) {
+                        showSlide(currentSlide - 1);
+                        lastScrollTime = now;
+                    }
+                }
+            });
+
+            // Button controls event hooks
+            prevBtn.addEventListener("click", () => {
+                if (currentSlide > 0) showSlide(currentSlide - 1);
+            });
+
+            nextBtn.addEventListener("click", () => {
+                if (currentSlide < totalSlides - 1) showSlide(currentSlide + 1);
+            });
+
+            // Touch navigation for phones and tablets
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            document.addEventListener("touchstart", (e) => {
+                if (!e.changedTouches.length) return;
+                touchStartX = e.changedTouches[0].clientX;
+                touchStartY = e.changedTouches[0].clientY;
+            }, { passive: true });
+
+            document.addEventListener("touchend", (e) => {
+                if (document.querySelector('.modal-overlay.active') !== null) {
+                    return;
+                }
+                if (!e.changedTouches.length) return;
+                const touchEndX = e.changedTouches[0].clientX;
+                const touchEndY = e.changedTouches[0].clientY;
+                const deltaX = touchEndX - touchStartX;
+                const deltaY = touchEndY - touchStartY;
+
+                if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+                    if (deltaX < 0 && currentSlide < totalSlides - 1) {
+                        showSlide(currentSlide + 1);
+                    } else if (deltaX > 0 && currentSlide > 0) {
+                        showSlide(currentSlide - 1);
+                    }
+                }
+            }, { passive: true });
+
+            // Initial load
+            showSlide(0);
+
+
+            // Navegación desde los items del contenido del programa
+            document.querySelectorAll("[data-goto-slide]").forEach((item) => {
+                const goToTarget = () => {
+                    const targetSlide = Number(item.dataset.gotoSlide);
+                    if (!Number.isNaN(targetSlide)) {
+                        showSlide(targetSlide - 1);
+                    }
+                };
+
+                item.addEventListener("click", goToTarget);
+                item.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goToTarget();
+                    }
+                });
+            });
+
+
+            // --- 2. INTERACTIVE CYBERNETIC MESH BACKGROUND (CANVAS) ---
+            const canvas = document.getElementById("interactive-bg");
+            const ctx = canvas.getContext("2d");
+
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            // Re-calculate window sizes on layout shift
+            window.addEventListener("resize", () => {
+                width = (canvas.width = window.innerWidth);
+                height = (canvas.height = window.innerHeight);
+                initParticles();
+            });
+
+            // Mouse coordinate tracking with easing properties
+            const mouse = {
+                x: width / 2,
+                y: height / 2,
+                targetX: width / 2,
+                targetY: height / 2,
+                radius: 160,
+                active: false
+            };
+
+            window.addEventListener("mousemove", (e) => {
+                mouse.targetX = e.clientX;
+                mouse.targetY = e.clientY;
+                mouse.active = true;
+            });
+
+            window.addEventListener("mouseleave", () => {
+                mouse.active = false;
+            });
+
+            // Particle entity class
+            class NodeParticle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.45; // Gentle float speed
+                    this.vy = (Math.random() - 0.5) * 0.45;
+                    this.baseSize = Math.random() * 3 + 2.5;
+                    this.size = this.baseSize;
+                    this.easeForce = Math.random() * 15 + 15;
+                }
+
+                draw(parallaxX = 0, parallaxY = 0) {
+                    ctx.beginPath();
+                    ctx.arc(this.x + parallaxX, this.y + parallaxY, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(126, 195, 68, 0.9)"; // Glowing green node
+                    ctx.fill();
+                }
+
+                update() {
+                    // Regular floating physics
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    // Bounds bounce
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                    // Mouse pull effect
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < mouse.radius) {
+                        const ratio = (mouse.radius - distance) / mouse.radius;
+                        // Pull nodes slightly towards the cursor coordinates
+                        const directionX = (dx / distance) * ratio * this.easeForce * 0.25;
+                        const directionY = (dy / distance) * ratio * this.easeForce * 0.25;
+                        
+                        this.x += directionX;
+                        this.y += directionY;
+                        this.size = this.baseSize + ratio * 3; // Swell in size when hovered
+                    } else {
+                        if (this.size > this.baseSize) {
+                            this.size -= 0.1;
+                        }
+                    }
+                }
+            }
+
+            const nodeList = [];
+            // Calculate responsive node counts (more nodes on desktop, fewer on mobile)
+            function getParticleCount() {
+                const isSmallScreen = width < 768;
+                const density = isSmallScreen ? 18000 : 11000;
+                const maxNodes = isSmallScreen ? 55 : 100;
+                return Math.max(24, Math.min(maxNodes, Math.floor((width * height) / density)));
+            }
+
+            function initParticles() {
+                nodeList.length = 0;
+                const count = getParticleCount();
+                for (let i = 0; i < count; i++) {
+                    nodeList.push(new NodeParticle());
+                }
+            }
+
+            initParticles();
+
+            // Render loop
+            function drawLoop() {
+                // Easing calculation for mouse tracking
+                mouse.x += (mouse.targetX - mouse.x) * 0.08;
+                mouse.y += (mouse.targetY - mouse.y) * 0.08;
+
+                // Parallax shift based on mouse position relative to center
+                const parallaxX = (mouse.x - width / 2) * 0.05;
+                const parallaxY = (mouse.y - height / 2) * 0.05;
+
+                // Clear background and apply space gradient + ambient glowing lights
+                ctx.fillStyle = "#03060f";
+                ctx.fillRect(0, 0, width, height);
+
+                // Drawing cyber tech background grids with parallax shift
+                ctx.strokeStyle = "rgba(126, 195, 68, 0.12)";
+                ctx.lineWidth = 1.5;
+                const gridSpacing = 80;
+                
+                // Vertical grid lines
+                for (let x = (parallaxX % gridSpacing); x < width; x += gridSpacing) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+                // Horizontal grid lines
+                for (let y = (parallaxY % gridSpacing); y < height; y += gridSpacing) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // Ambient glowing cyan aura following mouse
+                const auraGlow = ctx.createRadialGradient(
+                    mouse.x, mouse.y, 0,
+                    mouse.x, mouse.y, mouse.radius * 2
+                );
+                auraGlow.addColorStop(0, "rgba(0, 242, 254, 0.16)");
+                auraGlow.addColorStop(0.5, "rgba(126, 195, 68, 0.10)");
+                auraGlow.addColorStop(1, "rgba(3, 6, 15, 0)");
+                
+                ctx.fillStyle = auraGlow;
+                ctx.fillRect(0, 0, width, height);
+
+                // Draw network connections (lines between nodes) with parallax shift
+                for (let i = 0; i < nodeList.length; i++) {
+                    for (let j = i + 1; j < nodeList.length; j++) {
+                        const dx = nodeList[i].x - nodeList[j].x;
+                        const dy = nodeList[i].y - nodeList[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 140) {
+                            const opacity = ((140 - distance) / 140) * 0.35;
+                            ctx.strokeStyle = `rgba(126, 195, 68, ${opacity})`;
+                            ctx.lineWidth = 1.2;
+                            ctx.beginPath();
+                            ctx.moveTo(nodeList[i].x + parallaxX, nodeList[i].y + parallaxY);
+                            ctx.lineTo(nodeList[j].x + parallaxX, nodeList[j].y + parallaxY);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Update and render nodes with parallax shift
+                nodeList.forEach(node => {
+                    node.update();
+                    node.draw(parallaxX, parallaxY);
+                });
+
+                requestAnimationFrame(drawLoop);
+            }
+
+            // Start animation loop
+            drawLoop();
+
+            // --- 3. CUN 360 APP MODAL TRIGGER LOGIC (ADDED) ---
+            const mobileTrigger = document.getElementById("mobile-trigger");
+            const appModal = document.getElementById("cun360-modal");
+            const modalClose = document.getElementById("modal-close");
+
+            if (mobileTrigger && appModal && modalClose) {
+                mobileTrigger.addEventListener("click", (e) => {
+                    e.stopPropagation(); // Stop click from propagating to slide container
+                    appModal.classList.add("active");
+                });
+
+                modalClose.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    appModal.classList.remove("active");
+                });
+
+                appModal.addEventListener("click", (e) => {
+                    // Close if clicked outside the modal box
+                    if (e.target === appModal) {
+                        e.stopPropagation();
+                        appModal.classList.remove("active");
+                    }
+                });
+            }
+
+            // --- 4. CUN 360 WORKSPACE & TUTORIAL MODALS TRIGGER LOGIC ---
+            const btnOpenGoogle = document.getElementById('btn-open-google');
+            const btnOpenMicrosoft = document.getElementById('btn-open-microsoft');
+            const btnOpenAI = document.getElementById('btn-open-ai');
+            const techModal = document.getElementById('cun360-tech-modal');
+            const techCloseBtn = document.getElementById('tech-modal-close');
+
+            const btnCorreo = document.getElementById('btn-correo-inst');
+            const btnCorreoSlide15 = document.getElementById('btn-correo-inst-slide15');
+            const tutorialModal = document.getElementById('tutorial-firma-modal');
+            const closeTutorial = document.getElementById('tutorial-close');
+
+            const modalTitle = techModal ? techModal.querySelector('.modal-title') : null;
+            const modalSubtitle = techModal ? techModal.querySelector('.modal-subtitle') : null;
+            const modalIcon = techModal ? techModal.querySelector('.modal-icon') : null;
+
+            function openTechSuite(suiteName) {
+                if (!techModal) return;
+                // Clear any existing suite classes
+                techModal.classList.remove('show-google', 'show-microsoft', 'show-ai');
+                
+                // Add the class for the selected suite
+                techModal.classList.add('show-' + suiteName);
+                
+                // Update title, subtitle & icon dynamically
+                if (modalTitle && modalSubtitle) {
+                    if (suiteName === 'google') {
+                        modalTitle.innerHTML = 'Consola Digital: Google Workspace';
+                        modalSubtitle.innerHTML = 'Ecosistema de Colaboración y Co-creación';
+                        if (modalIcon) modalIcon.innerHTML = '<i class="fa-brands fa-google"></i>';
+                    } else if (suiteName === 'microsoft') {
+                        modalTitle.innerHTML = 'Consola Digital: Microsoft 365';
+                        modalSubtitle.innerHTML = 'Ecosistema de Productividad Administrativa';
+                        if (modalIcon) modalIcon.innerHTML = '<i class="fa-brands fa-microsoft"></i>';
+                    } else if (suiteName === 'ai') {
+                        modalTitle.innerHTML = 'Consola Digital: Google AI Hub';
+                        modalSubtitle.innerHTML = 'Infraestructura de Inteligencia Artificial CUN';
+                        if (modalIcon) modalIcon.innerHTML = '<i class="fa-solid fa-microchip"></i>';
+                    }
+                }
+
+                techModal.classList.add('active');
+            }
+
+            if (btnOpenGoogle) {
+                btnOpenGoogle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openTechSuite('google');
+                });
+            }
+            if (btnOpenMicrosoft) {
+                btnOpenMicrosoft.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openTechSuite('microsoft');
+                });
+            }
+            if (btnOpenAI) {
+                btnOpenAI.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openTechSuite('ai');
+                });
+            }
+
+            if (techModal && techCloseBtn) {
+                techCloseBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    techModal.classList.remove('active');
+                });
+
+                techModal.addEventListener('click', (e) => {
+                    if (e.target === techModal) {
+                        e.stopPropagation();
+                        techModal.classList.remove('active');
+                    }
+                });
+            }
+
+            // Helper to open tutorial
+            function openTutorial(e) {
+                e.stopPropagation();
+                tutorialModal.classList.add('active');
+            }
+
+            if (tutorialModal && closeTutorial) {
+                if (btnCorreo) {
+                    btnCorreo.addEventListener('click', openTutorial);
+                }
+                if (btnCorreoSlide15) {
+                    btnCorreoSlide15.addEventListener('click', openTutorial);
+                }
+
+                closeTutorial.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    tutorialModal.classList.remove('active');
+                });
+
+                tutorialModal.addEventListener('click', (e) => {
+                    if (e.target === tutorialModal) {
+                        e.stopPropagation();
+                        tutorialModal.classList.remove('active');
+                    }
+                });
+            }
+
+            // Esc key handler for all active modals
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const activeModal = document.querySelector('.modal-overlay.active');
+                    if (activeModal) {
+                        activeModal.classList.remove('active');
+                    }
+                }
+            });
+
+            // --- 5. ZOHO HUB REDIRECTION LOGIC ---
+            const btnCRM = document.getElementById('btn-zoho-crm');
+            const btnDesk = document.getElementById('btn-zoho-desk');
+
+            const urlZohoCRM = "https://crm.zoho.com/crm/org707666329/tab/Home/begin";
+            const urlZohoDesk = "https://desk.zoho.com/support/servicioscun/ShowHomePage.do";
+
+            if (btnCRM) {
+                btnCRM.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    window.open(urlZohoCRM, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            if (btnDesk) {
+                btnDesk.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    window.open(urlZohoDesk, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            // --- 5B. MODULES HUB MODAL LOGIC ---
+            const modulesHubBtn = document.getElementById('btn-open-modules-hub');
+            const coverModulesModalBtn = document.getElementById('btn-cover-modules-modal');
+            const modulesHubModal = document.getElementById('modules-hub-modal');
+            const modulesHubClose = document.getElementById('modules-hub-close');
+            const btnGoSlide20 = document.getElementById('btn-go-slide-20');
+
+            const openModulesHub = (e) => {
+                if (e) e.stopPropagation();
+                if (modulesHubModal) modulesHubModal.classList.add('active');
+            };
+
+            if (modulesHubBtn) modulesHubBtn.addEventListener('click', openModulesHub);
+            if (coverModulesModalBtn) coverModulesModalBtn.addEventListener('click', openModulesHub);
+
+            if (modulesHubModal && modulesHubClose) {
+                modulesHubClose.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    modulesHubModal.classList.remove('active');
+                });
+                modulesHubModal.addEventListener('click', (e) => {
+                    if (e.target === modulesHubModal) {
+                        e.stopPropagation();
+                        modulesHubModal.classList.remove('active');
+                    }
+                });
+            }
+
+            if (btnGoSlide20 && modulesHubModal) {
+                btnGoSlide20.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    modulesHubModal.classList.remove('active');
+                    showSlide(19);
+                });
+            }
+
+            // --- 6. BACKGROUND MUSIC CONTROLS (ADDED) ---
+            const audio = document.getElementById('bg-music');
+            const audioToggle = document.getElementById('audio-toggle');
+            const volumeSlider = document.getElementById('volume-slider');
+
+            if (audio && audioToggle && volumeSlider) {
+                // Initialize low volume (15%)
+                audio.volume = 0.15;
+                volumeSlider.value = 15;
+
+                audioToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (audio.paused) {
+                        // Play audio
+                        audio.play().then(() => {
+                            audioToggle.classList.add('playing');
+                            audioToggle.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                        }).catch(err => {
+                            console.log("Error al reproducir audio:", err);
+                        });
+                    } else {
+                        // Pause audio
+                        audio.pause();
+                        audioToggle.classList.remove('playing');
+                        audioToggle.innerHTML = '<i class="fa-solid fa-music"></i>';
+                    }
+                });
+
+                volumeSlider.addEventListener('input', (e) => {
+                    audio.volume = e.target.value / 100;
+                });
+                
+                // Stop click propagation on the widget so it doesn't trigger slide changes
+                const audioWidget = document.getElementById('audio-widget');
+                if (audioWidget) {
+                    audioWidget.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                    });
+                }
+            }
+        });
+    </script>
+
+    <!-- Background Music Audio Tag (Suno or custom ambient music) -->
+    <audio id="bg-music" loop>
+        <!-- LINK DIRECTO A LA CANCION DE SUNO GENERADA POR EL USUARIO -->
+        <source src="https://cdn1.suno.ai/5b2641a9-bb09-417a-9d86-861ac7cade3d.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- Floating Audio Control Widget -->
+    <div class="audio-widget" id="audio-widget">
+        <button class="audio-toggle" id="audio-toggle" aria-label="Reproducir música de fondo">
+            <i class="fa-solid fa-music"></i>
+        </button>
+        <div class="audio-controls" id="audio-controls">
+            <span class="audio-label">Música</span>
+            <input type="range" id="volume-slider" min="0" max="100" value="15" class="volume-slider">
+        </div>
+    </div>
+    <div id="author-signature-badge" aria-label="Autoría" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(10,17,32,0.76);color:#e2e8f0;border:1px solid rgba(148,163,184,0.25);font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,0.25);">Firmado por Yeison Oyola Triviño · EFI CUN</div>
+</body>
+</html>
